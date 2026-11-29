@@ -115,59 +115,7 @@ const GROCERY_CATEGORIES: GroceryCategory[] = [
   'Home Comfort & Senior Care Essentials',
 ];
 
-const INITIAL_PAYMENT_GATEWAYS: PaymentGatewayConfig[] = [
-  {
-    id: 'gateway-intl-card',
-    code: 'INTL-CARD',
-    nameFa: 'درگاه ۱: پرداخت بین‌المللی (Visa / Mastercard / Apple Pay)',
-    nameEn: 'Gateway 1: International Card (Visa / Mastercard / Apple Pay)',
-    subtitleFa: 'تسویه آنی ارزی ویژه فرزندان مقیم خارج از کشور (USD / EUR)',
-    subtitleEn: 'Instant overseas checkout in USD or EUR',
-    badgeFa: 'پیشنهادی خارج از کشور',
-    badgeEn: 'Overseas Preferred',
-    supportedCurrencies: ['USD', 'EUR'],
-    merchantIdOrEndpoint: 'STRIPE_LIVE_ASA_INTL_01',
-    enabled: true,
-    instructionsFa:
-      'پرداخت امن با کلیه کارت‌های بانکی بین‌المللی (دلار و یورو) با صدور رسید آنی.',
-    instructionsEn:
-      'Secure checkout with international credit/debit cards & Apple Pay in USD or EUR.',
-  },
-  {
-    id: 'gateway-shetab-irr',
-    code: 'SHETAB-IRR',
-    nameFa: 'درگاه ۲: درگاه بانکی شتاب (زرین‌پال / سامان‌کیش - ریالی)',
-    nameEn: 'Gateway 2: Iranian Shetab Banking Portal (ZarinPal / Saman - IRR)',
-    subtitleFa: 'پرداخت مستقیم ریالی با کلیه کارت‌های بانکی عضو شبکه شتاب',
-    subtitleEn: 'Direct Rial (IRR) settlement via Iranian Shetab cards',
-    badgeFa: 'ویژه کارت‌های ایران (ریال)',
-    badgeEn: 'Iran Shetab (IRR)',
-    supportedCurrencies: ['IRR'],
-    merchantIdOrEndpoint: 'ZARINPAL_MERCHANT_ASA_02',
-    enabled: true,
-    instructionsFa:
-      'اتصال مستقیم به شبکه شتاب جهت پرداخت ریالی با رمز پویا و صدور فاکتور رسمی.',
-    instructionsEn:
-      'Direct Iranian Shetab card payment in Rial (IRR) with instant receipt.',
-  },
-  {
-    id: 'gateway-crypto-transfer',
-    code: 'USDT-WISE',
-    nameFa: 'درگاه ۳: پرداخت ارزی دیجیتال و حواله مستقیم (USDT / Wise / PayPal)',
-    nameEn: 'Gateway 3: Digital Currency & Concierge Transfer (USDT / Wise / PayPal)',
-    subtitleFa: 'تسویه سریع بین‌المللی بدون محدودیت بانکی (تتر / وایز / پی‌پال)',
-    subtitleEn: 'Borderless instant settlement via USDT, Wise, or PayPal',
-    badgeFa: 'بدون مرز و سریع',
-    badgeEn: 'Borderless Transfer',
-    supportedCurrencies: ['USD', 'EUR', 'IRR'],
-    merchantIdOrEndpoint: 'ASA_CONCIERGE_VAULT_03',
-    enabled: true,
-    instructionsFa:
-      'مناسب انتقال سریع از هر نقطه دنیا بدون کارمزد تبدیل ارز بانکی.',
-    instructionsEn:
-      'Ideal for borderless transfers from any country with zero bank FX friction.',
-  },
-];
+const INITIAL_PAYMENT_GATEWAYS: PaymentGatewayConfig[] = [];
 
 const INITIAL_SITE_CONFIG: SiteContentConfig = {
   brandNameFa: 'آسـا',
@@ -199,8 +147,8 @@ const INITIAL_LAST_ORDER: LastOrderSnapshot = {
   },
   specialInstructions:
     'رژیم کم‌نمک و کم‌چرب (مناسب فشار خون) · میوه‌ها دست‌چین، نرم و کاملاً رسیده باشند · تماس تلفنی ۱۵ دقیقه قبل از زنگ درب منزل',
-  recipientName: 'خانم توران راد',
-  residenceAddress: 'زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴',
+  recipientName: 'خانواده نمونه',
+  residenceAddress: 'زعفرانیه، منطقه ۱ تهران',
 };
 
 export default function App() {
@@ -238,9 +186,7 @@ export default function App() {
   const [registeredUsers, setRegisteredUsers] = useState<RegisteredFamilyUser[]>(
     INITIAL_REGISTERED_USERS
   );
-  const [currentUser, setCurrentUser] = useState<RegisteredFamilyUser | null>(
-    INITIAL_REGISTERED_USERS[0]
-  );
+  const [currentUser, setCurrentUser] = useState<RegisteredFamilyUser | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
   const [isWaitlistModalOpen, setIsWaitlistModalOpen] = useState<boolean>(false);
   const [waitlistDistrictCode, setWaitlistDistrictCode] = useState<
@@ -248,9 +194,7 @@ export default function App() {
   >(undefined);
 
   // Backdoor Order Pipeline Records (Shared between Customer Checkout, Profile & Admin Panel)
-  const [backdoorOrders, setBackdoorOrders] = useState<BackdoorOrderRecord[]>(
-    INITIAL_BACKDOOR_ORDERS
-  );
+  const [backdoorOrders, setBackdoorOrders] = useState<BackdoorOrderRecord[]>([]);
 
   // Automated External Supermarket Price Sync Service State
   const [autoPriceSyncEnabled, setAutoPriceSyncEnabled] = useState<boolean>(true);
@@ -492,7 +436,7 @@ export default function App() {
   const [activeTrackedOrder, setActiveTrackedOrder] =
     useState<ActiveTrackedOrder>({
       referenceCode: 'ASA-849201',
-      residenceAddress: 'تهران، زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴',
+      residenceAddress: 'تهران، زعفرانیه، منطقه ۱',
       deliveryWindow: 'Today · Afternoon Slot (2:00 PM – 5:00 PM)',
       itemsCount: 4,
       currentStageIndex: 2,
@@ -764,7 +708,6 @@ export default function App() {
         onResetAllToDefaults={() => {
           setServicesCatalog(ESTATE_SERVICES);
           setProductsCatalog(GROCERY_PRODUCTS);
-          setPaymentGateways(INITIAL_PAYMENT_GATEWAYS);
           setSiteConfig(INITIAL_SITE_CONFIG);
         }}
         activeTrackedOrder={activeTrackedOrder}
@@ -1902,8 +1845,8 @@ export default function App() {
                   <span className="text-[#C8A96A] font-mono">
                     REF: ASA-849201 ·{' '}
                     {isFa
-                      ? 'خانم توران راد (زعفرانیه)'
-                      : 'Mrs. Touran Rad (Zafaranieh)'}
+                      ? 'خانواده نمونه (زعفرانیه)'
+                      : 'Sample family (Zafaranieh)'}
                   </span>
                   <span className="text-[11px] text-[#3E7B5E]">
                     {isFa ? 'تاییدشده' : 'Verified'}

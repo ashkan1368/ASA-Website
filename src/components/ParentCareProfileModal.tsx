@@ -25,9 +25,9 @@ export interface ParentCareProfile {
 }
 
 export const INITIAL_PARENT_CARE_PROFILE: ParentCareProfile = {
-  parentNames: 'خانم توران راد و آقای مهندس راد',
+  parentNames: 'خانواده نمونه در زعفرانیه',
   tehranZoneId: TEHRAN_SERVICE_ZONES[0].id,
-  residenceAddress: 'زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴، طبقه ۳',
+  residenceAddress: 'زعفرانیه، منطقه ۱ تهران',
   preferredLocalGrocers:
     'نانوایی سنگک سنتی زعفرانیه (کنجد کم) · میوه‌فروشی درجه یک مقدس اردبیلی · لبنیات سنتی لیقوان',
   favoriteFruitsAndRipeness:

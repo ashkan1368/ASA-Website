@@ -444,7 +444,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
       referenceCode: activeOrder.referenceCode,
       recipientName:
         activeOrder.recipientName ||
-        (isFa ? 'خانم توران راد' : 'Mrs. Touran Rad'),
+        (isFa ? 'خانواده نمونه' : 'Sample family'),
       residenceAddress: activeOrder.residenceAddress,
       deliveryWindow: activeOrder.deliveryWindow,
       createdAt: activeOrder.createdAt,
@@ -480,7 +480,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
     const feeUsd = activeOrder.asaServiceFeeUsd ?? 18;
     downloadOfficialAsaDossier({
       referenceCode: activeOrder.referenceCode,
-      recipientName: activeOrder.recipientName || (isFa ? 'خانم توران راد' : 'Mrs. Touran Rad'),
+      recipientName: activeOrder.recipientName || (isFa ? 'خانواده نمونه' : 'Sample family'),
       residenceAddress: activeOrder.residenceAddress,
       deliveryWindow: activeOrder.deliveryWindow,
       passThroughTotalUsd: passUsd,
