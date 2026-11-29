@@ -110,14 +110,14 @@ export const INITIAL_VISIT_REPORTS_HISTORY: HistoricalVisitReport[] = [
     pillar: 'Asa Hamrah',
     stewardNameFa: 'سهراب فرهمند (همراه ارشد آسا)',
     stewardNameEn: 'Sohrab Farahmand (Senior Asa Steward)',
-    parentRecipientFa: 'خانم توران راد و آقای مهندس راد',
-    parentRecipientEn: 'Mrs. Touran Rad & Mr. Rad',
-    neighborhoodFa: 'زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴',
-    neighborhoodEn: 'Zafaranieh, Moghadass Ardebili St, No. 24',
+    parentRecipientFa: 'خانواده نمونه در زعفرانیه',
+    parentRecipientEn: 'Sample family in Zafaranieh',
+    neighborhoodFa: 'زعفرانیه، منطقه ۱ تهران',
+    neighborhoodEn: 'Zafaranieh, District 1, Tehran',
     parentComfortSummaryFa:
-      'خانم توران راد بسیار خوش‌رو و پرانرژی بودند. خریدها از نانوایی سنگک سنتی زعفرانیه و میوه‌فروشی درجه یک محله انجام شد و تمامی اقلام در طبقات میانی یخچال چیده شد تا نیازی به خم شدن نباشد.',
+      'خانواده نمونه بسیار خوش‌رو و پرانرژی بودند. خریدها از نانوایی سنگک سنتی زعفرانیه و میوه‌فروشی درجه یک محله انجام شد و تمامی اقلام در طبقات میانی یخچال چیده شد تا نیازی به خم شدن نباشد.',
     parentComfortSummaryEn:
-      'Mrs. Touran Rad was in great spirits. Fresh Sangak bread and Grade-A orchard fruits were sourced locally and arranged on the middle refrigerator shelves for effortless reach.',
+      'Sample family was in great spirits. Fresh Sangak bread and Grade-A orchard fruits were sourced locally and arranged on the middle refrigerator shelves for effortless reach.',
     completedChecklistFa: [
       'تحویل ۲ عدد نان سنگک خشخاشی تازه و داغ',
       'ضدعفونی و چیدمان میوه‌های دست‌چین دماوند در طبقه میانی یخچال',
@@ -146,14 +146,14 @@ export const INITIAL_VISIT_REPORTS_HISTORY: HistoricalVisitReport[] = [
     pillar: 'Asa Pezeshk',
     stewardNameFa: 'دکتر آرمان نوری و رکسانا بختیاری',
     stewardNameEn: 'Dr. Arman Nouri & Roxana Bakhtiari',
-    parentRecipientFa: 'خانم توران راد',
-    parentRecipientEn: 'Mrs. Touran Rad',
+    parentRecipientFa: 'خانواده نمونه',
+    parentRecipientEn: 'Sample family',
     neighborhoodFa: 'زعفرانیه ← کلینیک تخصصی بیمارستان جم',
     neighborhoodEn: 'Zafaranieh → Jam Hospital Specialty Clinic',
     parentComfortSummaryFa:
-      'همراهی کامل از درب منزل در زعفرانیه تا کلینیک قلب و چشم‌پزشکی بیمارستان جم انجام شد. نوبت از قبل هماهنگ شده بود و زمان انتظار کمتر از ۱۰ دقیقه بود. پزشک متخصص از کنترل فشار خون کاملاً ابراز رضایت کردند.',
+      'همراهی کامل از درب منزل در زعفرانیه تا کلینیک قلب و چشم‌پزشکی بیمارستان جم انجام شد. نوبت از قبل هماهنگ شده بود و زمان انتظار کمتر از ۱۰ دقیقه بود. توصیه‌های پزشک متخصص ثبت و برای خانواده ارسال شد.',
     parentComfortSummaryEn:
-      'Door-to-door accompaniment from Zafaranieh to Jam Hospital Clinic. Wait time was under 10 minutes due to pre-registration. The cardiologist confirmed blood pressure levels are well-controlled.',
+      'Door-to-door accompaniment from Zafaranieh to Jam Hospital Clinic. Wait time was under 10 minutes due to pre-registration. The specialist’s advice was noted and shared with the family.',
     completedChecklistFa: [
       'استقبال درب منزل و همراهی محترمانه تا داخل بخش تخصصی بیمارستان جم',
       'ثبت دقیق توصیه‌های پزشک متخصص و دریافت نسخه داروخانه بیمارستان',
@@ -182,10 +182,10 @@ export const INITIAL_VISIT_REPORTS_HISTORY: HistoricalVisitReport[] = [
     pillar: 'Asa Khoraak',
     stewardNameFa: 'سرآشپز داریوش کاویانی و رکسانا بختیاری',
     stewardNameEn: 'Chef Dariush Kaviani & Roxana Bakhtiari',
-    parentRecipientFa: 'خانم توران راد و آقای مهندس راد',
-    parentRecipientEn: 'Mrs. Touran Rad & Mr. Rad',
-    neighborhoodFa: 'زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴',
-    neighborhoodEn: 'Zafaranieh, Moghadass Ardebili St, No. 24',
+    parentRecipientFa: 'خانواده نمونه در زعفرانیه',
+    parentRecipientEn: 'Sample family in Zafaranieh',
+    neighborhoodFa: 'زعفرانیه، منطقه ۱ تهران',
+    neighborhoodEn: 'Zafaranieh, District 1, Tehran',
     parentComfortSummaryFa:
       'پکیج ۵ روزه «آسا خوراک» ویژه رژیم کم‌نمک و کم‌چرب به همراه کارت تبریک خوشنویسی در پاکت طلاکوب تحویل شد. پیام صوتی ۳۰ ثانیه‌ای فرزند نیز برای والدین پخش گردید که بسیار موجب خوشحالی ایشان شد.',
     parentComfortSummaryEn:
@@ -268,8 +268,8 @@ const STEWARD_MAP_CHECKPOINTS: StewardMapCheckpoint[] = [
     stepNumber: 3,
     titleFa: 'در مسیر حرکت به سمت منزل والدین',
     titleEn: 'En Route to Parents’ Residence',
-    locationFa: 'خیابان مقدس اردبیلی، نرسیده به پسیان (همراه در مسیر)',
-    locationEn: 'Moghadass Ardebili Ave, approaching Pesyan St',
+    locationFa: 'زعفرانیه، منطقه ۱ تهران (همراه در مسیر)',
+    locationEn: 'Zafaranieh, District 1, Tehran',
     timeLabel: '10:34 IRST',
     etaLabelFa: '۱۲ دقیقه تا رسیدن به درب منزل',
     etaLabelEn: '12 mins ETA to Front Door',
@@ -277,17 +277,17 @@ const STEWARD_MAP_CHECKPOINTS: StewardMapCheckpoint[] = [
     svgX: 435,
     svgY: 130,
     statusDetailFa:
-      'تماس تلفنی هماهنگی ۱۵ دقیقه قبل از رسیدن با منزل خانم توران راد برقرار شد.',
+      'تماس تلفنی هماهنگی ۱۵ دقیقه قبل از رسیدن با منزل خانواده نمونه برقرار شد.',
     statusDetailEn:
-      'Placed courtesy 15-minute advance phone call to Mrs. Touran Rad’s landline.',
+      'Placed courtesy 15-minute advance phone call to Sample family’s landline.',
   },
   {
     id: 'cp-4',
     stepNumber: 4,
     titleFa: 'منزل والدین (تحویل و چیدمان در یخچال)',
     titleEn: 'Parents’ Residence (Delivery & Fridge Care)',
-    locationFa: 'زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴، طبقه ۳',
-    locationEn: 'Zafaranieh, Moghadass Ardebili St, No. 24, Floor 3',
+    locationFa: 'زعفرانیه، منطقه ۱ تهران',
+    locationEn: 'Zafaranieh, District 1, Tehran',
     timeLabel: '10:46 IRST',
     etaLabelFa: 'حضور در منزل و تحویل محترمانه',
     etaLabelEn: 'Arrived at Residence · In-Home Care',
@@ -301,196 +301,9 @@ const STEWARD_MAP_CHECKPOINTS: StewardMapCheckpoint[] = [
   },
 ];
 
-export const INITIAL_REGISTERED_USERS: RegisteredFamilyUser[] = [
-  {
-    id: 'usr-kaveh',
-    fullName: 'دکتر کاوه راد (Dr. Kaveh Rad)',
-    email: 'kaveh.rad@utoronto.ca',
-    phoneOrWhatsapp: '+1 (416) 555-0194',
-    countryOfResidence: 'Toronto, Canada',
-    role: 'family_member',
-    membershipTier: 'Gold',
-    verifiedStatus: 'verified',
-    createdAt: '2025-01-12',
-    parentProfile: {
-      parentNames: 'خانم توران راد و آقای مهندس راد',
-      tehranZoneId: 'zn-01',
-      residenceAddress: 'زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴، طبقه ۳',
-      preferredLocalGrocers:
-        'نانوایی سنگک سنتی زعفرانیه · میوه‌فروشی درجه یک مقدس اردبیلی · لبنیات لیقوان',
-      favoriteFruitsAndRipeness:
-        'سیب زرد و قرمز دماوند (نرم و شیرین)، گلابی رسیده، پرتقال تامسون بدون هسته',
-      dietarySodiumSugarLimits: [
-        'کم‌نمک (مناسب فشار خون)',
-        'کم‌قند / مناسب دیابت',
-        'بافت نرم و زودهضم',
-      ],
-      preferredDoctorsAndClinics:
-        'بیمارستان جم (دکتر سعیدی - قلب و عروق) · کلینیک تخصصی چشم‌پزشکی ونک',
-      doorbellAndCallProtocol:
-        'تماس با تلفن ثابت منزل ۱۵ دقیقه قبل از رسیدن · چیدمان کامل در یخچال',
-    },
-    adminNotes: 'اشتراک طلایی فعال · ارسال هفتگی شنبه‌ها ساعت ۱۰ صبح',
-  },
-  {
-    id: 'usr-sara',
-    fullName: 'سارا معتمدی (Sara Motamedi)',
-    email: 'sara.motamedi@ucl.ac.uk',
-    phoneOrWhatsapp: '+44 7700 900412',
-    countryOfResidence: 'London, United Kingdom',
-    role: 'family_member',
-    membershipTier: 'Royal VIP',
-    verifiedStatus: 'verified',
-    createdAt: '2025-02-03',
-    parentProfile: {
-      parentNames: 'آقای دکتر منوچهر معتمدی',
-      tehranZoneId: 'zn-02',
-      residenceAddress: 'الهیه، خیابان فرشته، کوچه چناران، پلاک ۱۲',
-      preferredLocalGrocers: 'هایپراستار جماران · نانوایی سنگک فرشته',
-      favoriteFruitsAndRipeness: 'انار دماوند، سیب سبز، سبزی خوردن تازه پاک‌شده',
-      dietarySodiumSugarLimits: ['دوستدار قلب و امگا-۳ (کم‌چرب)', 'کم‌نمک (مناسب فشار خون)'],
-      preferredDoctorsAndClinics: 'بیمارستان دی (کلینیک ارتوپدی و فیزیوتراپی)',
-      doorbellAndCallProtocol: 'هماهنگی با سرایدار ساختمان (آقای رحیمی) پیش از ورود',
-    },
-    adminNotes: 'اشتراک رویال خانواده · حساس به تازگی ماهی سالمون و سبزیجات',
-  },
-  {
-    id: 'usr-admin',
-    fullName: 'اشکان صحرایی — مدیریت ارشد آسا (Ashkan Sahraee)',
-    email: 'ashkan.sahraee@gmail.com',
-    phoneOrWhatsapp: '+98 912 000 0000',
-    countryOfResidence: 'Tehran / International Executive Desk',
-    role: 'admin_steward',
-    membershipTier: 'Royal VIP',
-    verifiedStatus: 'verified',
-    createdAt: '2025-01-01',
-    parentProfile: {
-      parentNames: 'پرونده نمونه مدیریتی آسا',
-      tehranZoneId: 'zn-01',
-      residenceAddress: 'تهران، زعفرانیه، مرکز عملیات آسا',
-      preferredLocalGrocers: 'تمامی فروشگاه‌های منتخب منطقه ۱ تا ۶ تهران',
-      favoriteFruitsAndRipeness: 'درجه یک دست‌چین روز',
-      dietarySodiumSugarLimits: ['کم‌نمک (مناسب فشار خون)'],
-      preferredDoctorsAndClinics: 'بیمارستان جم، بیمارستان دی، بیمارستان عرفان',
-      doorbellAndCallProtocol: 'پروتکل استاندارد تکریم خانواده آسا',
-    },
-    adminNotes: 'دسترسی کامل مدیریت کل سامانه، سفارش‌ها و درگاه‌های پرداخت',
-  },
-];
+export const INITIAL_REGISTERED_USERS: RegisteredFamilyUser[] = [];
 
-export const INITIAL_BACKDOOR_ORDERS: BackdoorOrderRecord[] = [
-  {
-    id: 'ord-101',
-    referenceCode: 'ASA-849201',
-    customerId: 'usr-kaveh',
-    customerName: 'دکتر کاوه راد (Toronto)',
-    customerEmail: 'kaveh.rad@utoronto.ca',
-    recipientName: 'خانم توران راد',
-    residenceAddress: 'تهران، زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴',
-    deliveryWindow: 'Today · Afternoon Slot (2:00 PM – 5:00 PM)',
-    serviceTitles: ['آسا همراه — خرید سفارشی منزل با تطبیق کامل فاکتور'],
-    productSummaries: [
-      '۲× نان سنگک خشخاشی داغ',
-      '۱× خورشت قورمه‌سبزی کم‌نمک آسا خوراک',
-      '۱× سبد میوه دست‌چین دماوند',
-    ],
-    passThroughTotalUsd: 44,
-    asaServiceFeeUsd: 18,
-    grandTotalUsd: 62,
-    gatewayId: 'gateway-intl-card',
-    specialInstructions:
-      'رژیم کم‌نمک و کم‌چرب · میوه‌ها دست‌چین و رسیده باشند · تماس ۱۵ دقیقه قبل از رسیدن',
-    personalMessageCard: 'مادر عزیزم، نوش جانتان باشد. آخر هفته تصویری زنگ می‌زنم.',
-    hasVoiceNote: true,
-    assignedStewardNameFa: 'سهراب فرهمند (همراه ارشد آسا)',
-    assignedStewardNameEn: 'Sohrab Farahmand (Senior Steward)',
-    currentStageIndex: 2,
-    createdAt: '۱۴۰۵/۰۸/۲۵ · امروز ۰۹:۱۵ صبح',
-    createdAtTimestamp: 1763210000000,
-  },
-  {
-    id: 'ord-102',
-    referenceCode: 'ASA-841092',
-    customerId: 'usr-sara',
-    customerName: 'سارا معتمدی (London)',
-    customerEmail: 'sara.motamedi@ucl.ac.uk',
-    recipientName: 'آقای دکتر منوچهر معتمدی',
-    residenceAddress: 'تهران، الهیه، خیابان فرشته، کوچه چناران، پلاک ۱۲',
-    deliveryWindow: 'Yesterday · Morning Slot (9:30 AM – 12:30 PM)',
-    serviceTitles: [
-      'آسا پزشک — همراهی کامل والدین در ویزیت پزشک متخصص',
-      'آسا خوراک — پکیج ۳ روزه غذاهای گرم و سلامت خانگی',
-    ],
-    productSummaries: ['۱× فیله سالمون تنوری کم‌نمک', '۱× پنیر لیقوان و گردوی تویسرکان'],
-    passThroughTotalUsd: 38,
-    asaServiceFeeUsd: 68,
-    grandTotalUsd: 106,
-    gatewayId: 'gateway-intl-card',
-    specialInstructions: 'همراهی تا کلینیک بیمارستان دی و ارسال گزارش پزشک در واتساپ',
-    assignedStewardNameFa: 'دکتر آرمان نوری و رکسانا بختیاری',
-    assignedStewardNameEn: 'Dr. Arman Nouri & Roxana Bakhtiari',
-    currentStageIndex: 4,
-    createdAt: '۱۴۰۵/۰۸/۲۲ · ۳ روز پیش',
-    createdAtTimestamp: 1762950000000,
-  },
-  {
-    id: 'ord-103',
-    referenceCode: 'ASA-836410',
-    customerId: 'usr-kaveh',
-    customerName: 'دکتر کاوه راد (Toronto)',
-    customerEmail: 'kaveh.rad@utoronto.ca',
-    recipientName: 'خانم توران راد و آقای مهندس راد',
-    residenceAddress: 'تهران، زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴',
-    deliveryWindow: 'Last Thursday · Evening Slot (4:00 PM – 6:30 PM)',
-    serviceTitles: ['آسا خوراک — پکیج ۵ روزه غذای خانگی کم‌نمک و بدون روغن صنعتی'],
-    productSummaries: [
-      '۲× جوجه‌کباب زعفرانی کم‌نمک با برنج هاشمی',
-      '۲× سوپ جو و سبزیجات ویژه آسا',
-      '۱× گلاب و عرقیات گیاهی کاشان + زعفران قائنات',
-    ],
-    passThroughTotalUsd: 64,
-    asaServiceFeeUsd: 24,
-    grandTotalUsd: 88,
-    gatewayId: 'gateway-intl-card',
-    specialInstructions:
-      'ظروف شیشه‌ای با برچسب روزهای هفته در طبقه دوم یخچال چیده شوند.',
-    personalMessageCard: 'با آرزوی سلامتی و دل خوش برای پدر و مادر عزیزم.',
-    assignedStewardNameFa: 'سرآشپز داریوش کاویانی و رکسانا بختیاری',
-    assignedStewardNameEn: 'Chef Dariush Kaviani & Roxana Bakhtiari',
-    currentStageIndex: 4,
-    createdAt: '۱۴۰۵/۰۸/۱۷ · هفته گذشته',
-    createdAtTimestamp: 1762430000000,
-  },
-  {
-    id: 'ord-104',
-    referenceCode: 'ASA-824115',
-    customerId: 'usr-kaveh',
-    customerName: 'دکتر کاوه راد (Toronto)',
-    customerEmail: 'kaveh.rad@utoronto.ca',
-    recipientName: 'خانم توران راد',
-    residenceAddress: 'تهران، زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴',
-    deliveryWindow: '3 Weeks Ago · Morning Clinic Accompaniment',
-    serviceTitles: [
-      'آسا پزشک — همراهی کامل والدین در ویزیت قلب و عروق بیمارستان جم',
-      'آسا همراه — دریافت نسخه داروخانه و خرید نان و لبنیات تازه',
-    ],
-    productSummaries: [
-      '۱× ماست چکیده سنتی و شیر تازه پاستوریزه',
-      '۱× سبد سبزی خوردن پاک‌شده ارگانیک',
-    ],
-    passThroughTotalUsd: 31,
-    asaServiceFeeUsd: 54,
-    grandTotalUsd: 85,
-    gatewayId: 'gateway-crypto-transfer',
-    specialInstructions:
-      'تهیه خلاصه نوار قلب و توصیه‌های دکتر سعیدی برای ارسال به فرزند در کانادا.',
-    assignedStewardNameFa: 'دکتر آرمان نوری (هماهنگ‌کننده پزشکی آسا)',
-    assignedStewardNameEn: 'Dr. Arman Nouri (Asa Medical Steward)',
-    currentStageIndex: 4,
-    createdAt: '۱۴۰۵/۰۸/۰۳ · ۳ هفته پیش',
-    createdAtTimestamp: 1761220000000,
-  },
-];
+export const INITIAL_BACKDOOR_ORDERS: BackdoorOrderRecord[] = [];
 
 interface AuthProfileModalProps {
   isOpen: boolean;
@@ -567,8 +380,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
   }, [isOpen, activeTab, isSimulatingMap]);
 
   // Login State
-  const [loginEmail, setLoginEmail] = useState('kaveh.rad@utoronto.ca');
-  const [loginPassword, setLoginPassword] = useState('••••••••');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [authFeedback, setAuthFeedback] = useState<string | null>(null);
 
   // Sign Up State
@@ -905,11 +718,11 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                           {isFa
                             ? `همراه اعزامی: سهراب فرهمند ← مقصد: ${
                                 currentUser?.parentProfile.residenceAddress ||
-                                'زعفرانیه، خیابان مقدس اردبیلی، پلاک ۲۴'
+                                'زعفرانیه، منطقه ۱ تهران'
                               }`
                             : `Active Steward: Sohrab Farahmand → Destination: ${
                                 currentUser?.parentProfile.residenceAddress ||
-                                'Zafaranieh, Moghadass Ardebili St, No. 24'
+                                'Zafaranieh, District 1, Tehran'
                               }`}
                         </h4>
                       </div>

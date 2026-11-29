@@ -138,7 +138,7 @@ const INITIAL_OCCASIONS: SavedFamilyOccasion[] = [
     id: 'occ-1',
     occasionTypeFa: 'روز مادر (ولادت حضرت فاطمه / Mother’s Day)',
     occasionTypeEn: 'Mother’s Day Special Tribute',
-    recipientName: 'مادر عزیزم (خانم توران راد)',
+    recipientName: 'مادر عزیزم (خانواده نمونه)',
     dateLabel: '2025-05-11',
     giftBoxFa: 'باکس گل ارکیده و رز هلندی + پسته و زعفران سرگل + شیرینی خشک قنادی',
     giftBoxEn: 'Dutch Rose & Orchid Box + Saffron & Pistachio + Fine Pastries',
