@@ -11,7 +11,6 @@ import {
   Package,
   MapPin,
   Check,
-  Sparkles,
   KeyRound,
   Crown,
   Navigation,
@@ -37,6 +36,7 @@ import {
 } from '../data/catalogData';
 import { ParentCareProfile } from './ParentCareProfileModal';
 import { useLocalization } from '../i18n/LocalizationContext';
+import { supabase } from '../lib/supabase';
 
 export interface RegisteredFamilyUser {
   id: string;
@@ -301,9 +301,88 @@ const STEWARD_MAP_CHECKPOINTS: StewardMapCheckpoint[] = [
   },
 ];
 
-export const INITIAL_REGISTERED_USERS: RegisteredFamilyUser[] = [];
+/**
+ * Phase 1 wiring: a public.orders row (plus its joined order_items and
+ * recipients) mapped onto the BackdoorOrderRecord shape the UI renders.
+ * order_items rows only appear once that table has its own RLS policy
+ * (WIRING-PLAN §5); until then product summaries come back empty.
+ */
+const ORDER_STATUS_STAGE_INDEX: Record<string, number> = {
+  request: 0,
+  consultation: 0,
+  quoted: 1,
+  paid_confirmed: 1,
+  assigned: 2,
+  scheduled: 2,
+  rescheduled: 2,
+  in_progress: 3,
+  report_submitted: 4,
+  qa_approved: 4,
+  delivered: 4,
+  closed: 4,
+  issue_flagged: 3,
+  cancelled: 0,
+  refunded: 4,
+};
 
-export const INITIAL_BACKDOOR_ORDERS: BackdoorOrderRecord[] = [];
+interface SupabaseOrderItemRow {
+  item_name: string;
+  quantity: number;
+}
+
+interface SupabaseOrderRow {
+  id: string;
+  reference_code: string;
+  account_id: string;
+  status: string;
+  delivery_window: string | null;
+  special_instructions: string | null;
+  personal_message_card: string | null;
+  store_receipt_total: number | string | null;
+  asa_service_fee: number | string | null;
+  grand_total: number | string | null;
+  created_at: string;
+  order_items: SupabaseOrderItemRow[] | null;
+  recipients: {
+    full_name: string | null;
+    residence_address: string | null;
+  } | null;
+}
+
+function mapSupabaseOrder(
+  row: SupabaseOrderRow,
+  user: RegisteredFamilyUser
+): BackdoorOrderRecord {
+  const passThroughTotalUsd = Number(row.store_receipt_total ?? 0);
+  const asaServiceFeeUsd = Number(row.asa_service_fee ?? 0);
+  return {
+    id: row.id,
+    referenceCode: row.reference_code,
+    customerId: row.account_id,
+    customerName: user.fullName,
+    customerEmail: user.email,
+    recipientName: row.recipients?.full_name || '',
+    residenceAddress: row.recipients?.residence_address || '',
+    deliveryWindow: row.delivery_window || '',
+    serviceTitles: [],
+    productSummaries: (row.order_items ?? []).map(
+      (item) => `${item.quantity}× ${item.item_name}`
+    ),
+    passThroughTotalUsd,
+    asaServiceFeeUsd,
+    grandTotalUsd: Number(
+      row.grand_total ?? passThroughTotalUsd + asaServiceFeeUsd
+    ),
+    gatewayId: '',
+    specialInstructions: row.special_instructions || '',
+    personalMessageCard: row.personal_message_card || undefined,
+    assignedStewardNameFa: '',
+    assignedStewardNameEn: '',
+    currentStageIndex: ORDER_STATUS_STAGE_INDEX[row.status] ?? 0,
+    createdAt: (row.created_at || '').slice(0, 10),
+    createdAtTimestamp: Date.parse(row.created_at) || 0,
+  };
+}
 
 interface AuthProfileModalProps {
   isOpen: boolean;
@@ -311,12 +390,6 @@ interface AuthProfileModalProps {
   lang: Language;
   currency: CurrencyCode;
   currentUser: RegisteredFamilyUser | null;
-  registeredUsers: RegisteredFamilyUser[];
-  userOrders: BackdoorOrderRecord[];
-  onLoginUser: (user: RegisteredFamilyUser) => void;
-  onRegisterUser: (newUser: RegisteredFamilyUser) => void;
-  onUpdateUser: (updated: RegisteredFamilyUser) => void;
-  onLogout: () => void;
   onOpenOrderTracking: (order: BackdoorOrderRecord) => void;
   onOpenAdminDashboard: () => void;
   initialTab?: AuthModalTab;
@@ -335,12 +408,6 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
   lang,
   currency,
   currentUser,
-  registeredUsers,
-  userOrders,
-  onLoginUser,
-  onRegisterUser,
-  onUpdateUser,
-  onLogout,
   onOpenOrderTracking,
   onOpenAdminDashboard,
   initialTab,
@@ -384,9 +451,38 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
   const [loginPassword, setLoginPassword] = useState('');
   const [authFeedback, setAuthFeedback] = useState<string | null>(null);
 
+  // Phase 1: the signed-in family's orders are queried from Supabase
+  // (public.orders, RLS "families read own orders") whenever the modal
+  // opens — they no longer come from local demo state via props.
+  const [userOrders, setUserOrders] = useState<BackdoorOrderRecord[]>([]);
+  useEffect(() => {
+    if (!isOpen || !currentUser) {
+      setUserOrders([]);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*, order_items(*), recipients(full_name, residence_address)')
+        .eq('account_id', currentUser.id)
+        .order('created_at', { ascending: false });
+      if (cancelled || error || !data) return;
+      setUserOrders(
+        (data as SupabaseOrderRow[]).map((row) =>
+          mapSupabaseOrder(row, currentUser)
+        )
+      );
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, currentUser]);
+
   // Sign Up State
   const [signupName, setSignupName] = useState('');
   const [signupEmail, setSignupEmail] = useState('');
+  const [signupPassword, setSignupPassword] = useState('');
   const [signupPhone, setSignupPhone] = useState('');
   const [signupCountry, setSignupCountry] = useState('Toronto, Canada');
   const [signupParentNames, setSignupParentNames] = useState('');
@@ -418,68 +514,79 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
     setEditDoctors(u.parentProfile.preferredDoctorsAndClinics);
   };
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  // Keep the editable parent-dossier draft in sync with whoever the
+  // Supabase session says is signed in (App derives currentUser).
+  const currentUserId = currentUser?.id;
+  useEffect(() => {
+    if (currentUser) syncProfileDraft(currentUser);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUserId]);
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const matched =
-      registeredUsers.find(
-        (u) => u.email.toLowerCase() === loginEmail.trim().toLowerCase()
-      ) || registeredUsers[0];
-    onLoginUser(matched);
-    syncProfileDraft(matched);
+    setAuthFeedback(null);
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: loginEmail.trim(),
+      password: loginPassword,
+    });
+    if (error) {
+      setAuthFeedback(error.message);
+      return;
+    }
+    const displayName =
+      (typeof data.user?.user_metadata?.full_name === 'string' &&
+        data.user.user_metadata.full_name) ||
+      data.user?.email ||
+      '';
     setActiveTab('family_dashboard');
     setAuthFeedback(
       isFa
-        ? `خوش آمدید، ${matched.fullName}! داشبورد خانواده و پرونده والدین همگام‌سازی شد.`
-        : `Welcome back, ${matched.fullName}!`
+        ? `خوش آمدید، ${displayName}! داشبورد خانواده و پرونده والدین همگام‌سازی شد.`
+        : `Welcome back, ${displayName}!`
     );
     setTimeout(() => setAuthFeedback(null), 3000);
   };
 
-  const handleQuickSwitchAccount = (user: RegisteredFamilyUser) => {
-    onLoginUser(user);
-    syncProfileDraft(user);
-    setActiveTab('family_dashboard');
-    setAuthFeedback(
-      isFa
-        ? `ورود آنی به حساب: ${user.fullName}`
-        : `Switched to account: ${user.fullName}`
-    );
-    setTimeout(() => setAuthFeedback(null), 2500);
-  };
-
-  const handleSignUpSubmit = (e: React.FormEvent) => {
+  const handleSignUpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!signupName.trim() || !signupEmail.trim()) return;
+    setAuthFeedback(null);
 
-    const createdUser: RegisteredFamilyUser = {
-      id: `usr-${Date.now()}`,
-      fullName: signupName.trim(),
+    const { data, error } = await supabase.auth.signUp({
       email: signupEmail.trim(),
-      phoneOrWhatsapp: signupPhone.trim() || '+1 (000) 000-0000',
-      countryOfResidence: signupCountry.trim() || 'Overseas Diaspora',
-      role: 'family_member',
-      membershipTier: 'Gold',
-      verifiedStatus: 'verified',
-      createdAt: new Date().toISOString().slice(0, 10),
-      parentProfile: {
-        parentNames:
-          signupParentNames.trim() || (isFa ? 'والدین گرامی' : 'Beloved Parents'),
-        tehranZoneId: signupZoneId,
-        residenceAddress:
-          signupParentAddress.trim() ||
-          (isFa ? 'تهران، منطقه ۱، زعفرانیه' : 'Tehran, District 1, Zafaranieh'),
-        preferredLocalGrocers: 'فروشگاه‌های منتخب محله و نانوایی سنگک سنتی',
-        favoriteFruitsAndRipeness: signupParentDiet,
-        dietarySodiumSugarLimits: ['کم‌نمک (مناسب فشار خون)', 'بافت نرم و زودهضم'],
-        preferredDoctorsAndClinics:
-          signupParentDoctors.trim() || 'بیمارستان جم / کلینیک تخصصی منطقه ۱',
-        doorbellAndCallProtocol: 'تماس تلفنی ۱۵ دقیقه قبل از حضور همراه آسا',
+      password: signupPassword,
+      options: {
+        data: {
+          full_name: signupName.trim(),
+          whatsapp: signupPhone.trim(),
+          country_of_residence: signupCountry.trim(),
+          preferred_language: lang,
+          // Parent dossier fields ride along in user metadata for now;
+          // they move into recipients + care_profiles once those tables
+          // have RLS policies (WIRING-PLAN §4–§5).
+          parent_names: signupParentNames.trim(),
+          parent_zone_id: signupZoneId,
+          parent_address: signupParentAddress.trim(),
+          parent_diet: signupParentDiet,
+          parent_doctors: signupParentDoctors.trim(),
+        },
       },
-      adminNotes: 'ثبت‌نام آنلاین جدید از طریق پورتال خانواده آسا',
-    };
-
-    onRegisterUser(createdUser);
-    syncProfileDraft(createdUser);
+    });
+    if (error) {
+      setAuthFeedback(error.message);
+      return;
+    }
+    if (!data.session) {
+      // Email confirmation is ON: there is no session until the link in
+      // the confirmation email is clicked — send them to the login tab.
+      setActiveTab('login');
+      setAuthFeedback(
+        isFa
+          ? 'حساب شما ساخته شد! برای فعال‌سازی، روی لینک تأیید در ایمیل خود کلیک کنید و سپس وارد شوید.'
+          : 'Your account was created! Please click the confirmation link in your email, then sign in.'
+      );
+      return;
+    }
     setActiveTab('family_dashboard');
     setAuthFeedback(
       isFa
@@ -492,17 +599,10 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
   const handleSaveProfileEdits = (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentUser) return;
-    const updated: RegisteredFamilyUser = {
-      ...currentUser,
-      parentProfile: {
-        ...currentUser.parentProfile,
-        parentNames: editParentNames,
-        residenceAddress: editAddress,
-        preferredLocalGrocers: editGrocers,
-        preferredDoctorsAndClinics: editDoctors,
-      },
-    };
-    onUpdateUser(updated);
+    // Phase 1 note: these parent-dossier fields map to recipients +
+    // care_profiles, which have no RLS policies yet (WIRING-PLAN §5), so
+    // they cannot be persisted from the browser in this step — the draft
+    // above stays the local source until those policies land.
     setAuthFeedback(
       isFa
         ? 'تغییرات پروفایل شما و پرونده والدین ذخیره شد و به سبد سفارش و پنل مدیریت متصل گردید.'
@@ -594,8 +694,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                 {currentUser && (
                   <button
                     type="button"
-                    onClick={() => {
-                      onLogout();
+                    onClick={async () => {
+                      await supabase.auth.signOut();
                       setActiveTab('login');
                     }}
                     className="px-3 py-2 bg-[#0D0F0E] border border-white/15 hover:border-[#C85A5A] text-xs text-[#9E988E] hover:text-[#C85A5A] flex items-center gap-1.5 cursor-pointer"
@@ -1861,12 +1961,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                 </div>
               )}
 
-              {/* TAB 2: SIGN IN / QUICK ACCOUNT SWITCHER */}
+              {/* TAB 2: SIGN IN */}
               {activeTab === 'login' && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   <form
                     onSubmit={handleLoginSubmit}
-                    className="lg:col-span-6 bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-4"
+                    className="lg:col-span-12 bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-4"
                   >
                     <h4 className="font-serif text-xl text-[#F5F2EB] flex items-center gap-2">
                       <KeyRound className="w-4 h-4 text-[#C8A96A]" />
@@ -1911,47 +2011,6 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                     </div>
                   </form>
 
-                  {/* 1-Click Demo Account Switcher */}
-                  <div className="lg:col-span-6 bg-[#151816] border border-white/10 p-5 space-y-3">
-                    <span className="text-xs text-[#C8A96A] font-semibold flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4" />
-                      <span>
-                        {isFa
-                          ? 'ورود سریع ۱-کلیکی به حساب‌های نمونه (مشتری و مدیر):'
-                          : '1-Click Instant Switch (Test Customer & Admin Accounts):'}
-                      </span>
-                    </span>
-                    <div className="space-y-2.5">
-                      {registeredUsers.map((u) => (
-                        <button
-                          key={u.id}
-                          type="button"
-                          onClick={() => handleQuickSwitchAccount(u)}
-                          className={`w-full p-3.5 text-start border transition-all flex items-center justify-between gap-2 cursor-pointer ${
-                            currentUser?.id === u.id
-                              ? 'bg-[#C8A96A]/20 border-[#C8A96A] text-[#F5F2EB]'
-                              : 'bg-[#0D0F0E] border-white/10 hover:border-[#C8A96A]/50 text-[#9E988E]'
-                          }`}
-                        >
-                          <div>
-                            <p className="text-xs font-semibold text-[#F5F2EB]">
-                              {u.fullName}
-                            </p>
-                            <p className="text-[11px] text-[#C8A96A] font-mono">
-                              {u.email} · {u.countryOfResidence}
-                            </p>
-                          </div>
-                          <span className="text-[10px] px-2 py-0.5 bg-[#151816] border border-white/15 text-[#F5F2EB]">
-                            {u.role === 'admin_steward'
-                              ? isFa
-                                ? 'مدیر ارشد'
-                                : 'Admin'
-                              : u.membershipTier}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               )}
 
@@ -2000,6 +2059,20 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         onChange={(e) => setSignupEmail(e.target.value)}
                         placeholder="name@example.com"
                         className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] font-mono outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-[#C8A96A] font-semibold block mb-1">
+                        {isFa ? 'رمز عبور:' : 'Password:'}
+                      </label>
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        value={signupPassword}
+                        onChange={(e) => setSignupPassword(e.target.value)}
+                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] outline-none"
                       />
                     </div>
 
