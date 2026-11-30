@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Crown,
@@ -20,6 +20,18 @@ import {
   formatPrice,
   BRAND_IMAGES,
 } from '../data/catalogData';
+import { supabase } from '../lib/supabase';
+
+/** Live row from public.packages — prices are managed in the admin panel. */
+export interface LivePackage {
+  id: string;
+  service_id: string;
+  name_fa: string;
+  name_en: string;
+  visits_included: number | null;
+  price_toman: number | null;
+  active: boolean;
+}
 
 export interface PeaceSubscriptionTier {
   id: 'tier-silver' | 'tier-gold' | 'tier-royal';
@@ -178,6 +190,36 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
   const isFa = lang === 'fa';
   const [activeTab, setActiveTab] = useState<SuiteTab>('subscription');
   const [enrolledTierId, setEnrolledTierId] = useState<string | null>(null);
+
+  // Live Hamrah packages from Supabase (managed in Admin → Packages & Pricing).
+  // While loading, on error, or when no active package exists, the hard-coded
+  // tiers above remain the display — this strip only appears with live data.
+  const [livePackages, setLivePackages] = useState<LivePackage[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data, error } = await supabase
+          .from('packages')
+          .select('id, service_id, name_fa, name_en, visits_included, price_toman, active')
+          .eq('active', true)
+          .eq('service_id', 'hamrah')
+          .order('visits_included', { ascending: true });
+        if (!cancelled && !error && data) {
+          setLivePackages(data as LivePackage[]);
+        }
+      } catch {
+        // Keep the hard-coded fallback display.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const fmtToman = (n: number) =>
+    isFa ? n.toLocaleString('fa-IR') : n.toLocaleString('en-US');
 
   // Zero-Markup Calculator State
   const [monthlyGrocerySpendUsd, setMonthlyGrocerySpendUsd] = useState<number>(180);
@@ -475,6 +517,51 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
               </motion.div>
             );
           })}
+        </div>
+      )}
+
+      {/* LIVE HAMRAH PACKAGES (from Supabase, priced in Toman) */}
+      {activeTab === 'subscription' && livePackages.length > 0 && (
+        <div className="mt-6 bg-[#151816] border border-[#C8A96A]/45 p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h3 className="font-serif text-xl text-[#F5F2EB]">
+              {isFa
+                ? 'بسته‌های فعلی آسا همراه (قیمت به تومان)'
+                : 'Current Asa Hamrah Packages (Priced in Toman)'}
+            </h3>
+            <span className="text-[11px] text-[#9E988E]">
+              {isFa
+                ? 'هر بازدید ۲ ساعت همراهی در منزل والدین در تهران است.'
+                : 'Each visit is 2 hours of in-home companionship in Tehran.'}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {livePackages.map((pkg) => (
+              <div
+                key={pkg.id}
+                className="bg-[#0D0F0E] border border-white/10 p-4 space-y-1.5"
+              >
+                <span className="text-xs text-[#C8A96A] font-semibold block">
+                  {isFa ? pkg.name_fa : pkg.name_en}
+                </span>
+                {pkg.visits_included != null && (
+                  <span className="text-[11px] text-[#9E988E] block">
+                    {isFa
+                      ? `${pkg.visits_included.toLocaleString('fa-IR')} بازدید در ماه`
+                      : `${pkg.visits_included} visit${pkg.visits_included === 1 ? '' : 's'} per month`}
+                  </span>
+                )}
+                {pkg.price_toman != null && (
+                  <span className="font-mono text-lg text-[#F5F2EB] font-bold block">
+                    {fmtToman(pkg.price_toman)}
+                    <span className="text-[11px] text-[#9E988E] font-sans ms-1.5">
+                      {isFa ? 'تومان' : 'Toman'}
+                    </span>
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

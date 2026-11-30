@@ -28,6 +28,7 @@ import {
   Globe,
   Download,
   Search,
+  Tags,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -69,6 +70,7 @@ import {
   SupermarketSyncReport,
 } from '../services/supermarketPriceSyncService';
 import { useLocalization } from '../i18n/LocalizationContext';
+import { AdminPricingSection } from './AdminPricingSection';
 
 export interface PaymentGatewayConfig {
   id: 'gateway-intl-card' | 'gateway-shetab-irr' | 'gateway-crypto-transfer';
@@ -169,6 +171,7 @@ type AdminTab =
   | 'users'
   | 'market-sync'
   | 'services'
+  | 'pricing'
   | 'products'
   | 'gateways'
   | 'pages';
@@ -443,6 +446,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       id: 'services',
       label: t('admin.tabs.services', { count: services.length }),
       icon: <Layers className="w-4 h-4" />,
+    },
+    {
+      id: 'pricing',
+      label: t('admin.tabs.pricing'),
+      icon: <Tags className="w-4 h-4" />,
     },
     {
       id: 'products',
@@ -1577,6 +1585,9 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   </div>
                 </div>
               )}
+
+              {/* TAB: PACKAGES & PRICING (LIVE SUPABASE) */}
+              {activeTab === 'pricing' && <AdminPricingSection lang={lang} />}
 
               {/* TAB 6: MANAGE SUPERMARKET PRODUCTS */}
               {activeTab === 'products' && (
