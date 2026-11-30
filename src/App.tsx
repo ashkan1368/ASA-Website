@@ -83,9 +83,9 @@ import {
   AuthProfileModal,
   RegisteredFamilyUser,
   BackdoorOrderRecord,
-  INITIAL_REGISTERED_USERS,
-  INITIAL_BACKDOOR_ORDERS,
 } from './components/AuthProfileModal';
+import { supabase, type Profile } from './lib/supabase';
+import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
 import {
   fetchLiveSupermarketPricing,
   DEFAULT_SUPERMARKET_APIS,
@@ -151,6 +151,46 @@ const INITIAL_LAST_ORDER: LastOrderSnapshot = {
   residenceAddress: 'زعفرانیه، منطقه ۱ تهران',
 };
 
+/**
+ * Phase 1 wiring: the UI renders a RegisteredFamilyUser-shaped object, but
+ * it is now derived from the Supabase Auth session + the public.profiles
+ * row — never from local demo data. When the profiles row does not exist
+ * yet, it falls back to the auth user's metadata / email (see
+ * ASA-phase1-wiring/WIRING-PLAN.md §2–§3).
+ */
+function adaptSessionUser(
+  authUser: SupabaseUser,
+  profile: Profile | null,
+  previous: RegisteredFamilyUser | null
+): RegisteredFamilyUser {
+  const meta = (authUser.user_metadata ?? {}) as Record<string, unknown>;
+  const metaStr = (key: string): string =>
+    typeof meta[key] === 'string' ? (meta[key] as string) : '';
+  return {
+    id: authUser.id,
+    fullName:
+      profile?.full_name || metaStr('full_name') || authUser.email || '',
+    email: profile?.email || authUser.email || '',
+    phoneOrWhatsapp: profile?.whatsapp || metaStr('whatsapp'),
+    countryOfResidence:
+      profile?.country_of_residence || metaStr('country_of_residence'),
+    // The schema's app_role enum collapses onto the UI's two labels:
+    // only 'admin' opens the admin entry point.
+    role: profile?.role === 'admin' ? 'admin_steward' : 'family_member',
+    membershipTier: 'Gold',
+    verifiedStatus: authUser.email_confirmed_at
+      ? 'verified'
+      : 'pending_review',
+    createdAt: (profile?.created_at || authUser.created_at || '').slice(0, 10),
+    // Parent dossier rows (recipients + care_profiles) are wired in a later
+    // step; keep the locally edited dossier for the same signed-in user.
+    parentProfile:
+      previous && previous.id === authUser.id
+        ? previous.parentProfile
+        : INITIAL_PARENT_CARE_PROFILE,
+  };
+}
+
 export default function App() {
   // Full JSON-based Localization Framework state ('fa' | 'en')
   const { lang, setLang, isFa, t } = useLocalization();
@@ -182,12 +222,48 @@ export default function App() {
   const [isParentProfileOpen, setIsParentProfileOpen] =
     useState<boolean>(false);
 
-  // Registered Family Users, Active Logged-in User & Auth Modal State
-  const [registeredUsers, setRegisteredUsers] = useState<RegisteredFamilyUser[]>(
-    INITIAL_REGISTERED_USERS
-  );
+  // Supabase Auth: the session is the single source of truth for the
+  // signed-in user (Phase 1 wiring). currentUser is derived from the
+  // session + public.profiles row by the effect below.
+  const [session, setSession] = useState<Session | null>(null);
   const [currentUser, setCurrentUser] = useState<RegisteredFamilyUser | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const applySession = async (nextSession: Session | null) => {
+      setSession(nextSession);
+      if (!nextSession?.user) {
+        setCurrentUser(null);
+        return;
+      }
+      const { data } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', nextSession.user.id)
+        .maybeSingle();
+      if (cancelled) return;
+      const profile = (data as Profile | null) ?? null;
+      setCurrentUser((prev) =>
+        adaptSessionUser(nextSession.user, profile, prev)
+      );
+    };
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => applySession(data.session))
+      .catch(() => applySession(null));
+    const { data: authSubscription } = supabase.auth.onAuthStateChange(
+      (_event, nextSession) => {
+        void applySession(nextSession);
+      }
+    );
+    return () => {
+      cancelled = true;
+      authSubscription.subscription.unsubscribe();
+    };
+  }, []);
   const [isWaitlistModalOpen, setIsWaitlistModalOpen] = useState<boolean>(false);
   const [waitlistDistrictCode, setWaitlistDistrictCode] = useState<
     string | undefined
@@ -733,11 +809,8 @@ export default function App() {
             )
           )
         }
-        registeredUsers={registeredUsers}
+        registeredUsers={currentUser ? [currentUser] : []}
         onUpdateRegisteredUser={(updated) => {
-          setRegisteredUsers((prev) =>
-            prev.map((u) => (u.id === updated.id ? updated : u))
-          );
           if (currentUser?.id === updated.id) {
             setCurrentUser(updated);
             setParentProfile(updated.parentProfile);
@@ -762,25 +835,6 @@ export default function App() {
         lang={lang}
         currency={currency}
         currentUser={currentUser}
-        registeredUsers={registeredUsers}
-        userOrders={backdoorOrders}
-        onLoginUser={(user) => {
-          setCurrentUser(user);
-          setParentProfile(user.parentProfile);
-        }}
-        onRegisterUser={(newUser) => {
-          setRegisteredUsers((prev) => [newUser, ...prev]);
-          setCurrentUser(newUser);
-          setParentProfile(newUser.parentProfile);
-        }}
-        onUpdateUser={(updated) => {
-          setRegisteredUsers((prev) =>
-            prev.map((u) => (u.id === updated.id ? updated : u))
-          );
-          setCurrentUser(updated);
-          setParentProfile(updated.parentProfile);
-        }}
-        onLogout={() => setCurrentUser(null)}
         onOpenOrderTracking={(ord) => {
           const derivedReceiptItems = [
             ...ord.productSummaries.map((summary, i) => ({
@@ -851,9 +905,6 @@ export default function App() {
           if (currentUser) {
             const nextUser = { ...currentUser, parentProfile: updated };
             setCurrentUser(nextUser);
-            setRegisteredUsers((prev) =>
-              prev.map((u) => (u.id === nextUser.id ? nextUser : u))
-            );
           }
         }}
       />
