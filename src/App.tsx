@@ -85,6 +85,7 @@ import {
   BackdoorOrderRecord,
 } from './components/AuthProfileModal';
 import { supabase, type Profile } from './lib/supabase';
+import { useSiteContent } from './lib/useSiteContent';
 import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
 import {
   fetchLiveSupermarketPricing,
@@ -194,6 +195,15 @@ function adaptSessionUser(
 export default function App() {
   // Full JSON-based Localization Framework state ('fa' | 'en')
   const { lang, setLang, isFa, t } = useLocalization();
+
+  // CMS step 1: admin-editable site copy (public.site_content, managed
+  // in Admin → Content). Every c()/ct() call falls back to the exact
+  // text rendered before the CMS existed, so the page is unchanged
+  // until an admin saves a new value. See src/lib/useSiteContent.ts.
+  const { get: contentGet, loaded: contentLoaded } = useSiteContent(lang);
+  const c = (key: string, faValue: string, enValue: string) =>
+    contentGet(key, isFa ? faValue : enValue);
+  const ct = (key: string) => contentGet(key, t(key));
 
   // Global Currency Toggle ('USD' | 'EUR' | 'IRR') for order estimation
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
@@ -665,7 +675,7 @@ export default function App() {
 
     if (activeSection === 'services') {
       items.push({
-        label: t('breadcrumbs.services'),
+        label: ct('breadcrumbs.services'),
         onClick: () => {
           setSelectedDept('All Divisions');
           scrollToSection('services');
@@ -680,7 +690,7 @@ export default function App() {
       }
     } else if (activeSection === 'supermarket') {
       items.push({
-        label: t('breadcrumbs.supermarket'),
+        label: ct('breadcrumbs.supermarket'),
         onClick: () => {
           setSelectedCategory('All Provisions');
           scrollToSection('supermarket');
@@ -695,18 +705,18 @@ export default function App() {
       }
     } else if (activeSection === 'team') {
       items.push({
-        label: t('breadcrumbs.team'),
+        label: ct('breadcrumbs.team'),
         isActive: true,
       });
     } else if (activeSection === 'philosophy') {
       items.push({
-        label: t('breadcrumbs.philosophy'),
+        label: ct('breadcrumbs.philosophy'),
         isActive: true,
       });
     }
 
     return items;
-  }, [activeSection, selectedDept, selectedCategory, isFa, siteConfig, t]);
+  }, [activeSection, selectedDept, selectedCategory, isFa, siteConfig, t, contentLoaded]);
 
   const ChevronSeparator = isFa ? ChevronLeft : ChevronRight;
 
@@ -986,7 +996,7 @@ export default function App() {
               >
                 <LayoutGrid className="w-3.5 h-3.5 text-[#C8A96A] shrink-0" />
                 <span className="font-medium whitespace-nowrap text-[11px] sm:text-xs">
-                  {t('header.servicesAndMarket')}
+                  {ct('header.servicesAndMarket')}
                 </span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-[#C8A96A] transition-transform duration-200 shrink-0 ${
@@ -1011,7 +1021,7 @@ export default function App() {
                         <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
                           <span className="text-[11px] uppercase tracking-[0.16em] text-[#C8A96A] font-semibold flex items-center gap-1.5">
                             <Layers className="w-3.5 h-3.5" />
-                            <span>{t('header.pillarServices')}</span>
+                            <span>{ct('header.pillarServices')}</span>
                           </span>
                           <span className="text-[10px] text-[#9E988E] font-mono">
                             {isFa
@@ -1058,13 +1068,15 @@ export default function App() {
                           <span className="text-[11px] uppercase tracking-[0.16em] text-[#C8A96A] font-semibold flex items-center gap-1.5">
                             <ShoppingBag className="w-3.5 h-3.5" />
                             <span>
-                              {isFa
-                                ? '۲. سوپرمارکت و آسا خوراک'
-                                : '2. Family Supermarket'}
+                              {c(
+                                'header.familySupermarket',
+                                '۲. سوپرمارکت و آسا خوراک',
+                                '2. Family Supermarket'
+                              )}
                             </span>
                           </span>
                           <span className="text-[10px] text-[#3E7B5E] font-mono">
-                            {isFa ? '۰٪ سود کالا' : '0% Markup'}
+                            {c('header.zeroMarkupBadge', '۰٪ سود کالا', '0% Markup')}
                           </span>
                         </div>
                         <div className="grid grid-cols-1 gap-1.5 max-h-56 overflow-y-auto no-scrollbar">
@@ -1116,7 +1128,7 @@ export default function App() {
                         >
                           <Film className="w-3.5 h-3.5 text-[#C8A96A]" />
                           <span>
-                            {isFa ? 'ویدیوی همراهان ما' : 'Meet Our Stewards'}
+                            {c('header.teamVideos', 'ویدیوی همراهان ما', 'Meet Our Stewards')}
                           </span>
                         </button>
 
@@ -1133,7 +1145,9 @@ export default function App() {
                           className="px-3 py-1.5 bg-[#0D0F0E] border border-white/10 hover:border-[#C8A96A] text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
                         >
                           <MapPin className="w-3.5 h-3.5 text-[#C8A96A]" />
-                          <span>{isFa ? 'مناطق پوشش و سوالات' : 'Coverage & FAQs'}</span>
+                          <span>
+                            {c('header.coverageAndFaqs', 'مناطق پوشش و سوالات', 'Coverage & FAQs')}
+                          </span>
                         </button>
 
                         <button
@@ -1145,7 +1159,9 @@ export default function App() {
                           className="px-3 py-1.5 bg-[#0D0F0E] border border-[#C8A96A]/40 hover:border-[#C8A96A] text-[#C8A96A] flex items-center gap-1.5 cursor-pointer"
                         >
                           <Settings className="w-3.5 h-3.5" />
-                          <span>{isFa ? 'پنل مدیریت (Admin)' : 'Admin Panel'}</span>
+                          <span>
+                            {c('header.adminPanel', 'پنل مدیریت (Admin)', 'Admin Panel')}
+                          </span>
                         </button>
                       </div>
 
@@ -1160,7 +1176,7 @@ export default function App() {
                       >
                         <Compass className="w-3.5 h-3.5" />
                         <span>
-                          {isFa ? 'راهنمای ۳ مرحله‌ای سایت' : 'Start Welcome Tour'}
+                          {c('header.welcomeTour', 'راهنمای ۳ مرحله‌ای سایت', 'Start Welcome Tour')}
                         </span>
                       </button>
                     </div>
@@ -1183,14 +1199,14 @@ export default function App() {
                 <>
                   <Check className="w-3.5 h-3.5" />
                   <span className="text-[11px] font-semibold">
-                    {t('header.reorderRestored')}
+                    {ct('header.reorderRestored')}
                   </span>
                 </>
               ) : (
                 <>
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span className="text-[11px] font-medium">
-                    {t('header.reorderFromLast')}
+                    {ct('header.reorderFromLast')}
                   </span>
                 </>
               )}
@@ -1202,7 +1218,7 @@ export default function App() {
               className="hidden md:flex px-3 py-2 bg-[#151816] border border-[#3E7B5E]/60 hover:border-[#C8A96A] text-[#F5F2EB] items-center gap-2 transition-all cursor-pointer whitespace-nowrap"
             >
               <span className="w-2 h-2 rounded-full bg-[#3E7B5E] animate-pulse" />
-              <span className="text-[11px]">{t('header.liveTrackingPrefix')}</span>
+              <span className="text-[11px]">{ct('header.liveTrackingPrefix')}</span>
               <span className="text-[11px] text-[#C8A96A] font-semibold">
                 {isFa
                   ? stageBadgesFa[activeTrackedOrder.currentStageIndex]
@@ -1215,7 +1231,7 @@ export default function App() {
               className="hidden sm:flex px-3 py-2 border border-[#C8A96A]/40 text-[#C8A96A] hover:bg-[#C8A96A] hover:text-[#0D0F0E] transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <Globe className="w-3.5 h-3.5" />
-              <span>{t('header.switchLanguageLabel')}</span>
+              <span>{ct('header.switchLanguageLabel')}</span>
             </button>
           </nav>
 
@@ -1249,7 +1265,7 @@ export default function App() {
               <Mic className="w-3.5 h-3.5 hidden sm:inline" />
               <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span className="whitespace-nowrap">
-                {t('header.orderDrawerButton')}
+                {ct('header.orderDrawerButton')}
               </span>
               <span className="font-mono bg-[#0D0F0E] text-[#C8A96A] px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px]">
                 {isFa ? totalOrderCount.toLocaleString('fa-IR') : totalOrderCount}
@@ -1323,8 +1339,8 @@ export default function App() {
               <User className="w-3 h-3 text-[#C8A96A]" />
               <span>
                 {currentUser
-                  ? `${t('header.myAccountPrefix')} (${currentUser.fullName.split(' ')[0]})`
-                  : t('header.signInOrJoin')}
+                  ? `${ct('header.myAccountPrefix')} (${currentUser.fullName.split(' ')[0]})`
+                  : ct('header.signInOrJoin')}
               </span>
             </button>
 
@@ -1335,7 +1351,7 @@ export default function App() {
               className="px-2.5 py-1 bg-[#151816] border border-[#C8A96A]/45 hover:bg-[#C8A96A] hover:text-[#0D0F0E] text-[#C8A96A] flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
             >
               <Settings className="w-3 h-3" />
-              <span>{t('header.adminPanel')}</span>
+              <span>{ct('header.adminPanel')}</span>
             </button>
 
             {/* Live Supermarket Price Sync Status Badge */}
@@ -1347,9 +1363,15 @@ export default function App() {
               >
                 <RefreshCw className="w-3 h-3 text-[#C8A96A]" />
                 <span>
-                  {t('header.livePricesConnected', {
-                    count: latestSyncReport.connectedStoresCount,
-                  })}
+                  {contentGet(
+                    'header.livePricesConnected',
+                    t('header.livePricesConnected', {
+                      count: latestSyncReport.connectedStoresCount,
+                    })
+                  ).replace(
+                    '{count}',
+                    String(latestSyncReport.connectedStoresCount)
+                  )}
                 </span>
               </button>
             )}
@@ -1363,7 +1385,7 @@ export default function App() {
               className="hidden sm:inline-flex px-2.5 py-1 bg-[#151816] border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Compass className="w-3 h-3 text-[#C8A96A]" />
-              <span>{t('header.welcomeTour')}</span>
+              <span>{ct('header.welcomeTour')}</span>
             </button>
 
             <button
@@ -1377,7 +1399,7 @@ export default function App() {
               className="hidden md:inline-flex px-2.5 py-1 bg-[#151816] border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Play className="w-3 h-3 text-[#C8A96A]" />
-              <span>{t('header.logoMotion')}</span>
+              <span>{ct('header.logoMotion')}</span>
             </button>
 
             <button
@@ -1386,7 +1408,7 @@ export default function App() {
               className="px-2.5 py-1 bg-[#151816] border border-[#3E7B5E]/70 hover:bg-[#C8A96A] hover:text-[#0D0F0E] hover:border-[#C8A96A] text-[#8FE3B8] inline-flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
             >
               <Download className="w-3 h-3 text-[#C8A96A]" />
-              <span>{t('header.standaloneHtml')}</span>
+              <span>{ct('header.standaloneHtml')}</span>
             </button>
 
             {/* Multi-Currency Toggle */}
@@ -1462,9 +1484,12 @@ export default function App() {
                 <div className="inline-flex items-center gap-2 border border-[#C8A96A]/50 bg-[#151816]/90 backdrop-blur-md px-3.5 py-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#C8A96A]" />
                   <span className="text-[11px] uppercase tracking-[0.16em] text-[#C8A96A] font-semibold">
-                    {isFa
-                      ? `آسـا: ${siteConfig.brandMottoFa}`
-                      : `ASA: ${siteConfig.brandMottoEn}`}
+                    {isFa ? 'آسـا: ' : 'ASA: '}
+                    {c(
+                      'brand.motto',
+                      siteConfig.brandMottoFa,
+                      siteConfig.brandMottoEn
+                    )}
                   </span>
                 </div>
 
@@ -1472,33 +1497,32 @@ export default function App() {
                 <span className="inline-flex items-center gap-1.5 text-[11px] text-[#3E7B5E] bg-[#3E7B5E]/15 border border-[#3E7B5E]/35 px-3 py-1.5 font-medium">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>
-                    {isFa
-                      ? siteConfig.operationalCityNoteFa
-                      : siteConfig.operationalCityNoteEn}
+                    {c(
+                      'brand.coverageNote',
+                      siteConfig.operationalCityNoteFa,
+                      siteConfig.operationalCityNoteEn
+                    )}
                   </span>
                 </span>
               </div>
 
               <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl leading-[1.15] tracking-tight text-[#F5F2EB]">
-                {isFa ? (
-                  <>
-                    {siteConfig.heroTitleFa}{' '}
-                    <span className="italic font-normal text-[#C8A96A]">
-                      {siteConfig.heroHighlightFa}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    {siteConfig.heroTitleEn}{' '}
-                    <span className="italic font-normal text-[#C8A96A]">
-                      {siteConfig.heroHighlightEn}
-                    </span>
-                  </>
-                )}
+                {c('hero.title', siteConfig.heroTitleFa, siteConfig.heroTitleEn)}{' '}
+                <span className="italic font-normal text-[#C8A96A]">
+                  {c(
+                    'hero.highlight',
+                    siteConfig.heroHighlightFa,
+                    siteConfig.heroHighlightEn
+                  )}
+                </span>
               </h1>
 
               <p className="text-sm sm:text-lg text-[#9E988E] max-w-xl leading-relaxed">
-                {isFa ? siteConfig.heroSubtitleFa : siteConfig.heroSubtitleEn}
+                {c(
+                  'hero.subtitle',
+                  siteConfig.heroSubtitleFa,
+                  siteConfig.heroSubtitleEn
+                )}
               </p>
 
               {/* Direct Action Triggers + Reorder from Last */}
@@ -1511,7 +1535,9 @@ export default function App() {
                   }}
                   className="px-5 sm:px-6 py-3.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.15em] font-semibold flex items-center gap-2 transition-all shadow-[0_0_28px_rgba(200,169,106,0.35)]"
                 >
-                  <span>{isFa ? 'انتخاب سریع خدمات' : 'Choose Services'}</span>
+                  <span>
+                    {c('hero.primaryCta', 'انتخاب سریع خدمات', 'Choose Services')}
+                  </span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <a
@@ -1522,7 +1548,9 @@ export default function App() {
                   }}
                   className="px-5 sm:px-6 py-3.5 bg-[#151816]/90 hover:bg-white/[0.08] text-[#F5F2EB] border border-white/20 hover:border-[#C8A96A] text-xs uppercase tracking-[0.15em] font-semibold flex items-center gap-2 transition-all"
                 >
-                  <span>{isFa ? 'سوپرمارکت و آسا خوراک' : 'Shop Supermarket'}</span>
+                  <span>
+                    {c('hero.secondaryCta', 'سوپرمارکت و آسا خوراک', 'Shop Supermarket')}
+                  </span>
                   <ChevronSeparator className="w-4 h-4 text-[#C8A96A]" />
                 </a>
                 <button
@@ -1531,7 +1559,9 @@ export default function App() {
                   className="px-4 sm:px-5 py-3.5 bg-[#2E5A44]/50 hover:bg-[#2E5A44] text-[#F5F2EB] border border-[#3E7B5E] text-xs uppercase tracking-[0.13em] font-semibold flex items-center gap-2 transition-all cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4 text-[#C8A96A]" />
-                  <span>{isFa ? 'تکرار آخرین سفارش' : 'Reorder from Last'}</span>
+                  <span>
+                    {c('hero.reorderCta', 'تکرار آخرین سفارش', 'Reorder from Last')}
+                  </span>
                 </button>
               </div>
             </motion.div>
@@ -1547,42 +1577,44 @@ export default function App() {
                 <div>
                   <span className="text-[10px] uppercase tracking-[0.18em] text-[#C8A96A] flex items-center gap-1.5 font-semibold">
                     <Zap className="w-3.5 h-3.5 fill-current" />
-                    {isFa ? 'آسایش · سهولت · آرامش' : 'Express Order Summary'}
+                    {c('hero.expressEyebrow', 'آسایش · سهولت · آرامش', 'Express Order Summary')}
                   </span>
                   <h3 className="font-serif text-lg sm:text-xl text-[#F5F2EB] mt-0.5">
-                    {isFa
-                      ? 'ثبت فوری سفارش در کمتر از ۱ دقیقه'
-                      : 'Wrap Up & Dispatch in 60 Seconds'}
+                    {c(
+                      'hero.expressTitle',
+                      'ثبت فوری سفارش در کمتر از ۱ دقیقه',
+                      'Wrap Up & Dispatch in 60 Seconds'
+                    )}
                   </h3>
                 </div>
                 <span className="font-mono text-[11px] text-[#3E7B5E] bg-[#3E7B5E]/15 px-2.5 py-1 border border-[#3E7B5E]/30">
-                  {isFa ? '۰٪ سود پنهان کالا' : '0% Item Markup'}
+                  {c('hero.expressBadge', '۰٪ سود پنهان کالا', '0% Item Markup')}
                 </span>
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                 <div className="bg-[#0D0F0E] border border-white/10 p-2.5 sm:p-3">
                   <span className="text-[#C8A96A] font-semibold block mb-0.5">
-                    {isFa ? '۱. سهولت' : '1. Ease'}
+                    {c('hero.step1Title', '۱. سهولت', '1. Ease')}
                   </span>
                   <span className="text-[11px] text-[#9E988E]">
-                    {isFa ? 'کلیکی یا صوتی' : 'Click or Voice'}
+                    {c('hero.step1Sub', 'کلیکی یا صوتی', 'Click or Voice')}
                   </span>
                 </div>
                 <div className="bg-[#0D0F0E] border border-white/10 p-2.5 sm:p-3">
                   <span className="text-[#C8A96A] font-semibold block mb-0.5">
-                    {isFa ? '۲. آسایش' : '2. Comfort'}
+                    {c('hero.step2Title', '۲. آسایش', '2. Comfort')}
                   </span>
                   <span className="text-[11px] text-[#9E988E]">
-                    {isFa ? 'با فاکتور رسمی' : 'Store Receipt'}
+                    {c('hero.step2Sub', 'با فاکتور رسمی', 'Store Receipt')}
                   </span>
                 </div>
                 <div className="bg-[#0D0F0E] border border-white/10 p-2.5 sm:p-3">
                   <span className="text-[#C8A96A] font-semibold block mb-0.5">
-                    {isFa ? '۳. آرامش' : '3. Peace'}
+                    {c('hero.step3Title', '۳. آرامش', '3. Peace')}
                   </span>
                   <span className="text-[11px] text-[#9E988E]">
-                    {isFa ? 'گزارش خانواده' : 'Family Report'}
+                    {c('hero.step3Sub', 'گزارش خانواده', 'Family Report')}
                   </span>
                 </div>
               </div>
@@ -1602,7 +1634,7 @@ export default function App() {
                   onClick={() => setIsOrderDrawerOpen(true)}
                   className="px-5 py-3 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.14em] font-semibold transition-all cursor-pointer shadow-[0_0_20px_rgba(200,169,106,0.3)]"
                 >
-                  {isFa ? 'تکمیل و پرداخت ←' : 'Checkout Now →'}
+                  {c('hero.checkoutCta', 'تکمیل و پرداخت ←', 'Checkout Now →')}
                 </button>
               </div>
             </motion.div>
@@ -1616,10 +1648,10 @@ export default function App() {
               className="luxury-metric-glow bg-[#151816]/80 border border-white/10 p-3.5 sm:p-4 cursor-default"
             >
               <span className="font-mono text-lg sm:text-2xl text-[#C8A96A] block mb-0.5">
-                {isFa ? 'آسایش · سهولت · آرامش' : '3 Core Pillars'}
+                {ct('hero.metricPillarsTitle')}
               </span>
               <span className="text-[11px] sm:text-xs text-[#9E988E]">
-                {isFa ? 'همراه · خوراک · پزشک' : 'Hamrah · Khoraak · Pezeshk'}
+                {ct('hero.metricPillarsSub')}
               </span>
             </motion.div>
 
@@ -1629,10 +1661,10 @@ export default function App() {
               className="luxury-metric-glow bg-[#151816]/80 border border-white/10 p-3.5 sm:p-4 cursor-default"
             >
               <span className="font-mono text-lg sm:text-2xl text-[#C8A96A] block mb-0.5">
-                {t('hero.metricReceiptTitle')}
+                {ct('hero.metricReceiptTitle')}
               </span>
               <span className="text-[11px] sm:text-xs text-[#9E988E]">
-                {t('hero.metricReceiptSub')}
+                {ct('hero.metricReceiptSub')}
               </span>
             </motion.div>
 
@@ -1642,10 +1674,10 @@ export default function App() {
               className="luxury-metric-glow bg-[#151816]/80 border border-white/10 p-3.5 sm:p-4 cursor-default"
             >
               <span className="font-mono text-lg sm:text-2xl text-[#C8A96A] block mb-0.5">
-                {t('hero.metricGatewaysTitle')}
+                {ct('hero.metricGatewaysTitle')}
               </span>
               <span className="text-[11px] sm:text-xs text-[#9E988E]">
-                {t('hero.metricGatewaysSub')}
+                {ct('hero.metricGatewaysSub')}
               </span>
             </motion.div>
 
@@ -1655,10 +1687,10 @@ export default function App() {
               className="luxury-metric-glow bg-[#151816]/80 border border-white/10 p-3.5 sm:p-4 cursor-default"
             >
               <span className="font-mono text-lg sm:text-2xl text-[#C8A96A] block mb-0.5">
-                {t('hero.metricReportTitle')}
+                {ct('hero.metricReportTitle')}
               </span>
               <span className="text-[11px] sm:text-xs text-[#9E988E]">
-                {t('hero.metricReportSub')}
+                {ct('hero.metricReportSub')}
               </span>
             </motion.div>
           </div>
@@ -1743,26 +1775,30 @@ export default function App() {
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#C8A96A] mb-2">
                 <MapPin className="w-4 h-4" />
                 <span>
-                  {isFa
-                    ? 'محدوده فعلی عملیات آسا (تهران)'
-                    : 'Current Operational Coverage (Tehran)'}
+                  {c(
+                    'coverage.eyebrow',
+                    'محدوده فعلی عملیات آسا (تهران)',
+                    'Current Operational Coverage (Tehran)'
+                  )}
                 </span>
               </div>
               <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mb-3">
-                {isFa
-                  ? 'بررسی سریع محله خانواده (در حال حاضر فعال در تهران)'
-                  : 'Check Your Family’s Neighborhood (Currently Active in Tehran)'}
+                {c(
+                  'coverage.title',
+                  'بررسی سریع محله خانواده (در حال حاضر فعال در تهران)',
+                  'Check Your Family’s Neighborhood (Currently Active in Tehran)'
+                )}
               </h3>
 
               <input
                 type="text"
                 value={neighborhoodQuery}
                 onChange={(e) => setNeighborhoodQuery(e.target.value)}
-                placeholder={
-                  isFa
-                    ? 'جستجوی محله (مثلاً: زعفرانیه، نیاوران، سعادت‌آباد، ونک)...'
-                    : 'Type a neighborhood (e.g., Zafaranieh, Niavaran, Vanak)...'
-                }
+                placeholder={c(
+                  'coverage.searchPlaceholder',
+                  'جستجوی محله (مثلاً: زعفرانیه، نیاوران، سعادت‌آباد، ونک)...',
+                  'Type a neighborhood (e.g., Zafaranieh, Niavaran, Vanak)...'
+                )}
                 className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder-[#9E988E]/60 outline-none mb-4"
               />
 
@@ -1773,9 +1809,10 @@ export default function App() {
                       <Check className="w-4 h-4 shrink-0 mt-0.5" />
                       <div>
                         <p className="text-[#F5F2EB] font-semibold">
+                          {c('coverage.activePrefix', 'تحت پوشش فعال: ', 'Active Coverage: ')}
                           {isFa
-                            ? `تحت پوشش فعال: ${matchedNeighborhoodZone.nameFa}`
-                            : `Active Coverage: ${matchedNeighborhoodZone.nameEn}`}
+                            ? matchedNeighborhoodZone.nameFa
+                            : matchedNeighborhoodZone.nameEn}
                         </p>
                         <p className="text-[#9E988E]">
                           {isFa
@@ -1787,9 +1824,13 @@ export default function App() {
                   ) : (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                       <p className="text-[#C8A96A]">
-                        {isFa
-                          ? `محله «${neighborhoodQuery}» در فاز بعدی توسعه آسا در تهران قرار دارد.`
-                          : `"${neighborhoodQuery}" is in our upcoming Tehran expansion phase.`}
+                        {c('coverage.expansionPrefix', 'محله «', '"')}
+                        {neighborhoodQuery}
+                        {c(
+                          'coverage.expansionSuffix',
+                          '» در فاز بعدی توسعه آسا در تهران قرار دارد.',
+                          '" is in our upcoming Tehran expansion phase.'
+                        )}
                       </p>
                       <button
                         type="button"
@@ -1799,9 +1840,11 @@ export default function App() {
                         }}
                         className="px-3 py-1.5 bg-[#C8A96A] text-[#0D0F0E] font-bold text-xs whitespace-nowrap cursor-pointer shrink-0"
                       >
-                        {isFa
-                          ? 'ثبت در فهرست انتظار محله ←'
-                          : 'Join District Waitlist →'}
+                        {c(
+                          'coverage.waitlistCta',
+                          'ثبت در فهرست انتظار محله ←',
+                          'Join District Waitlist →'
+                        )}
                       </button>
                     </div>
                   )}
@@ -1848,9 +1891,11 @@ export default function App() {
               </div>
               <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
                 <span className="text-[11px] text-[#9E988E]">
-                  {isFa
-                    ? 'محله والدین شما خارج از مناطق ۱ تا ۶ است؟'
-                    : 'Parents live outside Districts 1–6?'}
+                  {c(
+                    'coverage.outsidePrompt',
+                    'محله والدین شما خارج از مناطق ۱ تا ۶ است؟',
+                    'Parents live outside Districts 1–6?'
+                  )}
                 </span>
                 <button
                   type="button"
@@ -1860,9 +1905,11 @@ export default function App() {
                   }}
                   className="text-[#C8A96A] hover:underline font-semibold text-xs cursor-pointer"
                 >
-                  {isFa
-                    ? 'ثبت در فهرست انتظار افتتاح محله ←'
-                    : 'Join Expansion Waitlist →'}
+                  {c(
+                    'coverage.waitlistCtaLong',
+                    'ثبت در فهرست انتظار افتتاح محله ←',
+                    'Join Expansion Waitlist →'
+                  )}
                 </button>
               </div>
             </div>
@@ -1875,39 +1922,45 @@ export default function App() {
                 <span className="text-xs uppercase tracking-[0.18em] text-[#C8A96A] flex items-center gap-1.5">
                   <FileCheck2 className="w-4 h-4" />
                   <span>
-                    {isFa
-                      ? 'نمونه «گزارش واقعی خانواده»'
-                      : 'Sample Factual Family Update'}
+                    {c(
+                      'familyUpdate.eyebrow',
+                      'نمونه «گزارش واقعی خانواده»',
+                      'Sample Factual Family Update'
+                    )}
                   </span>
                 </span>
                 <span className="font-mono text-[11px] text-[#3E7B5E] bg-[#3E7B5E]/15 px-2.5 py-0.5 border border-[#3E7B5E]/30">
-                  {isFa ? 'پس از هر خدمت' : 'After Every Visit'}
+                  {c('familyUpdate.badge', 'پس از هر خدمت', 'After Every Visit')}
                 </span>
               </div>
 
               <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mb-4">
-                {isFa
-                  ? 'گزارش مستند به همراه تصویر فاکتور رسمی'
-                  : 'Documented Summary & Official Store Receipt'}
+                {c(
+                  'familyUpdate.title',
+                  'گزارش مستند به همراه تصویر فاکتور رسمی',
+                  'Documented Summary & Official Store Receipt'
+                )}
               </h3>
 
               <div className="bg-[#0D0F0E] border border-white/15 p-4 space-y-3 text-xs">
                 <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                   <span className="text-[#C8A96A] font-mono">
                     REF: ASA-849201 ·{' '}
-                    {isFa
-                      ? 'خانواده نمونه (زعفرانیه)'
-                      : 'Sample family (Zafaranieh)'}
+                    {c(
+                      'familyUpdate.sampleFamily',
+                      'خانواده نمونه (زعفرانیه)',
+                      'Sample family (Zafaranieh)'
+                    )}
                   </span>
                   <span className="text-[11px] text-[#3E7B5E]">
-                    {isFa ? 'تاییدشده' : 'Verified'}
+                    {c('familyUpdate.verified', 'تاییدشده', 'Verified')}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 text-[11px]">
                   <div className="bg-[#151816] p-2.5 border border-white/5">
                     <span className="text-[#9E988E] block">
-                      {isFa ? 'ساعت حضور:' : 'Visit Time:'}
+                      {c('familyUpdate.visitTimeLabel', 'ساعت حضور:', 'Visit Time:')}
                     </span>
                     <span className="font-mono text-[#F5F2EB]">
                       14:10 – 16:05 IRST
@@ -1915,33 +1968,37 @@ export default function App() {
                   </div>
                   <div className="bg-[#151816] p-2.5 border border-white/5">
                     <span className="text-[#9E988E] block">
-                      {isFa ? 'فاکتور رسمی فروشگاه:' : 'Store Receipt:'}
+                      {c('familyUpdate.receiptLabel', 'فاکتور رسمی فروشگاه:', 'Store Receipt:')}
                     </span>
                     <span className="font-mono text-[#C8A96A]">
-                      {isFa ? 'پیوست شده (۱۰۰٪ منطبق)' : 'Attached (100% Match)'}
+                      {c('familyUpdate.receiptValue', 'پیوست شده (۱۰۰٪ منطبق)', 'Attached (100% Match)')}
                     </span>
                   </div>
                 </div>
 
                 <p className="text-[#F5F2EB]/85 leading-relaxed">
-                  {isFa
-                    ? 'تمامی اقلام میوه دست‌چین، لبنیات و بسته‌های کم‌نمک «آسا خوراک» در یخچال چیده شد و برگه نوبت کلینیک چشم‌پزشکی روز سه‌شنبه تحویل گردید.'
-                    : 'All hand-picked produce, dairy, and dated low-sodium Asa Khoraak meals were arranged in the fridge, and Tuesday’s clinic appointment slip was confirmed.'}
+                  {c(
+                    'familyUpdate.body',
+                    'تمامی اقلام میوه دست‌چین، لبنیات و بسته‌های کم‌نمک «آسا خوراک» در یخچال چیده شد و برگه نوبت کلینیک چشم‌پزشکی روز سه‌شنبه تحویل گردید.',
+                    'All hand-picked produce, dairy, and dated low-sodium Asa Khoraak meals were arranged in the fridge, and Tuesday’s clinic appointment slip was confirmed.'
+                  )}
                 </p>
               </div>
             </div>
 
             <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
               <span className="text-[#9E988E]">
-                {isFa
-                  ? 'ارسال از طریق پنل، واتساپ و ایمیل'
-                  : 'Sent via Portal, WhatsApp & Email'}
+                {c(
+                  'familyUpdate.channels',
+                  'ارسال از طریق پنل، واتساپ و ایمیل',
+                  'Sent via Portal, WhatsApp & Email'
+                )}
               </span>
               <button
                 onClick={() => setIsTrackingModalOpen(true)}
                 className="text-[#C8A96A] hover:underline font-medium cursor-pointer"
               >
-                {isFa ? 'مشاهده رهگیری زنده ←' : 'Open Live Tracker →'}
+                {c('familyUpdate.trackerCta', 'مشاهده رهگیری زنده ←', 'Open Live Tracker →')}
               </button>
             </div>
           </div>
@@ -1952,34 +2009,41 @@ export default function App() {
           <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mb-8 flex items-center gap-2.5">
             <Quote className="w-5 h-5 text-[#C8A96A]" />
             <span>
-              {isFa
-                ? 'تجربه خانواده‌ها با آسا (آسایش · سهولت · آرامش)'
-                : 'What Families Say About ASA'}
+              {c(
+                'testimonials.title',
+                'تجربه خانواده‌ها با آسا (آسایش · سهولت · آرامش)',
+                'What Families Say About ASA'
+              )}
             </span>
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {CLIENT_TESTIMONIALS.map((t, idx) => (
+            {CLIENT_TESTIMONIALS.map((t, idx) => {
+              const quote = c(`testimonials.t${idx + 1}.quote`, t.quoteFa, t.quote);
+              const author = c(`testimonials.t${idx + 1}.author`, t.authorFa, t.author);
+              const role = c(`testimonials.t${idx + 1}.role`, t.roleFa, t.role);
+              return (
               <blockquote
                 key={idx}
                 className="bg-[#151816] border border-[#C8A96A]/30 p-5 sm:p-6 flex flex-col justify-between"
               >
                 <p className="font-serif text-sm sm:text-base text-[#F5F2EB]/90 leading-relaxed mb-4">
-                  {isFa ? t.quoteFa : `“${t.quote}”`}
+                  {isFa ? quote : `“${quote}”`}
                 </p>
                 <footer className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
                   <div>
                     <strong className="text-[#C8A96A] block">
-                      {isFa ? t.authorFa : t.author}
+                      {author}
                     </strong>
                     <span className="text-[#9E988E]">
-                      {isFa ? t.roleFa : t.role}
+                      {role}
                     </span>
                   </div>
                   <ShieldCheck className="w-4 h-4 text-[#3E7B5E]" />
                 </footer>
               </blockquote>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -1987,14 +2051,14 @@ export default function App() {
         <div className="border-t border-white/10 pt-14 sm:pt-16">
           <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mb-6 flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#C8A96A]" />
-            <span>
-              {isFa ? 'پرسش‌های متداول' : 'Frequently Asked Questions'}
-            </span>
+            <span>{c('faq.title', 'پرسش‌های متداول', 'Frequently Asked Questions')}</span>
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {ASA_FAQS.map((faq, idx) => {
               const isOpen = openFaqIndex === idx;
+              const question = c(`faq.q${idx + 1}.question`, faq.qFa, faq.qEn);
+              const answer = c(`faq.q${idx + 1}.answer`, faq.aFa, faq.aEn);
               return (
                 <div
                   key={idx}
@@ -2007,7 +2071,7 @@ export default function App() {
                     className="w-full p-4 text-start flex items-center justify-between gap-4 cursor-pointer"
                   >
                     <span className="font-serif text-base sm:text-lg text-[#F5F2EB]">
-                      {isFa ? faq.qFa : faq.qEn}
+                      {question}
                     </span>
                     <ChevronDown
                       className={`w-4 h-4 text-[#C8A96A] shrink-0 transition-transform ${
@@ -2017,7 +2081,7 @@ export default function App() {
                   </button>
                   {isOpen && (
                     <div className="px-4 pb-4 pt-1 text-xs text-[#9E988E] leading-relaxed border-t border-white/5">
-                      {isFa ? faq.aFa : faq.aEn}
+                      {answer}
                     </div>
                   )}
                 </div>
@@ -2039,14 +2103,24 @@ export default function App() {
             />
             <div>
               <span className="font-serif text-lg sm:text-xl tracking-[0.12em] text-[#F5F2EB] block">
-                {isFa
-                  ? `${siteConfig.brandNameFa} · ${siteConfig.brandMottoFa}`
-                  : `${siteConfig.brandNameEn} · ${siteConfig.brandMottoEn}`}
+                {`${c('brand.name', siteConfig.brandNameFa, siteConfig.brandNameEn)} · ${c(
+                  'brand.motto',
+                  siteConfig.brandMottoFa,
+                  siteConfig.brandMottoEn
+                )}`}
               </span>
               <p className="text-xs text-[#9E988E]">
                 {isFa
-                  ? `آسا همراه · آسا خوراک · آسا پزشک (${siteConfig.operationalCityNoteFa})`
-                  : `Asa Hamrah · Asa Khoraak · Asa Pezeshk (${siteConfig.operationalCityNoteEn})`}
+                  ? `آسا همراه · آسا خوراک · آسا پزشک (${c(
+                      'brand.coverageNote',
+                      siteConfig.operationalCityNoteFa,
+                      siteConfig.operationalCityNoteEn
+                    )})`
+                  : `Asa Hamrah · Asa Khoraak · Asa Pezeshk (${c(
+                      'brand.coverageNote',
+                      siteConfig.operationalCityNoteFa,
+                      siteConfig.operationalCityNoteEn
+                    )})`}
               </p>
             </div>
           </div>

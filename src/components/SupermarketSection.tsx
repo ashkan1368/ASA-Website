@@ -24,6 +24,7 @@ import {
   CurrencyCode,
   formatPrice,
 } from '../data/catalogData';
+import { useSiteContent } from '../lib/useSiteContent';
 
 interface SupermarketSectionProps {
   lang: Language;
@@ -118,6 +119,12 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
   }, [cartQuantities]);
 
   const isFa = lang === 'fa';
+
+  // CMS step 1: admin-editable section copy (Admin → Content), falling
+  // back to the built-in strings below. See src/lib/useSiteContent.ts.
+  const { get: contentGet } = useSiteContent(lang);
+  const c = (key: string, faValue: string, enValue: string) =>
+    contentGet(key, isFa ? faValue : enValue);
 
   // Compute dynamic Complementary / Family Favorites recommendations
   const complementaryRecommendation = useMemo(() => {
@@ -233,20 +240,17 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-[#C8A96A] mb-2 font-semibold">
-            {isFa
-              ? 'آسا خوراک و سوپرمارکت خانواده · قیمت خالص فاکتور فروشگاه'
-              : 'Asa Khoraak & Family Supermarket · Exact Store Receipt Pricing'}
+            {c(
+              'supermarket.eyebrow',
+              'آسا خوراک و سوپرمارکت خانواده · قیمت خالص فاکتور فروشگاه',
+              'Asa Khoraak & Family Supermarket · Exact Store Receipt Pricing'
+            )}
           </p>
           <h2 className="font-serif text-3xl sm:text-5xl text-[#F5F2EB] leading-tight">
-            {isFa ? (
-              <>
-                سوپرمارکت خانواده و <span className="italic font-normal text-[#C8A96A]">آسا خوراک</span>
-              </>
-            ) : (
-              <>
-                Asa Khoraak & <span className="italic font-normal text-[#C8A96A]">Family Market</span>
-              </>
-            )}
+            {c('supermarket.title', 'سوپرمارکت خانواده و', 'Asa Khoraak &')}{' '}
+            <span className="italic font-normal text-[#C8A96A]">
+              {c('supermarket.titleHighlight', 'آسا خوراک', 'Family Market')}
+            </span>
           </h2>
         </div>
 
@@ -261,11 +265,11 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={
-              isFa
-                ? 'جستجوی قورمه‌سبزی، سنگک، میوه، پنیر...'
-                : 'Search meals, Sangak bread, fruit, saffron...'
-            }
+            placeholder={c(
+              'supermarket.searchPlaceholder',
+              'جستجوی قورمه‌سبزی، سنگک، میوه، پنیر...',
+              'Search meals, Sangak bread, fruit, saffron...'
+            )}
             className={`w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] text-xs sm:text-sm text-[#F5F2EB] placeholder-[#9E988E]/60 ${
               isFa ? 'pr-10 pl-9' : 'pl-10 pr-9'
             } py-3 outline-none`}
@@ -289,14 +293,16 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#C8A96A]" />
             <h3 className="text-xs uppercase tracking-[0.16em] text-[#F5F2EB] font-semibold">
-              {isFa
-                ? 'پکیج‌های آماده ۱-کلیکی (تکمیل کل یخچال و غذای هفته در یک انتخاب)'
-                : '1-Click Ready Family Bundles (Stock Their Fridge in Seconds)'}
+              {c(
+                'supermarket.bundlesTitle',
+                'پکیج‌های آماده ۱-کلیکی (تکمیل کل یخچال و غذای هفته در یک انتخاب)',
+                '1-Click Ready Family Bundles (Stock Their Fridge in Seconds)'
+              )}
             </h3>
           </div>
           <span className="hidden sm:flex items-center gap-1.5 text-xs text-[#9E988E]">
             <Receipt className="w-3.5 h-3.5 text-[#C8A96A]" />
-            {isFa ? 'بدون حاشیه سود پنهان روی کالاها' : '0% Hidden Markup on Groceries'}
+            {c('supermarket.bundlesNote', 'بدون حاشیه سود پنهان روی کالاها', '0% Hidden Markup on Groceries')}
           </span>
         </div>
 
