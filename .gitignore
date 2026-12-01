@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local env (anon key lives here; never commit)
+.env.local
+.env*.local
