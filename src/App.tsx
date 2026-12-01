@@ -2171,7 +2171,7 @@ export default function App() {
         </button>
       </div>
 
-      {/* Unified Slide-Over Order Drawer with Reorder, Dietary Textarea, 3 Payment Gateways & Voice-to-Cart */}
+      {/* Unified Slide-Over Order Drawer with Reorder, Dietary Textarea, Manual Payment Confirmation & Voice-to-Cart */}
       <OrderDrawer
         lang={lang}
         currency={currency}
