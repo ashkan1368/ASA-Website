@@ -24,6 +24,7 @@ import {
   CurrencyCode,
   formatPrice,
 } from '../data/catalogData';
+import { useSiteContent } from '../lib/useSiteContent';
 
 interface SupermarketSectionProps {
   lang: Language;
@@ -118,6 +119,12 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
   }, [cartQuantities]);
 
   const isFa = lang === 'fa';
+
+  // CMS step 1: admin-editable section copy (Admin → Content), falling
+  // back to the built-in strings below. See src/lib/useSiteContent.ts.
+  const { get: contentGet } = useSiteContent(lang);
+  const c = (key: string, faValue: string, enValue: string) =>
+    contentGet(key, isFa ? faValue : enValue);
 
   // Compute dynamic Complementary / Family Favorites recommendations
   const complementaryRecommendation = useMemo(() => {
@@ -233,20 +240,17 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-[#C8A96A] mb-2 font-semibold">
-            {isFa
-              ? 'آسا خوراک و سوپرمارکت خانواده · قیمت خالص فاکتور فروشگاه'
-              : 'Asa Khoraak & Family Supermarket · Exact Store Receipt Pricing'}
+            {c(
+              'supermarket.eyebrow',
+              'آسا خوراک و سوپرمارکت خانواده · قیمت خالص فاکتور فروشگاه',
+              'Asa Khoraak & Family Supermarket · Exact Store Receipt Pricing'
+            )}
           </p>
           <h2 className="font-serif text-3xl sm:text-5xl text-[#F5F2EB] leading-tight">
-            {isFa ? (
-              <>
-                سوپرمارکت خانواده و <span className="italic font-normal text-[#C8A96A]">آسا خوراک</span>
-              </>
-            ) : (
-              <>
-                Asa Khoraak & <span className="italic font-normal text-[#C8A96A]">Family Market</span>
-              </>
-            )}
+            {c('supermarket.title', 'سوپرمارکت خانواده و', 'Asa Khoraak &')}{' '}
+            <span className="italic font-normal text-[#C8A96A]">
+              {c('supermarket.titleHighlight', 'آسا خوراک', 'Family Market')}
+            </span>
           </h2>
         </div>
 
