@@ -68,7 +68,8 @@
       "gateways": "7. Payment Gateways (3)",
       "siteSettings": "8. Brand & Motto Settings",
       "localization": "9. JSON i18n Dictionary",
-      "pricing": "10. Packages & Pricing"
+      "pricing": "10. Packages & Pricing",
+      "content": "11. Site Content"
     },
     "kpi": {
       "activeServices": "Active Catalog Services",
@@ -147,6 +148,38 @@
         "tariff": "There is no official or government tariff for non-medical companionship services — never claim an 'approved tariff' on the site or to customers. Official tariffs exist only for clinical home nursing, which ASA does not provide.",
         "public": "A package marked 'Active' is visible on the public website the moment it is saved. Double-check the Persian name, English name and price before activating.",
         "markup": "The '0% markup on goods' promise applies only to Asa Khoraak goods (store receipt price), not to service packages — package prices are ASA's service fee."
+      }
+    },
+    "content": {
+      "title": "Website Text Content (Live Data)",
+      "subtitle": "Homepage copy is read directly from the database. Anything you save here appears on the public website on the next page load; if you leave a field empty, the site's built-in default text is shown instead.",
+      "loading": "Loading site content from the database...",
+      "loadError": "Could not load content from the database. Check the connection and try again.",
+      "retry": "Retry",
+      "save": "Save",
+      "saving": "Saving...",
+      "saved": "Saved and published on the public website.",
+      "saveError": "Could not save. Please try again.",
+      "valueFa": "Persian text",
+      "valueEn": "English text",
+      "empty": "There are no content rows in the database yet.",
+      "emptyHint": "To get started, ASA-cms-step1-schema.sql and ASA-cms-step1-seed.sql must be run on the database.",
+      "guidance": {
+        "title": "Short Content Editing Guide",
+        "live": "Every save goes live immediately: the new text is visible to all visitors on the next homepage load. Read both languages once before saving.",
+        "fallback": "If you clear a field completely and save, the site automatically shows its built-in default text — clearing a field means 'back to the default text'.",
+        "structure": "Some headlines are built from several parts (first part, gold highlight, final part) so the gold styling is preserved; edit each part separately."
+      },
+      "sections": {
+        "brand": "Brand & Motto",
+        "hero": "Hero Section",
+        "services": "Services Section",
+        "supermarket": "Supermarket & Asa Khoraak",
+        "packages": "Packages & Plans",
+        "coverage": "Coverage Areas",
+        "familyUpdate": "Sample Family Update",
+        "testimonials": "Testimonials",
+        "faq": "FAQ"
       }
     }
   },

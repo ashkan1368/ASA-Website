@@ -27,6 +27,7 @@ import {
   CurrencyCode,
   formatPrice,
 } from '../data/catalogData';
+import { useSiteContent } from '../lib/useSiteContent';
 
 interface ServicesSectionProps {
   lang: Language;
@@ -61,6 +62,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   const [waitlistRequestedIds, setWaitlistRequestedIds] = useState<string[]>([]);
 
   const isFa = lang === 'fa';
+
+  // CMS step 1: admin-editable section copy (Admin → Content), falling
+  // back to the built-in strings below. See src/lib/useSiteContent.ts.
+  const { get: contentGet } = useSiteContent(lang);
+  const c = (key: string, faValue: string, enValue: string) =>
+    contentGet(key, isFa ? faValue : enValue);
 
   // Clean, scannable 4-Pillar navigation cards (zero horizontal scrollbar!)
   const pillarCards: {
@@ -139,18 +146,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-[#C8A96A] mb-2 font-semibold">
-            {isFa ? 'انتخاب آسان در ۳ ستون اصلی' : '3 Simple Pillars · Choose & Go'}
+            {c('services.eyebrow', 'انتخاب آسان در ۳ ستون اصلی', '3 Simple Pillars · Choose & Go')}
           </p>
           <h2 className="font-serif text-3xl sm:text-5xl text-[#F5F2EB] leading-tight">
-            {isFa ? (
-              <>
-                خدمات <span className="italic font-normal text-[#C8A96A]">آسا</span> در تهران
-              </>
-            ) : (
-              <>
-                Asa <span className="italic font-normal text-[#C8A96A]">Tehran</span> Services
-              </>
-            )}
+            {c('services.title', 'خدمات', 'Asa')}{' '}
+            <span className="italic font-normal text-[#C8A96A]">
+              {c('services.titleHighlight', 'آسا', 'Tehran')}
+            </span>
+            {c('services.titleSuffix', ' در تهران', ' Services')}
           </h2>
         </div>
 

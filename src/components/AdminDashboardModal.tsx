@@ -8,6 +8,7 @@ import {
   ShoppingBag,
   CreditCard,
   FileEdit,
+  FileText,
   Plus,
   Trash2,
   Check,
@@ -71,6 +72,7 @@ import {
 } from '../services/supermarketPriceSyncService';
 import { useLocalization } from '../i18n/LocalizationContext';
 import { AdminPricingSection } from './AdminPricingSection';
+import { AdminContentSection } from './AdminContentSection';
 
 export interface PaymentGatewayConfig {
   id: 'gateway-intl-card' | 'gateway-shetab-irr' | 'gateway-crypto-transfer';
@@ -172,6 +174,7 @@ type AdminTab =
   | 'market-sync'
   | 'services'
   | 'pricing'
+  | 'content'
   | 'products'
   | 'gateways'
   | 'pages';
@@ -451,6 +454,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       id: 'pricing',
       label: t('admin.tabs.pricing'),
       icon: <Tags className="w-4 h-4" />,
+    },
+    {
+      id: 'content',
+      label: t('admin.tabs.content'),
+      icon: <FileText className="w-4 h-4" />,
     },
     {
       id: 'products',
@@ -1588,6 +1596,9 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
               {/* TAB: PACKAGES & PRICING (LIVE SUPABASE) */}
               {activeTab === 'pricing' && <AdminPricingSection lang={lang} />}
+
+              {/* TAB: SITE CONTENT (LIVE SUPABASE, CMS STEP 1) */}
+              {activeTab === 'content' && <AdminContentSection lang={lang} />}
 
               {/* TAB 6: MANAGE SUPERMARKET PRODUCTS */}
               {activeTab === 'products' && (

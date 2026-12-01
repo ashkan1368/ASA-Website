@@ -21,6 +21,7 @@ import {
   BRAND_IMAGES,
 } from '../data/catalogData';
 import { supabase } from '../lib/supabase';
+import { useSiteContent } from '../lib/useSiteContent';
 
 /** Live row from public.packages — prices are managed in the admin panel. */
 export interface LivePackage {
@@ -188,6 +189,13 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
   onOpenParentProfile,
 }) => {
   const isFa = lang === 'fa';
+
+  // CMS step 1: admin-editable section copy (Admin → Content), falling
+  // back to the built-in strings below. See src/lib/useSiteContent.ts.
+  const { get: contentGet } = useSiteContent(lang);
+  const c = (key: string, faValue: string, enValue: string) =>
+    contentGet(key, isFa ? faValue : enValue);
+
   const [activeTab, setActiveTab] = useState<SuiteTab>('subscription');
   const [enrolledTierId, setEnrolledTierId] = useState<string | null>(null);
 
@@ -277,23 +285,22 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <p className="text-xs uppercase tracking-[0.2em] text-[#C8A96A] mb-2 font-semibold flex items-center gap-2">
             <Sparkles className="w-4 h-4" />
             <span>
-              {isFa
-                ? 'ابزارهای هوشمند برنامه‌ریزی و شفافیت مالی آسا (آسایش · سهولت · آرامش)'
-                : 'ASA Smart Family Planning & Financial Transparency Suite'}
+              {c(
+                'packages.eyebrow',
+                'ابزارهای هوشمند برنامه‌ریزی و شفافیت مالی آسا (آسایش · سهولت · آرامش)',
+                'ASA Smart Family Planning & Financial Transparency Suite'
+              )}
             </span>
           </p>
           <h2 className="font-serif text-3xl sm:text-5xl text-[#F5F2EB] leading-tight">
-            {isFa ? (
-              <>
-                اشتراک ماهانه، تقویم مناسبت‌ها و{' '}
-                <span className="italic font-normal text-[#C8A96A]">شفافیت ۱۰۰٪ فاکتور</span>
-              </>
-            ) : (
-              <>
-                Monthly Plans, Occasion Calendar &{' '}
-                <span className="italic font-normal text-[#C8A96A]">Zero-Markup Proof</span>
-              </>
-            )}
+            {c(
+              'packages.title',
+              'اشتراک ماهانه، تقویم مناسبت‌ها و',
+              'Monthly Plans, Occasion Calendar &'
+            )}{' '}
+            <span className="italic font-normal text-[#C8A96A]">
+              {c('packages.titleHighlight', 'شفافیت ۱۰۰٪ فاکتور', 'Zero-Markup Proof')}
+            </span>
           </h2>
         </div>
 
