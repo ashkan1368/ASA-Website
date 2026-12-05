@@ -4,6 +4,7 @@ import { Sparkles, ArrowLeft, ArrowRight, Download, Globe, ShieldCheck } from 'l
 import asaBrandLogo from '../assets/images/asa_luxury_brand_logo_1794678377299.jpg';
 import { Language } from '../data/catalogData';
 import { useLocalization } from '../i18n/LocalizationContext';
+import { useSiteContent } from '../lib/useSiteContent';
 
 interface LuxuryLogoArtworkTransitionProps {
   isVisible: boolean;
@@ -25,6 +26,12 @@ export const LuxuryLogoArtworkTransition: React.FC<LuxuryLogoArtworkTransitionPr
   onDownloadStandaloneHtml,
 }) => {
   const { t } = useLocalization();
+
+  // CMS step 2: admin-editable intro/brand copy (Admin → Content),
+  // falling back to the localised strings. See src/lib/useSiteContent.ts.
+  const { get: contentGet } = useSiteContent(lang);
+  const ct = (key: string) => contentGet(key, t(key));
+
   const isFa = lang === 'fa';
   const isIntro = mode === 'intro';
   const ArrowIcon = isFa ? ArrowLeft : ArrowRight;
@@ -52,7 +59,7 @@ export const LuxuryLogoArtworkTransition: React.FC<LuxuryLogoArtworkTransitionPr
             >
               <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#C8A96A]/30 bg-[#121614]/85 text-[11px] text-[#D8D2C5]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#C8A96A]" />
-                <span>{t('brand.fullMotto')}</span>
+                <span>{ct('brand.fullMotto')}</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -63,7 +70,7 @@ export const LuxuryLogoArtworkTransition: React.FC<LuxuryLogoArtworkTransitionPr
                     className="px-3 py-1.5 bg-[#151816] border border-[#3E7B5E]/70 hover:border-[#C8A96A] text-[#8FE3B8] hover:text-[#F5F2EB] text-[11px] flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5 text-[#C8A96A]" />
-                    <span>{t('intro.downloadStandalone')}</span>
+                    <span>{ct('intro.downloadStandalone')}</span>
                   </button>
                 )}
 
@@ -74,7 +81,7 @@ export const LuxuryLogoArtworkTransition: React.FC<LuxuryLogoArtworkTransitionPr
                     className="px-3 py-1.5 bg-[#151816] border border-[#C8A96A]/45 hover:bg-[#C8A96A] hover:text-[#0D0F0E] text-[#C8A96A] text-[11px] flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <Globe className="w-3.5 h-3.5" />
-                    <span>{t('header.switchLanguageLabel')}</span>
+                    <span>{ct('header.switchLanguageLabel')}</span>
                   </button>
                 )}
               </div>
@@ -300,19 +307,19 @@ export const LuxuryLogoArtworkTransition: React.FC<LuxuryLogoArtworkTransitionPr
               <span>
                 {destinationLabel
                   ? destinationLabel
-                  : `${t('brand.name')} · ${t('brand.motto')}`}
+                  : `${ct('brand.name')} · ${ct('brand.motto')}`}
               </span>
               <Sparkles className="w-3.5 h-3.5" />
             </div>
 
             <h2 className="font-serif text-2xl sm:text-4xl text-[#F5F2EB] tracking-tight mb-2">
               {isIntro
-                ? t('intro.headline')
-                : destinationLabel || t('intro.transitioning')}
+                ? ct('intro.headline')
+                : destinationLabel || ct('intro.transitioning')}
             </h2>
 
             <p className="text-xs sm:text-sm text-[#9E988E]">
-              {t('brand.tagline')}
+              {ct('brand.tagline')}
             </p>
 
             {/* Animated Golden Filigree Shimmer Bar */}
@@ -341,12 +348,12 @@ export const LuxuryLogoArtworkTransition: React.FC<LuxuryLogoArtworkTransitionPr
                   }}
                   className="px-7 sm:px-9 py-3 sm:py-3.5 bg-[#C8A96A] hover:bg-[#E5C98B] text-[#0D0F0E] font-bold text-xs sm:text-sm uppercase tracking-[0.16em] inline-flex items-center gap-2.5 shadow-[0_0_40px_rgba(200,169,106,0.55)] transition-all cursor-pointer"
                 >
-                  <span>{t('intro.enterButton')}</span>
+                  <span>{ct('intro.enterButton')}</span>
                   <ArrowIcon className="w-4 h-4" />
                 </motion.button>
 
                 <span className="text-[11px] text-[#9E988E]/90">
-                  {t('intro.clickHint')}
+                  {ct('intro.clickHint')}
                 </span>
               </div>
             )}

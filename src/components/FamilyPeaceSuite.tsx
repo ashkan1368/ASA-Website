@@ -347,10 +347,10 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <Crown className="w-5 h-5 shrink-0" />
           <div className="min-w-0">
             <span className="text-[10px] uppercase tracking-wider block opacity-80">
-              {isFa ? '۱۵٪ تخفیف وفاداری' : '15% Loyalty Discount'}
+              {c('packages.tab1Eyebrow', '۱۵٪ تخفیف وفاداری', '15% Loyalty Discount')}
             </span>
             <span className="text-xs sm:text-sm truncate block">
-              {isFa ? '۱. اشتراک ماهانه آرامش' : '1. Monthly Subscriptions'}
+              {c('packages.tab1Title', '۱. اشتراک ماهانه آرامش', '1. Monthly Subscriptions')}
             </span>
           </div>
         </button>
@@ -367,10 +367,10 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <Calculator className="w-5 h-5 shrink-0" />
           <div className="min-w-0">
             <span className="text-[10px] uppercase tracking-wider block opacity-80">
-              {isFa ? '۰٪ سود پنهان روی کالا' : '0% Hidden Markup'}
+              {c('packages.tab2Eyebrow', '۰٪ سود پنهان روی کالا', '0% Hidden Markup')}
             </span>
             <span className="text-xs sm:text-sm truncate block">
-              {isFa ? '۲. ماشین‌حساب شفافیت مالی' : '2. Zero-Markup Calculator'}
+              {c('packages.tab2Title', '۲. ماشین‌حساب شفافیت مالی', '2. Zero-Markup Calculator')}
             </span>
           </div>
         </button>
@@ -387,10 +387,10 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <CalendarHeart className="w-5 h-5 shrink-0" />
           <div className="min-w-0">
             <span className="text-[10px] uppercase tracking-wider block opacity-80">
-              {isFa ? 'تولد · روز مادر · یلدا · نوروز' : 'Birthdays · Yalda · Nowruz'}
+              {c('packages.tab3Eyebrow', 'تولد · روز مادر · یلدا · نوروز', 'Birthdays · Yalda · Nowruz')}
             </span>
             <span className="text-xs sm:text-sm truncate block">
-              {isFa ? '۳. تقویم مناسبت‌های والدین' : '3. Family Occasions & Gifts'}
+              {c('packages.tab3Title', '۳. تقویم مناسبت‌های والدین', '3. Family Occasions & Gifts')}
             </span>
           </div>
         </button>
@@ -407,10 +407,10 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <Receipt className="w-5 h-5 shrink-0" />
           <div className="min-w-0">
             <span className="text-[10px] uppercase tracking-wider block opacity-80">
-              {isFa ? 'تطبیق فاکتور و چیدمان' : 'Receipt & Fridge Audit'}
+              {c('packages.tab4Eyebrow', 'تطبیق فاکتور و چیدمان', 'Receipt & Fridge Audit')}
             </span>
             <span className="text-xs sm:text-sm truncate block">
-              {isFa ? '۴. گواهی تصویری و فاکتور' : '4. Transparency Lightbox'}
+              {c('packages.tab4Title', '۴. گواهی تصویری و فاکتور', '4. Transparency Lightbox')}
             </span>
           </div>
         </button>
@@ -906,19 +906,25 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
         <div className="bg-[#151816] border border-[#C8A96A]/45 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-3">
             <span className="text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold block">
-              {isFa
-                ? 'ممیزی فاکتور رسمی فروشگاه + پروتکل ضدعفونی و چیدمان یخچال'
-                : 'Side-by-Side Receipt & Refrigerator Organization Audit'}
+              {c(
+                'familyUpdate.proofEyebrow',
+                'ممیزی فاکتور رسمی فروشگاه + پروتکل ضدعفونی و چیدمان یخچال',
+                'Side-by-Side Receipt & Refrigerator Organization Audit'
+              )}
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB]">
-              {isFa
-                ? 'هر سفارش با تصویر فاکتور رسمی فروشگاه و عکس چیدمان در آشپزخانه والدین تحویل می‌شود'
-                : 'Inspect How Every Visit Is Documented with Store Receipts & Kitchen Placement'}
+              {c(
+                'familyUpdate.proofTitle',
+                'هر سفارش با تصویر فاکتور رسمی فروشگاه و عکس چیدمان در آشپزخانه والدین تحویل می‌شود',
+                'Inspect How Every Visit Is Documented with Store Receipts & Kitchen Placement'
+              )}
             </h3>
             <p className="text-xs sm:text-sm text-[#9E988E] leading-relaxed">
-              {isFa
-                ? 'همراهان آسا پس از خرید از فروشگاه‌های معتبر منطقه ۱ تا ۶ تهران، میوه‌ها و لبنیات را شست‌وشو و ضدعفونی کرده، ظروف دارای برچسب تاریخ «آسا خوراک» را در طبقات یخچال می‌چینند و فاکتور رسمی را بدون ۱ ریال اختلاف برای شما ارسال می‌کنند.'
-                : 'Our stewards sanitize produce, organize dated Asa Khoraak meal trays inside your parent’s refrigerator, and upload the itemized store receipt with zero markup.'}
+              {c(
+                'familyUpdate.proofBody',
+                'همراهان آسا پس از خرید از فروشگاه‌های معتبر منطقه ۱ تا ۶ تهران، میوه‌ها و لبنیات را شست‌وشو و ضدعفونی کرده، ظروف دارای برچسب تاریخ «آسا خوراک» را در طبقات یخچال می‌چینند و فاکتور رسمی را بدون ۱ ریال اختلاف برای شما ارسال می‌کنند.',
+                'Our stewards sanitize produce, organize dated Asa Khoraak meal trays inside your parent’s refrigerator, and upload the itemized store receipt with zero markup.'
+              )}
             </p>
             <button
               type="button"

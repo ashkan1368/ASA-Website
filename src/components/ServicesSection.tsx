@@ -168,9 +168,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={
-              isFa ? 'جستجوی سریع خدمت (خرید، پزشک، غذا)...' : 'Quick search (shopping, doctor, meal)...'
-            }
+            placeholder={c(
+              'services.searchPlaceholder',
+              'جستجوی سریع خدمت (خرید، پزشک، غذا)...',
+              'Quick search (shopping, doctor, meal)...'
+            )}
             className={`w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] text-xs sm:text-sm text-[#F5F2EB] placeholder-[#9E988E]/60 ${
               isFa ? 'pr-10 pl-9' : 'pl-10 pr-9'
             } py-3 outline-none transition-colors`}

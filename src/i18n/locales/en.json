@@ -179,7 +179,10 @@
         "coverage": "Coverage Areas",
         "familyUpdate": "Sample Family Update",
         "testimonials": "Testimonials",
-        "faq": "FAQ"
+        "faq": "FAQ",
+        "team": "Team Section",
+        "intro": "Intro Overlay",
+        "header": "Header & Navigation"
       }
     }
   },
