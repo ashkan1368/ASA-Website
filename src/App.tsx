@@ -52,7 +52,11 @@ import {
 import { ServicesSection } from './components/ServicesSection';
 import { SupermarketSection } from './components/SupermarketSection';
 import { TeamSection } from './components/TeamSection';
-import { OrderDrawer, LastOrderSnapshot } from './components/OrderDrawer';
+import {
+  OrderDrawer,
+  LastOrderSnapshot,
+  type OrderDispatchDetails,
+} from './components/OrderDrawer';
 import {
   OrderTrackingModal,
   ActiveTrackedOrder,
@@ -82,9 +86,12 @@ import {
 import {
   AuthProfileModal,
   RegisteredFamilyUser,
-  BackdoorOrderRecord,
 } from './components/AuthProfileModal';
 import { supabase, type Profile } from './lib/supabase';
+import {
+  createCheckoutOrders,
+  SIGN_IN_REQUIRED_ERROR,
+} from './lib/createOrder';
 import { useSiteContent } from './lib/useSiteContent';
 import { useLiveProducts } from './lib/useLiveProducts';
 import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
@@ -293,9 +300,6 @@ export default function App() {
   const [waitlistDistrictCode, setWaitlistDistrictCode] = useState<
     string | undefined
   >(undefined);
-
-  // Backdoor Order Pipeline Records (Shared between Customer Checkout, Profile & Admin Panel)
-  const [backdoorOrders, setBackdoorOrders] = useState<BackdoorOrderRecord[]>([]);
 
   // Automated External Supermarket Price Sync Service State
   const [autoPriceSyncEnabled, setAutoPriceSyncEnabled] = useState<boolean>(true);
@@ -603,6 +607,33 @@ export default function App() {
     setCartQuantities({});
   };
 
+  // Phase C: submitting the drawer creates REAL orders in Supabase
+  // (public.orders — see src/lib/createOrder.ts). Anonymous orders are
+  // never created: without a session we open the Phase 1 sign-in flow
+  // and reject with the sentinel the drawer maps to a bilingual
+  // "please sign in" message.
+  const handleCreateOrder = async (
+    details: OrderDispatchDetails
+  ): Promise<{ referenceCode: string; referenceCodes?: string[] }> => {
+    const accountId = session?.user?.id;
+    if (!accountId) {
+      setIsAuthModalOpen(true);
+      throw new Error(SIGN_IN_REQUIRED_ERROR);
+    }
+    return createCheckoutOrders({
+      accountId,
+      currency,
+      services: selectedServices,
+      products: cartProducts,
+      recipientName: details.recipientName,
+      residenceAddress: details.residenceAddress,
+      deliveryWindow: details.deliveryWindow,
+      substitutionRule: details.substitutionRule,
+      specialInstructions: details.specialInstructions,
+      personalMessageCard: details.personalMessageCard,
+    });
+  };
+
   const selectedServices = useMemo(
     () => servicesCatalog.filter((s) => selectedServiceIds.includes(s.id)),
     [selectedServiceIds, servicesCatalog]
@@ -840,12 +871,6 @@ export default function App() {
             setCurrentUser(updated);
             setParentProfile(updated.parentProfile);
           }
-        }}
-        backdoorOrders={backdoorOrders}
-        onUpdateBackdoorOrder={(updatedOrd) => {
-          setBackdoorOrders((prev) =>
-            prev.map((o) => (o.id === updatedOrd.id ? updatedOrd : o))
-          );
         }}
         latestSyncReport={latestSyncReport}
         onTriggerLivePriceSync={handleTriggerLivePriceSync}
@@ -2241,36 +2266,13 @@ export default function App() {
         onReorderFromLast={() => handleReorderFromLast(false)}
         paymentGateways={paymentGateways}
         parentProfile={parentProfile}
+        onCreateOrder={handleCreateOrder}
         onOrderDispatched={(details) => {
-          const newBackdoorOrder: BackdoorOrderRecord = {
-            id: `ord-${Date.now()}`,
-            referenceCode: details.referenceCode,
-            customerId: currentUser?.id || 'usr-guest',
-            customerName: currentUser?.fullName || (isFa ? 'فرزند خانواده' : 'Family Member'),
-            customerEmail: currentUser?.email || 'family@asa-care.com',
-            recipientName: details.recipientName,
-            residenceAddress: details.residenceAddress,
-            deliveryWindow: details.deliveryWindow,
-            serviceTitles: selectedServices.map((s) => (isFa ? s.titleFa : s.title)),
-            productSummaries: cartProducts.map(
-              ({ product, quantity }) =>
-                `${quantity}× ${isFa ? product.nameFa : product.name}`
-            ),
-            passThroughTotalUsd: details.passThroughTotalUsd,
-            asaServiceFeeUsd: details.asaServiceFeeUsd,
-            grandTotalUsd: details.passThroughTotalUsd + details.asaServiceFeeUsd,
-            gatewayId: details.selectedGatewayId,
-            specialInstructions: details.specialInstructions,
-            personalMessageCard: details.personalMessageCard,
-            hasVoiceNote: details.hasVoiceNote,
-            assignedStewardNameFa: 'سهراب فرهمند (همراه ارشد آسا همراه)',
-            assignedStewardNameEn: 'Sohrab Farahmand (Senior Steward)',
-            currentStageIndex: 0,
-            createdAt: isFa ? 'همین الان' : 'Just Now',
-            createdAtTimestamp: Date.now(),
-          };
-          setBackdoorOrders((prev) => [newBackdoorOrder, ...prev]);
-
+          // Phase C: the real order(s) already exist in Supabase at
+          // this point (created by handleCreateOrder, with the
+          // database-issued reference code in details). What remains
+          // here is purely local bookkeeping: the reorder snapshot and
+          // the live-tracking modal's view of the just-placed order.
           setLastOrder({
             referenceCode: details.referenceCode,
             dateLabelFa: 'همین الان',
