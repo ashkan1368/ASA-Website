@@ -73,6 +73,8 @@ import {
 import { useLocalization } from '../i18n/LocalizationContext';
 import { AdminPricingSection } from './AdminPricingSection';
 import { AdminContentSection } from './AdminContentSection';
+import { AdminOrdersSection } from './AdminOrdersSection';
+import { AdminCrmSection } from './AdminCrmSection';
 
 export interface PaymentGatewayConfig {
   id: 'gateway-intl-card' | 'gateway-shetab-irr' | 'gateway-crypto-transfer';
@@ -170,6 +172,7 @@ type AdminTab =
   | 'localization'
   | 'analytics'
   | 'live-ops'
+  | 'crm'
   | 'users'
   | 'market-sync'
   | 'services'
@@ -178,13 +181,6 @@ type AdminTab =
   | 'products'
   | 'gateways'
   | 'pages';
-
-const STEWARD_OPTIONS = [
-  { fa: 'سهراب فرهمند (همراه ارشد آسا همراه)', en: 'Sohrab Farahmand (Senior Steward)' },
-  { fa: 'رکسانا بختیاری (مدیر عملیات و هماهنگی تهران)', en: 'Roxana Bakhtiari (Tehran Ops Lead)' },
-  { fa: 'دکتر آرمان نوری (مسئول هماهنگی آسا پزشک)', en: 'Dr. Arman Nouri (Asa Pezeshk Lead)' },
-  { fa: 'سرآشپز داریوش کاویانی (ناظر کیفی آسا خوراک)', en: 'Chef Dariush Kaviani (Asa Khoraak)' },
-];
 
 export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   isOpen,
@@ -431,9 +427,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     },
     {
       id: 'live-ops',
-      label: t('admin.tabs.ordersAndChat', { count: backdoorOrders.length }),
+      label: t('admin.tabs.orders'),
       icon: <ArrowRightLeft className="w-4 h-4" />,
       badgeCount: unreadMessagesCount,
+    },
+    {
+      id: 'crm',
+      label: t('admin.tabs.crm'),
+      icon: <TrendingUp className="w-4 h-4" />,
     },
     {
       id: 'users',
@@ -492,13 +493,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     );
   });
 
-  const stageNamesFa = [
-    '۱. ثبت و هماهنگی تلفنی',
-    '۲. تامین و فاکتور رسمی',
-    '۳. اعزام همراه در تهران',
-    '۴. حضور و چیدمان در منزل',
-    '۵. گزارش خانواده و نظرسنجی',
-  ];
 
   return (
     <AnimatePresence>
@@ -832,164 +826,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                 </div>
               )}
 
-              {/* TAB 2: BACKDOOR ORDER PIPELINE, REVIEWS & CONCIERGE INBOX */}
+              {/* TAB 2: LIVE ORDERS BOARD, REVIEWS & CONCIERGE INBOX */}
               {activeTab === 'live-ops' && (
                 <div className="space-y-6">
-                  {/* How Backdoor Orders Flow Visual Diagram */}
-                  <div className="bg-gradient-to-r from-[#17201B] to-[#131715] border border-[#C8A96A]/55 p-4 text-xs space-y-2">
-                    <span className="text-[#C8A96A] font-semibold uppercase tracking-wider block">
-                      {isFa
-                        ? 'معماری جریان سفارش در بک‌اند پنل مدیریت (How Orders Come & Go in Backdoor):'
-                        : 'Backdoor Order Pipeline Architecture (How Orders Flow In & Out):'}
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-[11px]">
-                      <div className="bg-[#0D0F0E] border border-white/10 p-2.5">
-                        <strong className="text-[#C8A96A] block">۱. ثبت در سبد (Intake)</strong>
-                        <span className="text-[#9E988E]">
-                          سفارش مشتری + پروفایل والدین + پیام صوتی بلافاصله وارد صف ادمین می‌شود.
-                        </span>
-                      </div>
-                      <div className="bg-[#0D0F0E] border border-white/10 p-2.5">
-                        <strong className="text-[#C8A96A] block">۲. تخصیص همراه (Assign)</strong>
-                        <span className="text-[#9E988E]">
-                          ادمین همراه مسئول (مثلاً سهراب فرهمند یا رکسانا بختیاری) را تعیین می‌کند.
-                        </span>
-                      </div>
-                      <div className="bg-[#0D0F0E] border border-white/10 p-2.5">
-                        <strong className="text-[#C8A96A] block">۳. خرید و فاکتور (Audit)</strong>
-                        <span className="text-[#9E988E]">
-                          خرید به قیمت روز سوپرمارکت انجام شده و فاکتور رسمی بدون سود ثبت می‌گردد.
-                        </span>
-                      </div>
-                      <div className="bg-[#0D0F0E] border border-white/10 p-2.5">
-                        <strong className="text-[#C8A96A] block">۴. تغییر مرحله زنده (Sync)</strong>
-                        <span className="text-[#9E988E]">
-                          هر کلیک ادمین روی مراحل ۱ تا ۵، نوار رهگیری صفحه مشتری را زنده جلو می‌برد.
-                        </span>
-                      </div>
-                      <div className="bg-[#0D0F0E] border border-white/10 p-2.5">
-                        <strong className="text-[#3E7B5E] block">۵. گزارش و نظرسنجی</strong>
-                        <span className="text-[#9E988E]">
-                          پس از مرحله ۵، پرونده PDF صادر شده و نظر رضایت خانواده به ادمین برمی‌گردد.
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* All Incoming & Dispatched Backdoor Orders */}
-                  <div className="bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-4">
-                    <h3 className="font-serif text-xl text-[#F5F2EB]">
-                      {isFa
-                        ? `صف کامل سفارش‌های ورودی و اعزامی (${backdoorOrders.length} سفارش)`
-                        : `All Incoming & Active Backdoor Orders (${backdoorOrders.length})`}
-                    </h3>
-
-                    <div className="space-y-4">
-                      {backdoorOrders.map((ord) => (
-                        <div
-                          key={ord.id}
-                          className="bg-[#0D0F0E] border border-white/15 p-4 space-y-3 text-xs"
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-                            <div>
-                              <span className="font-mono text-sm text-[#C8A96A] font-bold">
-                                {ord.referenceCode}
-                              </span>
-                              <span className="text-[#9E988E] ms-2">
-                                · {ord.customerName} ({ord.customerEmail})
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <span className="font-mono text-sm text-[#3E7B5E] font-bold">
-                                ${ord.grandTotalUsd} (Goods: ${ord.passThroughTotalUsd} + Fee: $
-                                {ord.asaServiceFeeUsd})
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <div>
-                              <span className="text-[#9E988E] block">
-                                {isFa ? 'گیرنده و نشانی در تهران:' : 'Recipient & Tehran Address:'}
-                              </span>
-                              <p className="text-[#F5F2EB] font-medium">
-                                {ord.recipientName} — {ord.residenceAddress}
-                              </p>
-                              <p className="text-[#C8A96A] mt-1">
-                                {[...ord.serviceTitles, ...ord.productSummaries].join(' · ')}
-                              </p>
-                            </div>
-
-                            <div>
-                              <label className="text-[#9E988E] block mb-1">
-                                {isFa ? 'همراه تخصیص‌یافته در تهران:' : 'Assigned Tehran Steward:'}
-                              </label>
-                              <select
-                                value={ord.assignedStewardNameFa}
-                                onChange={(e) => {
-                                  if (!onUpdateBackdoorOrder) return;
-                                  onUpdateBackdoorOrder({
-                                    ...ord,
-                                    assignedStewardNameFa: e.target.value,
-                                    assignedStewardNameEn: e.target.value,
-                                  });
-                                  triggerSavedToast(
-                                    `همراه سفارش ${ord.referenceCode} بروزرسانی شد.`,
-                                    `Assigned steward updated for ${ord.referenceCode}.`
-                                  );
-                                }}
-                                className="w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] px-3 py-1.5 text-[#F5F2EB] outline-none"
-                              >
-                                {STEWARD_OPTIONS.map((st, idx) => (
-                                  <option key={idx} value={st.fa}>
-                                    {isFa ? st.fa : st.en}
-                                  </option>
-                                ))}
-                              </select>
-                            </div>
-                          </div>
-
-                          {/* 5-Stage Pipeline Buttons */}
-                          <div className="grid grid-cols-1 sm:grid-cols-5 gap-1.5 pt-1">
-                            {stageNamesFa.map((lbl, idx) => {
-                              const isCurrent = ord.currentStageIndex === idx;
-                              return (
-                                <button
-                                  key={idx}
-                                  type="button"
-                                  onClick={() => {
-                                    if (onUpdateBackdoorOrder) {
-                                      onUpdateBackdoorOrder({
-                                        ...ord,
-                                        currentStageIndex: idx,
-                                      });
-                                    }
-                                    if (
-                                      onAdvanceTrackedOrderStage &&
-                                      activeTrackedOrder?.referenceCode === ord.referenceCode
-                                    ) {
-                                      onAdvanceTrackedOrderStage(idx);
-                                    }
-                                    triggerSavedToast(
-                                      `مرحله سفارش ${ord.referenceCode} به «${lbl}» تغییر یافت.`,
-                                      `Order ${ord.referenceCode} advanced to Stage ${idx + 1}.`
-                                    );
-                                  }}
-                                  className={`p-2 text-[11px] border text-start transition-all cursor-pointer ${
-                                    isCurrent
-                                      ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-bold'
-                                      : 'bg-[#151816] text-[#9E988E] border-white/10 hover:border-[#C8A96A]/50 hover:text-[#F5F2EB]'
-                                  }`}
-                                >
-                                  {lbl}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  {/* Live orders board (Phase A — Supabase public.orders) */}
+                  <AdminOrdersSection lang={lang} />
 
                   {/* Concierge Chat Inquiries Inbox */}
                   <div className="bg-[#151816] border border-white/10 p-5 space-y-4">
@@ -1126,6 +967,9 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   </div>
                 </div>
               )}
+
+              {/* TAB: CRM PIPELINE (Phase A — Supabase public.leads) */}
+              {activeTab === 'crm' && <AdminCrmSection lang={lang} />}
 
               {/* TAB 3: CUSTOMER PROFILES & PARENT CARE DOSSIERS MANAGEMENT */}
               {activeTab === 'users' && (
@@ -1730,6 +1574,12 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
               {/* TAB 7: 3 PAYMENT GATEWAYS CONFIGURATION */}
               {activeTab === 'gateways' && (
+                <div className="space-y-4">
+                  <p className="text-xs text-[#C8A96A] bg-[#C8A96A]/10 border border-[#C8A96A]/35 px-3.5 py-2.5 leading-relaxed">
+                    {isFa
+                      ? 'به‌زودی: آسا هنوز هیچ درگاه پرداختی ندارد. پرداخت‌ها تا زمان اتصال درگاه‌ها به‌صورت دستی تأیید می‌شوند؛ این بخش غیرفعال است.'
+                      : 'Coming soon: ASA has no payment gateways yet. Until gateways are connected, payments are confirmed manually — this section is disabled.'}
+                  </p>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                   {paymentGateways.map((gw, idx) => (
                     <div
@@ -1747,6 +1597,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             <input
                               type="checkbox"
                               checked={gw.enabled}
+                              disabled
                               onChange={(e) =>
                                 handleUpdateGateway(gw.id, { enabled: e.target.checked })
                               }
@@ -1765,6 +1616,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         <input
                           type="text"
                           value={gw.nameFa}
+                          disabled
                           onChange={(e) =>
                             handleUpdateGateway(gw.id, { nameFa: e.target.value })
                           }
@@ -1774,6 +1626,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         <input
                           type="text"
                           value={gw.merchantIdOrEndpoint}
+                          disabled
                           onChange={(e) =>
                             handleUpdateGateway(gw.id, {
                               merchantIdOrEndpoint: e.target.value,
@@ -1784,6 +1637,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       </div>
                     </div>
                   ))}
+                </div>
                 </div>
               )}
 
