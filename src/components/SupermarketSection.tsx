@@ -25,6 +25,7 @@ import {
   formatPrice,
 } from '../data/catalogData';
 import { useSiteContent } from '../lib/useSiteContent';
+import { useLiveProducts } from '../lib/useLiveProducts';
 
 interface SupermarketSectionProps {
   lang: Language;
@@ -126,6 +127,14 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
   const c = (key: string, faValue: string, enValue: string) =>
     contentGet(key, isFa ? faValue : enValue);
 
+  // Phase B (Khoraak): live catalogue from public.products (Admin →
+  // Products). While loading, on error, or with zero active rows the
+  // hook returns null and the section renders the `products` prop —
+  // the built-in catalogue — exactly as before. Live items carry
+  // id === slug, so cart keys and pairing maps keep working.
+  const { products: liveProducts } = useLiveProducts();
+  const catalogue = liveProducts ?? products;
+
   // Compute dynamic Complementary / Family Favorites recommendations
   const complementaryRecommendation = useMemo(() => {
     const activeCartIds = Object.keys(cartQuantities).filter((id) => cartQuantities[id] > 0);
@@ -150,7 +159,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
     // Prioritize items not currently in cart, or top favorites if many items are already added
     const unaddedProducts = candidateIds
       .filter((id) => !activeCartIds.includes(id))
-      .map((id) => products.find((p) => p.id === id))
+      .map((id) => catalogue.find((p) => p.id === id))
       .filter((p): p is GroceryProduct => Boolean(p));
 
     const finalProducts =
@@ -158,14 +167,14 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
         ? unaddedProducts.slice(0, 4)
         : [
             ...unaddedProducts,
-            ...products.filter(
+            ...catalogue.filter(
               (p) => !unaddedProducts.some((u) => u.id === p.id)
             ),
           ].slice(0, 4);
 
     // Determine personalized context reason based on basket contents
     const primarySeedProduct =
-      products.find((p) => p.id === seedIds[0]) || null;
+      catalogue.find((p) => p.id === seedIds[0]) || null;
 
     let reasonFa = 'محبوب‌ترین اقلام مکمل که خانواده‌ها همراه خرید هفتگی والدین سفارش می‌دهند';
     let reasonEn = 'Most loved staples frequently ordered together for parents in Tehran';
@@ -188,7 +197,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
       reasonEn,
       hasSeed: seedIds.length > 0,
     };
-  }, [cartQuantities, basketHistoryIds, products]);
+  }, [cartQuantities, basketHistoryIds, catalogue]);
 
   const handleAddAllComplements = () => {
     complementaryRecommendation.items.forEach((product) => {
@@ -202,7 +211,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
 
   const filteredProducts = useMemo(() => {
     const activeDietObj = DIETARY_FILTERS.find((d) => d.id === selectedDietaryFilter);
-    return products.filter((item) => {
+    return catalogue.filter((item) => {
       const matchesCat =
         selectedCategory === 'All Provisions' || item.category === selectedCategory;
       const q = searchQuery.trim().toLowerCase();
@@ -221,7 +230,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
 
       return matchesCat && matchesSearch && matchesDiet;
     });
-  }, [selectedCategory, searchQuery, selectedDietaryFilter, products]);
+  }, [selectedCategory, searchQuery, selectedDietaryFilter, catalogue]);
 
   const handleTriggerBundle = (bundle: CuratedFamilyBundle) => {
     onAddBundle(bundle);
@@ -524,8 +533,8 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
           const isActive = selectedCategory === category;
           const count =
             category === 'All Provisions'
-              ? products.length
-              : products.filter((p) => p.category === category).length;
+              ? catalogue.length
+              : catalogue.filter((p) => p.category === category).length;
 
           return (
             <button

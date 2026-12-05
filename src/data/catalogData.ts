@@ -66,6 +66,12 @@ export type GroceryCategory =
 
 export interface GroceryProduct {
   id: string;
+  /**
+   * Phase B (Khoraak): the public.products slug this item maps to.
+   * For live-catalogue items slug === id ('prd-01', …); cart items
+   * carry it so a later checkout phase can build order_items.
+   */
+  slug?: string;
   name: string;
   nameFa: string;
   category: Exclude<GroceryCategory, 'All Provisions'>;
@@ -214,7 +220,7 @@ export const SERVICE_DEPARTMENTS: {
     name: 'Asa Khoraak',
     nameFa: 'آسا خوراک (بسته‌های غذایی و برنامه روزانه)',
     summary: 'Sending packaged meals, varied home-style food selections, and daily or bulk family meal plans.',
-    summaryFa: 'ارسال بسته‌های غذایی آماده، غذاهای متنوع خانگی و برنامه‌های غذایی روزانه یا هفتگی از تامین‌کنندگان مجاز.',
+    summaryFa: 'ارسال بسته‌های غذایی آماده، غذاهای متنوع خانگی و برنامه‌های غذایی روزانه یا هفتگی با خرید تازه توسط آسا از بازار.',
     count: 4,
   },
   {
@@ -429,7 +435,7 @@ export const ESTATE_SERVICES: EstateService[] = [
     deliverables: [
       'Curated seasonal flowers/pastry + custom household grocery list fulfillment',
       'Respectful greeting delivery and kitchen pantry/refrigerator placement',
-      'Itemized supplier receipts + consented photo and Family Update',
+      'Itemized market receipts + consented photo and Family Update',
     ],
     deliverablesFa: [
       'تهیه گل تازه، شیرینی/میوه مناسبتی به همراه لیست مایحتاج کاربردی منزل از بهترین فروشگاه‌ها',
@@ -456,7 +462,7 @@ export const ESTATE_SERVICES: EstateService[] = [
     ],
     specialistTeam: '1 Asa Hamrah Gifting & Household Steward',
     specialistTeamFa: '۱ همراه ویژه مناسبت‌ها و تدارکات منزل آسا',
-    materialsUsed: 'Handwritten Message Card · Official Supplier Receipts · Consented Photo',
+    materialsUsed: 'Handwritten Message Card · Official Market Receipts · Consented Photo',
     materialsUsedFa: 'کارت پیام دست‌نویس شما · فاکتورهای رسمی خرید · گزارش تصویری با رضایت',
     duration: '2.5 Hours Service',
     durationFa: '۲.۵ ساعت اجرای کامل',
@@ -479,13 +485,13 @@ export const ESTATE_SERVICES: EstateService[] = [
     department: 'Asa Khoraak',
     departmentFa: 'آسا خوراک (بسته‌های غذایی و برنامه روزانه)',
     shortDescription:
-      'Three days of varied, freshly prepared, low-sodium Persian and healthy meals sourced from authorized, hygiene-audited kitchens in Tehran, delivered in dated containers with clear heating instructions.',
+      'Three days of varied, freshly prepared, low-sodium Persian and healthy meals bought fresh in Tehran by Asa, checked and packed by our own team, delivered in dated containers with clear heating instructions.',
     shortDescriptionFa:
-      'ارسال بسته ۳ روزه غذاهای متنوع، کم‌نمک و کم‌چرب ایرانی و فرنگی از آشپزخانه‌های مجاز و دارای گواهی بهداشت در تهران؛ در ظروف استاندارد دارای برچسب تاریخ، ترکیبات و راهنمای گرم‌کردن.',
+      'ارسال بسته ۳ روزه غذاهای متنوع، کم‌نمک و کم‌چرب ایرانی و فرنگی با خرید تازه توسط آسا در تهران و کنترل و بسته‌بندی توسط تیم خود آسا؛ در ظروف استاندارد دارای برچسب تاریخ، ترکیبات و راهنمای گرم‌کردن.',
     fullProtocol:
-      'Follows the Asa Khoraak governance rules: supplier identity, preparation date, allergen disclosure, dietary preferences (low-salt, low-fat, diabetic-friendly), delivery window, and substitution policies are documented upfront before confirmation.',
+      'Follows the Asa Khoraak governance rules: the official market receipt, purchase and packing date, allergen disclosure, dietary preferences (low-salt, low-fat, diabetic-friendly), delivery window, and substitution policies are documented upfront before confirmation.',
     fullProtocolFa:
-      'مطابق استاندارد «آسا خوراک»، نام آشپزخانه تامین‌کننده مجاز، ساعت پخت، جدول حساسیت‌های غذایی (کم‌نمک، کم‌چرب، مناسب دیابت)، بازه تحویل و قوانین جایگزینی پیش از ثبت نهایی به تایید شما و والدین می‌رسد.',
+      'مطابق استاندارد «آسا خوراک»، فاکتور رسمی بازار و جزئیات خرید، ساعت تهیه و بسته‌بندی، جدول حساسیت‌های غذایی (کم‌نمک، کم‌چرب، مناسب دیابت)، بازه تحویل و قوانین جایگزینی پیش از ثبت نهایی به تایید شما و والدین می‌رسد.',
     deliverables: [
       '3 lunches + 3 light, digestible dinners + fresh side salads & soups',
       'Full allergen, sodium, and ingredient label on every sealed package',
@@ -493,7 +499,7 @@ export const ESTATE_SERVICES: EstateService[] = [
     ],
     deliverablesFa: [
       '۳ وعده ناهار اصیل و مقوی + ۳ وعده شام سبک و زود‌هضم به همراه سوپ و سالاد تازه',
-      'درج کامل ترکیبات، میزان نمک/چربی، تاریخ تولید و نام تامین‌کننده مجاز روی هر بسته',
+      'درج کامل ترکیبات، میزان نمک/چربی، تاریخ تولید و نام آسا روی هر بسته',
       'تحویل در بازه زمانی ۲ ساعته توافق‌شده در تهران به همراه تاییدیه دریافت والدین',
     ],
     exclusions: [
@@ -506,16 +512,16 @@ export const ESTATE_SERVICES: EstateService[] = [
     ],
     executionSteps: [
       'Step 1: Select dietary preferences, portion size, and allergen exclusions.',
-      'Step 2: Authorized partner kitchen prepares and seals meals on delivery morning.',
+      'Step 2: Asa buys the meals fresh on delivery morning and seals them in Asa packaging.',
       'Step 3: Cold/thermal delivery to parent’s home with confirmation update.',
     ],
     executionStepsFa: [
       'مرحله ۱: ثبت ذائقه والدین، محدودیت‌های غذایی (نمک/قند/چربی) و حجم وعده‌ها',
-      'مرحله ۲: پخت روزانه در آشپزخانه مجاز طرف قرارداد و پلمپ بهداشتی بسته‌ها',
+      'مرحله ۲: خرید تازه روزانه توسط آسا در صبح روز تحویل و پلمپ بهداشتی بسته‌ها در بسته‌بندی آسا',
       'مرحله ۳: ارسال با کیف‌های حفظ دما درب منزل والدین و ارسال گزارش تحویل به شما',
     ],
-    specialistTeam: 'Authorized Culinary Supplier + Asa Khoraak Delivery Coordinator',
-    specialistTeamFa: 'آشپزخانه مجاز منتخب + هماهنگ‌کننده کنترل کیفیت آسا خوراک',
+    specialistTeam: 'Asa Khoraak Buying & Packing Team + Asa Khoraak Delivery Coordinator',
+    specialistTeamFa: 'تیم خرید و بسته‌بندی آسا خوراک + هماهنگ‌کننده کنترل کیفیت آسا خوراک',
     materialsUsed: 'Food-Grade Sealed Containers · Allergen & Heating Labels · Thermal Delivery',
     materialsUsedFa: 'ظروف بهداشتی پلمپ‌شده · برچسب ترکیبات و راهنمای مصرف · حمل با باکس حرارتی',
     duration: 'Covers 3 Full Days',
@@ -523,11 +529,11 @@ export const ESTATE_SERVICES: EstateService[] = [
     leadTime: '24h Advance Booking',
     leadTimeFa: 'رزرو از ۲۴ ساعت قبل',
     price: 24,
-    billingUnit: 'coordination & delivery fee (+ supplier meal invoice)',
+    billingUnit: 'coordination & delivery fee (+ official market receipt for meals)',
     billingUnitFa: 'کارمزد هماهنگی و ارسال (+ هزینه پکیج உணவு طبق فاکتور)',
     image: BRAND_IMAGES.heroEstate,
-    featuredMetric: 'Hygiene-Audited Suppliers · Full Allergen Transparency',
-    featuredMetricFa: 'تامین از مراکز مجاز دارای پروانه بهداشت · شفافیت کامل مواد اولیه',
+    featuredMetric: 'Asa-Checked Hygiene & Packing · Full Allergen Transparency',
+    featuredMetricFa: 'کنترل بهداشت و بسته‌بندی توسط آسا · شفافیت کامل مواد اولیه',
   },
   {
     id: 'asa-k-02',
@@ -541,7 +547,7 @@ export const ESTATE_SERVICES: EstateService[] = [
     shortDescriptionFa:
       'برنامه غذایی ۷ روزه که برای حفظ تازگی حداکثری در دو نوبت (شنبه و سه‌شنبه) ارسال می‌شود تا والدین شما در تمام طول هفته بدون خستگیِ آشپزی، از خورشت‌های اصیل، کباب و ماهی تازه و آش و سوپ‌های مقوی بهره‌مند شوند.',
     fullProtocol:
-      'Splits weekly meal provisioning into two fresh batches to guarantee food safety and flavor quality. Includes full menu customization and transparent supplier invoicing.',
+      'Splits weekly meal provisioning into two fresh batches to guarantee food safety and flavor quality. Includes full menu customization and the official market receipt attached for full transparency.',
     fullProtocolFa:
       'برای تضمین تازگی و ایمنی غذایی، هیچ غذایی برای یک هفته کامل یکجا ارسال نمی‌شود؛ بلکه در دو نوبت مجزا (ابتدا و میانه هفته) پخت تازه انجام شده و با هماهنگی قبلی تحویل می‌گردد.',
     deliverables: [
@@ -595,22 +601,22 @@ export const ESTATE_SERVICES: EstateService[] = [
     department: 'Asa Khoraak',
     departmentFa: 'آسا خوراک (بسته‌های غذایی و برنامه روزانه)',
     shortDescription:
-      'When siblings or grandchildren visit your parents in Tehran, ensure your parents don’t spend the day exhausted in the kitchen. We deliver a complete multi-dish family feast from top authorized Tehran kitchens.',
+      'When siblings or grandchildren visit your parents in Tehran, ensure your parents don’t spend the day exhausted in the kitchen. We buy a complete multi-dish family feast fresh in Tehran and deliver it ready to serve.',
     shortDescriptionFa:
       'وقتی اعضای فامیل یا نوه‌ها به دیدار والدین شما در تهران می‌روند، نگذارید والدینتان ساعت‌ها در آشپزخانه خسته شوند. ما یک پکیج کامل و مجلل از غذاهای اصیل ایرانی، پیش‌غذا، سالاد و دسر را آماده سرو تحویل می‌دهیم.',
     fullProtocol:
-      'Covers bulk and family-size meal packages under Asa Khoraak. Delivered hot in insulated chaffing boxes 45 minutes before guests arrive, with itemized restaurant/catering invoice reconciliation.',
+      'Covers bulk and family-size meal packages under Asa Khoraak. Delivered hot in insulated chaffing boxes 45 minutes before guests arrive, with itemized official market receipt reconciliation.',
     fullProtocolFa:
       'این سرویس از زیرمجموعه «آسا خوراک» ویژه دورهمی‌های خانوادگی است تا والدین شما بدون زحمت پخت‌وپز، میزبان فرزندان و نوه‌ها باشند. تمامی غذاها ۴۵ دقیقه پیش از حضور میهمانان در باکس‌های گرم تحویل می‌شود.',
     deliverables: [
       'Complete family meal package for 6 to 12 guests (3 main courses, saffron rice, appetizers & desserts)',
       'Scheduled hot thermal delivery and optional table setup assistance',
-      'Transparent supplier receipt + delivery confirmation sent abroad',
+      'Official market receipt + delivery confirmation sent abroad',
     ],
     deliverablesFa: [
       'پکیج کامل ضیافت خانوادگی برای ۶ تا ۱۲ نفر (۳ نوع غذای اصلی، چلوی زعفرانی، پیش‌غذا و دسر)',
       'تحویل گرم در ساعت دقیق توافق‌شده و کمک در چیدمان اولیه روی میز در صورت درخواست',
-      'ارسال فاکتور رسمی مجموعه غذایی طرف قرارداد به همراه تاییدیه تحویل برای شما',
+      'ارسال فاکتور رسمی بازار به همراه تاییدیه تحویل برای شما',
     ],
     exclusions: [
       'Unlicensed home catering or alcoholic beverage procurement',
@@ -620,18 +626,18 @@ export const ESTATE_SERVICES: EstateService[] = [
     ],
     executionSteps: [
       'Step 1: Choose guest count, menu selection, and delivery time.',
-      'Step 2: Quality & temperature verification at the authorized supplier kitchen.',
+      'Step 2: Quality & temperature verification by Asa at packing.',
       'Step 3: Punctual delivery to your parent’s residence + receipt & update.',
     ],
     executionStepsFa: [
       'مرحله ۱: تعیین تعداد میهمانان، انتخاب منو و ساعت دقیق حضور در منزل والدین',
-      'مرحله ۲: نظارت بر کیفیت، بسته‌بندی و دمای غذا در آشپزخانه مبدا',
+      'مرحله ۲: نظارت بر کیفیت، بسته‌بندی و دمای غذا توسط آسا در محل بسته‌بندی',
       'مرحله ۳: تحویل به‌موقع درب منزل والدین و ارسال گزارش و فاکتور برای شما',
     ],
     specialistTeam: 'Asa Khoraak Logistics Lead + Thermal Courier',
     specialistTeamFa: 'مسئول هماهنگی آسا خوراک + سفیر حمل ویژه باکس گرم',
-    materialsUsed: 'Insulated Thermal Boxes · Tamper-Evident Seals · Supplier Invoice',
-    materialsUsedFa: 'باکس‌های حفظ دمای غذا · پلمپ بهداشتی · فاکتور رسمی تامین‌کننده',
+    materialsUsed: 'Insulated Thermal Boxes · Tamper-Evident Seals · Official Market Receipt',
+    materialsUsedFa: 'باکس‌های حفظ دمای غذا · پلمپ بهداشتی · فاکتور رسمی بازار',
     duration: 'Single Event Delivery',
     durationFa: 'ارسال ویژه روز مهمانی',
     leadTime: '48h Advance Booking',
@@ -655,7 +661,7 @@ export const ESTATE_SERVICES: EstateService[] = [
     shortDescriptionFa:
       'وقتی والدین در تهران دوران نقاهت، سرماخوردگی فصلی یا کم‌اشتهایی را می‌گذرانند، بسته‌ای مقوی شامل سوپ‌های تازه، عصاره قلم کم‌چرب، مرکبات تازه و دمنوش‌های طبیعی برایشان ارسال کنید.',
     fullProtocol:
-      'Strictly non-clinical nutritional comfort food prepared by vetted kitchens, paired with fresh orchard fruits and delivered with gentle doorstep care.',
+      'Strictly non-clinical nutritional comfort food bought fresh and packed by Asa, paired with fresh orchard fruits and delivered with gentle doorstep care.',
     fullProtocolFa:
       'این بسته جایگزین دارو یا درمان پزشکی نیست، اما دقیقاً همان مراقبت تغذیه‌ای گرم و دلگرم‌کننده‌ای است که یک فرزند در روزهای نقاهت برای پدر و مادرش تدارک می‌بیند.',
     deliverables: [
@@ -684,8 +690,8 @@ export const ESTATE_SERVICES: EstateService[] = [
       'مرحله ۲: تهیه صبحگاهی سوپ‌های تازه و دست‌چین میوه‌های فصل',
       'مرحله ۳: ارسال همان‌روز به منزل والدین و اطلاع‌رسانی به شما',
     ],
-    specialistTeam: 'Asa Khoraak Care Courier + Partner Kitchen',
-    specialistTeamFa: 'سفیر تحویل آسا خوراک + آشپزخانه سلامت طرف قرارداد',
+    specialistTeam: 'Asa Khoraak Care Courier + Asa Packing Team',
+    specialistTeamFa: 'سفیر تحویل آسا خوراک + تیم بسته‌بندی آسا',
     materialsUsed: 'Borosilicate Glass Jars · Fresh Citrus Crate · Ingredient Label',
     materialsUsedFa: 'ظروف شیشه‌ای بهداشتی · سبد میوه تازه · برچسب دقیق مواد تشکیل‌دهنده',
     duration: 'Same-Day Dispatch',
@@ -955,8 +961,8 @@ export const GROCERY_CATEGORIES: {
     nameFa: 'بسته‌های غذایی آماده (آسا خوراک)',
     aisleCode: 'Aisle 01',
     aisleCodeFa: 'غرفه ۰۱',
-    description: 'Prepared low-sodium Persian stews, grilled saffron poultry, and restorative soups from authorized Tehran kitchens.',
-    descriptionFa: 'غذاهای پخته‌شده، کم‌نمک و سالم ایرانی از آشپزخانه‌های مجاز تهران با برچسب تاریخ، ترکیبات و راهنمای گرم‌کردن.',
+    description: 'Prepared low-sodium Persian stews, grilled saffron poultry, and restorative soups bought fresh by Asa in Tehran.',
+    descriptionFa: 'غذاهای پخته‌شده، کم‌نمک و سالم ایرانی با خرید تازه توسط آسا در تهران، با برچسب تاریخ، ترکیبات و راهنمای گرم‌کردن.',
   },
   {
     name: 'Fresh Tehran Orchard Produce',
@@ -1008,17 +1014,17 @@ export const GROCERY_PRODUCTS: GroceryProduct[] = [
     nameFa: 'آسا خوراک — خورشت قورمه‌سبزی کم‌چرب خانگی با چلوی زعفرانی (۲ پرس)',
     category: 'Asa Khoraak Prepared Meals',
     categoryFa: 'بسته‌های غذایی آماده (آسا خوراک)',
-    origin: 'Authorized Tehran Partner Kitchen',
-    originFa: 'آشپزخانه مجاز طرف قرارداد آسا در تهران',
+    origin: 'Bought fresh in Tehran by ASA',
+    originFa: 'خرید تازه در تهران توسط آسا',
     unitSize: '2 Sealed Meal Trays (900g Total)',
     unitSizeFa: '۲ ظرف پلمپ‌شده بهداشتی (مجموعاً ۹۰۰ گرم)',
     price: 14.5,
     shortDescription: 'Slow-cooked with fresh aromatic herbs, tender lamb cubes, dried Persian limes, and aged Hashemi rice using extra-virgin olive oil.',
     shortDescriptionFa: 'پخته‌شده با سبزی تازه سرخ‌شده با روغن زیتون، گوشت گوسفندی لخم و برنج هاشمی ایرانی؛ کم‌نمک و بسیار خوش‌هضم.',
-    provenanceNote: 'Prepared same-morning under hygiene license; includes full allergen & sodium label.',
-    provenanceNoteFa: 'پخت همان صبح در آشپزخانه دارای پروانه بهداشت؛ همراه با برچسب تاریخ، میزان نمک و راهنمای گرم‌کردن.',
+    provenanceNote: 'Bought fresh the same morning by ASA and packed in ASA packaging; includes full allergen & sodium label.',
+    provenanceNoteFa: 'خرید تازه همان صبح توسط آسا و بسته‌بندی در بسته‌بندی آسا؛ همراه با برچسب تاریخ، میزان نمک و راهنمای گرم‌کردن.',
     dietaryMeta: 'Low-Sodium · Zero Seed Oils · Pass-Through Price',
-    dietaryMetaFa: 'کم‌نمک · بدون روغن صنعتی · قیمت مصوب تامین‌کننده',
+    dietaryMetaFa: 'کم‌نمک · بدون روغن صنعتی · قیمت روز بازار',
     harvestAvailability: 'Fresh Daily Batch · Delivery Window 11:30–14:00',
     harvestAvailabilityFa: 'پخت روزانه · تحویل در بازه ۱۱:۳۰ تا ۱۴:۰۰',
     image: BRAND_IMAGES.heroEstate,
@@ -1030,8 +1036,8 @@ export const GROCERY_PRODUCTS: GroceryProduct[] = [
     nameFa: 'آسا خوراک — جوجه‌کباب زعفرانی بدون استخوان با گوجه کبابی و برنج (۲ پرس)',
     category: 'Asa Khoraak Prepared Meals',
     categoryFa: 'بسته‌های غذایی آماده (آسا خوراک)',
-    origin: 'Authorized Tehran Partner Kitchen',
-    originFa: 'آشپزخانه مجاز طرف قرارداد آسا در تهران',
+    origin: 'Bought fresh in Tehran by ASA',
+    originFa: 'خرید تازه در تهران توسط آسا',
     unitSize: '2 Sealed Meal Trays (850g Total)',
     unitSizeFa: '۲ پرس کامل در ظروف مایکروویوی بهداشتی',
     price: 15.0,
@@ -1073,8 +1079,8 @@ export const GROCERY_PRODUCTS: GroceryProduct[] = [
     nameFa: 'آسا خوراک — فیله ماهی سالمون تنوری با سبزیجات بخارپز (۲ پرس)',
     category: 'Asa Khoraak Prepared Meals',
     categoryFa: 'بسته‌های غذایی آماده (آسا خوراک)',
-    origin: 'Authorized Tehran Seafood Kitchen',
-    originFa: 'آشپزخانه سلامت طرف قرارداد آسا',
+    origin: 'Bought fresh in Tehran by ASA',
+    originFa: 'خرید تازه در تهران توسط آسا',
     unitSize: '2 Portions (750g Total, Pin-Bone Removed)',
     unitSizeFa: '۲ پرس کامل کاملاً تیغ‌گیری‌شده (۷۵۰ گرم)',
     price: 18.5,
@@ -1564,8 +1570,8 @@ export const CURATED_BUNDLES: CuratedFamilyBundle[] = [
     pillarBadgeFa: 'پکیج ویژه آسا خوراک (غذاهای آماده سلامت)',
     title: '4-Day Prepared Home-Style Meal & Soup Package',
     titleFa: 'بسته ۴ روزه غذاهای پخته‌شده کم‌نمک و سوپ تازه ویژه والدین',
-    subtitle: 'Authorized Tehran Kitchens · Full Allergen & Heating Labels',
-    subtitleFa: 'تهیه‌شده در آشپزخانه‌های مجاز با برچسب ترکیبات و راهنمای گرم‌کردن',
+    subtitle: 'Bought Fresh by ASA in Tehran · Full Allergen & Heating Labels',
+    subtitleFa: 'خرید تازه توسط آسا در تهران با برچسب ترکیبات و راهنمای گرم‌کردن',
     description:
       'Give your parents a full rest from cooking: low-sodium Ghormeh Sabzi, saffron Joojeh Kabab fillets, baked herb salmon with steamed vegetables, a 1-liter glass jar of barley chicken soup, and fresh washed herbs.',
     descriptionFa:
@@ -1622,14 +1628,14 @@ export const ASA_FAQS = [
   {
     qEn: 'What are Asa Hamrah, Asa Khoraak, and Asa Pezeshk?',
     qFa: 'آسا همراه، آسا خوراک و آسا پزشک دقیقاً چه خدماتی ارائه می‌دهند؟',
-    aEn: 'Asa Hamrah is practical companionship, custom grocery shopping, errands, and transport support. Asa Khoraak delivers packaged meals, varied home-style food selections, and daily/bulk meal plans through authorized suppliers. Asa Pezeshk coordinates medical-family logistics, appointment booking, and non-clinical accompaniment to treatment centers in Tehran.',
-    aFa: '«آسا همراه» شامل همراهی عملی والدین در کارهای روزمره، خرید سفارشی منزل با ارائه فاکتور و پشتیبانی تردد است. «آسا خوراک» شامل ارسال بسته‌های غذایی پخته‌شده، غذاهای متنوع و برنامه‌های غذایی روزانه از تامین‌کنندگان مجاز است. «آسا پزشک» هماهنگی نوبت پزشکی، پیگیری و همراهی غیربالینی تا مراکز درمانی تهران به همراه ارسال گزارش خانواده را بر عهده دارد.',
+    aEn: 'Asa Hamrah is practical companionship, custom grocery shopping, errands, and transport support. Asa Khoraak delivers packaged meals, varied home-style food selections, and daily/bulk meal plans bought fresh by Asa at the market. Asa Pezeshk coordinates medical-family logistics, appointment booking, and non-clinical accompaniment to treatment centers in Tehran.',
+    aFa: '«آسا همراه» شامل همراهی عملی والدین در کارهای روزمره، خرید سفارشی منزل با ارائه فاکتور و پشتیبانی تردد است. «آسا خوراک» شامل ارسال بسته‌های غذایی پخته‌شده، غذاهای متنوع و برنامه‌های غذایی روزانه با خرید تازه توسط آسا از بازار است. «آسا پزشک» هماهنگی نوبت پزشکی، پیگیری و همراهی غیربالینی تا مراکز درمانی تهران به همراه ارسال گزارش خانواده را بر عهده دارد.',
   },
   {
     qEn: 'Is the food or grocery product cost included in Asa’s service fee?',
     qFa: 'آیا هزینه خرید کالاها یا بسته‌های غذایی در کارمزد آسا لحاظ شده است؟',
-    aEn: 'No—and this is a core transparency principle of Asa. Product and meal value is always shown separately as a pass-through cost backed by the official store/supplier receipt, while Asa’s service and delivery fee is stated clearly upfront.',
-    aFa: 'خیر؛ اصل بنیادین آسا شفافیت مالی کامل است. قیمت خود کالاها و غذاها دقیقاً مطابق فاکتور رسمی فروشگاه یا تامین‌کننده (Pass-through) و به صورت کاملاً جداگانه از کارمزد هماهنگی و اجرای آسا نمایش داده و تسویه می‌شود.',
+    aEn: 'No—and this is a core transparency principle of Asa. Product and meal value is always shown separately as a pass-through cost backed by the official market receipt, while Asa’s service and delivery fee is stated clearly upfront.',
+    aFa: 'خیر؛ اصل بنیادین آسا شفافیت مالی کامل است. قیمت خود کالاها و غذاها دقیقاً مطابق فاکتور رسمی بازار (Pass-through) و به صورت کاملاً جداگانه از کارمزد هماهنگی و اجرای آسا نمایش داده و تسویه می‌شود.',
   },
   {
     qEn: 'Can Asa give medical advice, interpret lab results, or administer medication?',

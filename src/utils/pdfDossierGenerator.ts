@@ -379,8 +379,8 @@ export function renderOfficialStoreReceiptCanvas(
   ctx.font = '600 15px Vazirmatn, sans-serif';
   ctx.fillText(
     isFa
-      ? 'فاکتور رسمی فروشگاه همکار + ممیزی ۰٪ سود آسا'
-      : 'OFFICIAL PARTNER STORE RECEIPT · 0% MARKUP VERIFIED',
+      ? 'فاکتور رسمی بازار + ممیزی ۰٪ سود آسا'
+      : 'OFFICIAL MARKET RECEIPT · 0% MARKUP VERIFIED',
     isFa ? slipX + slipW - 32 : slipX + 32,
     slipY + 82
   );
@@ -435,7 +435,7 @@ export function renderOfficialStoreReceiptCanvas(
   };
 
   drawMetaLine(
-    isFa ? 'نام فروشگاه صادرکننده:' : 'Partner Store Issuer:',
+    isFa ? 'نام فروشگاه صادرکننده:' : 'Market Store Issuer:',
     isFa
       ? 'هایپرمارکت زعفرانیه و نانوایی سنگک آصف (کد مالیاتی THR-4091)'
       : 'Zafaranieh Fine Market & Assef Sangak Bakery (Tax ID: THR-4091)',

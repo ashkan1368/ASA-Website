@@ -176,8 +176,8 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
       {
         time: '09:50 AM THR',
         timeFa: '۰۹:۵۰ صبح تهران',
-        event: 'Low-sodium meal trays sealed at licensed partner kitchen.',
-        eventFa: 'پلمپ بهداشتی بسته‌های غذایی کم‌نمک در آشپزخانه مجاز آسا خوراک.',
+        event: 'Low-sodium meal trays bought fresh and sealed in ASA packaging.',
+        eventFa: 'خرید تازه و پلمپ بهداشتی بسته‌های غذایی کم‌نمک در بسته‌بندی آسا خوراک.',
         actor: 'Chef Dariush Kaviani',
         actorFa: 'سرآشپز داریوش کاویانی',
       },
