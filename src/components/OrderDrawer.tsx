@@ -39,6 +39,7 @@ import { downloadOfficialAsaDossier } from '../utils/pdfDossierGenerator';
 import { ParentCareProfile } from './ParentCareProfileModal';
 import { EXPANSION_TEHRAN_DISTRICTS } from './WaitlistJoinModal';
 import { useLocalization } from '../i18n/LocalizationContext';
+import { SIGN_IN_REQUIRED_ERROR } from '../lib/createOrder';
 
 export interface LastOrderSnapshot {
   referenceCode: string;
@@ -50,6 +51,20 @@ export interface LastOrderSnapshot {
   recipientName: string;
   residenceAddress: string;
   personalMessageCard?: string;
+}
+
+export interface OrderDispatchDetails {
+  referenceCode: string;
+  residenceAddress: string;
+  deliveryWindow: string;
+  recipientName: string;
+  substitutionRule: string;
+  specialInstructions: string;
+  selectedGatewayId: string;
+  personalMessageCard: string;
+  hasVoiceNote: boolean;
+  passThroughTotalUsd: number;
+  asaServiceFeeUsd: number;
 }
 
 interface OrderDrawerProps {
@@ -70,19 +85,17 @@ interface OrderDrawerProps {
   onReorderFromLast?: () => void;
   paymentGateways?: PaymentGatewayConfig[];
   parentProfile?: ParentCareProfile;
-  onOrderDispatched?: (details: {
-    referenceCode: string;
-    residenceAddress: string;
-    deliveryWindow: string;
-    recipientName: string;
-    substitutionRule: string;
-    specialInstructions: string;
-    selectedGatewayId: string;
-    personalMessageCard: string;
-    hasVoiceNote: boolean;
-    passThroughTotalUsd: number;
-    asaServiceFeeUsd: number;
-  }) => void;
+  /**
+   * Phase C: creates the REAL order(s) in Supabase for this basket and
+   * resolves with the database-issued reference code(s). Rejects with
+   * the SIGN_IN_REQUIRED_ERROR sentinel when the family must sign in
+   * first, or with any other error when creation failed — the drawer
+   * then shows a bilingual error and keeps the basket intact.
+   */
+  onCreateOrder?: (
+    details: OrderDispatchDetails
+  ) => Promise<{ referenceCode: string; referenceCodes?: string[] }>;
+  onOrderDispatched?: (details: OrderDispatchDetails) => void;
   onOpenTracking?: () => void;
   onOpenWaitlistModal?: (districtCode?: string) => void;
 }
@@ -137,6 +150,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   onReorderFromLast,
   paymentGateways = [],
   parentProfile,
+  onCreateOrder,
   onOrderDispatched,
   onOpenTracking,
   onOpenWaitlistModal,
@@ -173,6 +187,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   );
   const [reorderFeedback, setReorderFeedback] = useState(false);
   const [orderSubmitted, setOrderSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [referenceCode, setReferenceCode] = useState('');
 
   // Sync Parent Care Profile updates into form fields automatically
@@ -535,8 +550,9 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   const activeGatewayObj =
     paymentGateways.find((g) => g.id === selectedGatewayId) || paymentGateways[0];
 
-  const handleConfirmOrder = (e: React.FormEvent) => {
+  const handleConfirmOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     if (selectedServices.length === 0 && cartProducts.length === 0) {
       setOrderError(t('errors.emptyBasket'));
       return;
@@ -547,10 +563,6 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
     }
     setOrderError(null);
 
-    const randomRef = `ASA-${Math.floor(100000 + Math.random() * 900000)}`;
-    setReferenceCode(randomRef);
-    setOrderSubmitted(true);
-
     const selectedZone = TEHRAN_SERVICE_ZONES.find((z) => z.id === tehranZoneId);
     const fullLocation = residenceAddress
       ? `${isFa ? selectedZone?.nameFa : selectedZone?.nameEn} — ${residenceAddress}`
@@ -558,20 +570,47 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
       ? selectedZone?.nameFa || 'تهران، زعفرانیه'
       : selectedZone?.nameEn || 'Tehran, Zafaranieh';
 
-    if (onOrderDispatched) {
-      onOrderDispatched({
-        referenceCode: randomRef,
-        residenceAddress: fullLocation,
-        deliveryWindow,
-        recipientName: recipientName || (isFa ? 'والدین گرامی' : 'Family Recipient'),
-        substitutionRule,
-        specialInstructions,
-        selectedGatewayId,
-        personalMessageCard,
-        hasVoiceNote: hasParentVoiceNote,
-        passThroughTotalUsd: groceriesPassThroughTotal,
-        asaServiceFeeUsd: totalAsaServiceFee,
-      });
+    const details: OrderDispatchDetails = {
+      referenceCode: '',
+      residenceAddress: fullLocation,
+      deliveryWindow,
+      recipientName: recipientName || (isFa ? 'والدین گرامی' : 'Family Recipient'),
+      substitutionRule,
+      specialInstructions,
+      selectedGatewayId,
+      personalMessageCard,
+      hasVoiceNote: hasParentVoiceNote,
+      passThroughTotalUsd: groceriesPassThroughTotal,
+      asaServiceFeeUsd: totalAsaServiceFee,
+    };
+
+    // Phase C: the order only "exists" once Supabase has created it —
+    // the confirmation screen shows the database-issued reference
+    // code, and any failure keeps the basket intact with an error.
+    if (!onCreateOrder) {
+      setOrderError(t('checkout.orderFailed'));
+      return;
+    }
+    setIsSubmitting(true);
+    try {
+      const created = await onCreateOrder(details);
+      const allRefs =
+        created.referenceCodes && created.referenceCodes.length > 0
+          ? created.referenceCodes
+          : [created.referenceCode];
+      setReferenceCode(allRefs.join(' · '));
+      setOrderSubmitted(true);
+      if (onOrderDispatched) {
+        onOrderDispatched({ ...details, referenceCode: created.referenceCode });
+      }
+    } catch (err) {
+      setOrderError(
+        err instanceof Error && err.message === SIGN_IN_REQUIRED_ERROR
+          ? t('checkout.signInRequired')
+          : t('checkout.orderFailed')
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -1479,11 +1518,14 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 <button
                   type="submit"
                   form="dispatch-order-form"
-                  className="w-full py-3.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-full py-3.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>
-                    {isFa
+                    {isSubmitting
+                      ? t('checkout.submitting')
+                      : isFa
                       ? `پرداخت و ثبت نهایی (${
                           activeGatewayObj ? activeGatewayObj.code : 'ASA'
                         })`

@@ -391,6 +391,11 @@
     "unservicedDistrictNotice": "\"{query}\" is in our upcoming Tehran expansion phase.",
     "priceSyncFailed": "Unable to reach external store pricing API; last verified receipt price retained."
   },
+  "checkout": {
+    "signInRequired": "Please sign in or create your family account first — your basket stays exactly as it is and can be submitted right after sign-in.",
+    "orderFailed": "We could not register your order. Please check your connection and try again — your basket is unchanged.",
+    "submitting": "Registering your order…"
+  },
   "waitlist": {
     "badge": "Priority Neighborhood Expansion Waitlist · Tehran",
     "title": "Get Notified When Asa Expands to Your Parents’ District",
