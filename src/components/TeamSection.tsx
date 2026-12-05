@@ -154,10 +154,10 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     quote:
       '“Food for our parents in Tehran must taste like authentic home cooking—prepared with 100% pure saffron, olive oil, low sodium, and licensed hygiene.”',
     quoteFa:
-      '«غذایی که به دست مادر و پدرمان در تهران می‌رسد باید طعم اصیل خانه بدهد؛ پخته‌شده با زعفران خالص، روغن سالم، نمک کنترل‌شده و از آشپزخانه‌های دارای مجوز رسمی بهداشت.»',
-    bio: 'Chef Dariush oversees Asa Khoraak’s partner kitchens and daily supermarket sourcing in Tehran. Every meal plan is crafted with zero industrial oils, gentle spices, and strict cold-chain delivery.',
+      '«غذایی که به دست مادر و پدرمان در تهران می‌رسد باید طعم اصیل خانه بدهد؛ پخته‌شده با زعفران خالص، روغن سالم، نمک کنترل‌شده و با بسته‌بندی بهداشتی آسا.»',
+    bio: 'Chef Dariush oversees Asa Khoraak’s own buying and packing, and daily supermarket sourcing in Tehran. Every meal plan is crafted with zero industrial oils, gentle spices, and strict cold-chain delivery.',
     bioFa:
-      'سرآشپز داریوش کاویانی نظارت مستقیم بر آشپزخانه‌های همکار «آسا خوراک» و تامین روزانه میوه، پروتئین و نان سنگک تازه در تهران دارد. تمامی غذاها بدون روغن‌های صنعتی، با نمک کنترل‌شده و در بسته‌بندی بهداشتی پلمپ‌شده ارسال می‌شوند.',
+      'سرآشپز داریوش کاویانی نظارت مستقیم بر خرید و بسته‌بندی «آسا خوراک» و خرید روزانه میوه، پروتئین و نان سنگک تازه در تهران دارد. تمامی غذاها بدون روغن‌های صنعتی، با نمک کنترل‌شده و در بسته‌بندی بهداشتی پلمپ‌شده ارسال می‌شوند.',
     specialties: [
       'Low-Sodium Traditional Persian Meals',
       'Weekly Senior Meal Plans in Tehran',

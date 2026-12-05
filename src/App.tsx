@@ -86,6 +86,7 @@ import {
 } from './components/AuthProfileModal';
 import { supabase, type Profile } from './lib/supabase';
 import { useSiteContent } from './lib/useSiteContent';
+import { useLiveProducts } from './lib/useLiveProducts';
 import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
 import {
   fetchLiveSupermarketPricing,
@@ -213,6 +214,20 @@ export default function App() {
     useState<EstateService[]>(ESTATE_SERVICES);
   const [productsCatalog, setProductsCatalog] =
     useState<GroceryProduct[]>(GROCERY_PRODUCTS);
+
+  // Phase B (Khoraak): when public.products has active rows, the live
+  // catalogue replaces the built-in one everywhere — the supermarket
+  // section renders it and the cart / order drawer resolve items from
+  // it, so a product that only exists in the database can still be
+  // bought. Null (loading / error / empty table) leaves the built-in
+  // catalogue untouched. Live items carry id === slug, so existing
+  // cart keys keep working.
+  const { products: liveCatalogue } = useLiveProducts();
+  useEffect(() => {
+    if (liveCatalogue) {
+      setProductsCatalog(liveCatalogue);
+    }
+  }, [liveCatalogue]);
   const [paymentGateways, setPaymentGateways] = useState<PaymentGatewayConfig[]>(
     INITIAL_PAYMENT_GATEWAYS
   );

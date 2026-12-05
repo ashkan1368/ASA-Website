@@ -72,6 +72,7 @@ import {
 } from '../services/supermarketPriceSyncService';
 import { useLocalization } from '../i18n/LocalizationContext';
 import { AdminPricingSection } from './AdminPricingSection';
+import { AdminProductsSection } from './AdminProductsSection';
 import { AdminContentSection } from './AdminContentSection';
 import { AdminOrdersSection } from './AdminOrdersSection';
 import { AdminCrmSection } from './AdminCrmSection';
@@ -369,8 +370,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       nameFa: newProdNameFa.trim() || newProdNameEn.trim(),
       category: newProdCategory,
       categoryFa: GROCERY_CAT_FA[newProdCategory] || 'سوپرمارکت خانواده',
-      origin: 'Asa Vetted Supplier',
-      originFa: 'تامین‌کننده منتخب آسا',
+      origin: 'Bought by ASA at the Market',
+      originFa: 'خرید توسط آسا از بازار',
       unitSize: newProdUnitFa.trim() || '1 Pack',
       unitSizeFa: newProdUnitFa.trim() || '۱ بسته استاندارد',
       price: Math.max(0.5, Number(newProdPrice) || 10),
@@ -1447,6 +1448,15 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* TAB 6: MANAGE SUPERMARKET PRODUCTS */}
               {activeTab === 'products' && (
                 <div className="space-y-6">
+                  {/* Live catalogue in Supabase (Phase B, Khoraak) — this is
+                      what the public supermarket renders whenever the
+                      products table has active rows. */}
+                  <AdminProductsSection lang={lang} />
+
+                  <p className="text-xs text-[#9E988E] bg-[#151816] border border-white/10 px-4 py-3 leading-relaxed">
+                    {t('admin.products.fallbackNote')}
+                  </p>
+
                   <form
                     onSubmit={handleAddProduct}
                     className="bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-4"
