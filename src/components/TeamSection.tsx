@@ -15,6 +15,7 @@ import {
   Video,
 } from 'lucide-react';
 import { Language } from '../data/catalogData';
+import { useSiteContent } from '../lib/useSiteContent';
 
 import imgDariush from '../assets/images/team_chef_dariush_1794674174001.jpg';
 import imgRoxana from '../assets/images/team_steward_roxana_1794674176008.jpg';
@@ -487,6 +488,13 @@ interface TeamSectionProps {
 
 export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
   const isFa = lang === 'fa';
+
+  // CMS step 2: admin-editable section headings (Admin → Content),
+  // falling back to the built-in strings below. See
+  // src/lib/useSiteContent.ts.
+  const { get: contentGet } = useSiteContent(lang);
+  const c = (key: string, faValue: string, enValue: string) =>
+    contentGet(key, isFa ? faValue : enValue);
   // Track which Steward Card currently has its embedded video player active
   const [activeVideoCardId, setActiveVideoCardId] = useState<string | null>(null);
 
@@ -501,28 +509,28 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
           <p className="text-xs uppercase tracking-[0.22em] text-[#C8A96A] mb-3 font-medium flex items-center gap-2">
             <Film className="w-3.5 h-3.5" />
             <span>
-              {isFa
-                ? 'آشنایی با مدیران و همراهان ما (Meet Our Stewards) · ویدیوی معرفی اختصاصی'
-                : 'Meet Our Stewards · Tehran Leadership & Personal Video Introductions'}
+              {c(
+                'team.eyebrow',
+                'آشنایی با مدیران و همراهان ما (Meet Our Stewards) · ویدیوی معرفی اختصاصی',
+                'Meet Our Stewards · Tehran Leadership & Personal Video Introductions'
+              )}
             </span>
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F5F2EB] leading-[1.08] tracking-tight">
-            {isFa ? (
-              <>
-                آشنایی با <span className="italic font-normal text-[#C8A96A]">همراهان و مدیران</span> آسا
-              </>
-            ) : (
-              <>
-                Meet Our <span className="italic font-normal text-[#C8A96A]">Stewards</span>
-              </>
-            )}
+            {c('team.titlePrefix', 'آشنایی با ', 'Meet Our ')}
+            <span className="italic font-normal text-[#C8A96A]">
+              {c('team.titleHighlight', 'همراهان و مدیران', 'Stewards')}
+            </span>
+            {c('team.titleSuffix', ' آسا', '')}
           </h2>
         </div>
         <div className="lg:col-span-5">
           <p className="text-[#9E988E] text-sm sm:text-base leading-relaxed">
-            {isFa
-              ? 'هر یک از مدیران و سرپرستان بخش‌های «آسا همراه»، «آسا پزشک» و «آسا خوراک» در کارت اختصاصی زیر دارای بیوگرافی، سوابق اجرایی و پلیر ویدیویی معرفی شخصی (با پوستر استایلایزشده پیش‌فرض) هستند.'
-              : 'Explore our structured grid of Asa Tehran Stewards below. Each profile card features their name, role, brief biography, safeguarding credentials, and an embedded video player with a stylized poster placeholder.'}
+            {c(
+              'team.intro',
+              'هر یک از مدیران و سرپرستان بخش‌های «آسا همراه»، «آسا پزشک» و «آسا خوراک» در کارت اختصاصی زیر دارای بیوگرافی، سوابق اجرایی و پلیر ویدیویی معرفی شخصی (با پوستر استایلایزشده پیش‌فرض) هستند.',
+              'Explore our structured grid of Asa Tehran Stewards below. Each profile card features their name, role, brief biography, safeguarding credentials, and an embedded video player with a stylized poster placeholder.'
+            )}
           </p>
         </div>
       </div>
