@@ -32,7 +32,10 @@
     "livePricesConnected": "قیمت روز متصل ({count} فروشگاه)",
     "logoMotion": "لوگوموشن",
     "standaloneHtml": "دانلود فایل HTML مستقل",
-    "switchLanguageLabel": "English"
+    "switchLanguageLabel": "English",
+    "themeToggleLabel": "تغییر تم روشن و تیره",
+    "themeLight": "تم روشن",
+    "themeDark": "تم تیره"
   },
   "breadcrumbs": {
     "services": "خدمات ۳ ستونه",
@@ -52,7 +55,12 @@
     "metricGatewaysTitle": "پرداخت پس از مشاوره",
     "metricGatewaysSub": "تأیید دستی توسط آسا",
     "metricReportTitle": "گزارش خانواده",
-    "metricReportSub": "گزارش مکتوب پس از هر خدمت"
+    "metricReportSub": "گزارش مکتوب پس از هر خدمت",
+    "consultCta": "درخواست مشاوره",
+    "serviceNames": "آسا همراه · آسا غذا · آسا سلامت · آسا نشاط · آسا خانه · آسا گزارش",
+    "trustDistricts": "مناطق ۱ تا ۶ تهران",
+    "trustCompanion": "همراه انسانی",
+    "trustReport": "گزارش تصویری بعد از هر ملاقات"
   },
   "admin": {
     "badge": "کنسول مدیریت یکپارچه آسا · کنترل کامل عملیات، آنالیتیکس و محتوا",
@@ -546,7 +554,7 @@
     "signInRequired": "برای دیدن مراجعه‌ها وارد حساب همراه‌یار شوید."
   },
   "footer": {
-    "rights": "© ۲۰۲۶ آسا (آسایش، سهولت، آرامش) · تمامی حقوق محفوظ است.",
+    "rights": "© ۲۰۲۶ آسا · تمامی حقوق محفوظ است.",
     "disclaimer": "آسا یک سامانه خدمات همراهی غیربالینی خانواده، خرید منزل با فاکتور رسمی و هماهنگی امور روزمره والدین است (در حال حاضر فعال در تهران)."
   }
 }

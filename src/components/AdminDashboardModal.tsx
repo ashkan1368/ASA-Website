@@ -526,16 +526,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#111513] border-2 border-[#C8A96A]/60 max-w-6xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-[0_35px_100px_rgba(0,0,0,0.95)]"
+            className="bg-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)]/60 max-w-6xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-[0_35px_100px_rgba(0,0,0,0.95)]"
           >
             {/* Top Header */}
-            <div className="p-4 sm:p-6 bg-[#151A17] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+            <div className="p-4 sm:p-6 bg-[var(--asa-surface)] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
               <div>
-                <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#C8A96A] font-semibold mb-1">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--asa-gold)] font-semibold mb-1">
                   <Settings className="w-4 h-4" />
                   <span>{t('admin.badge')}</span>
                 </div>
-                <h2 className="font-serif text-xl sm:text-3xl text-[#F5F2EB]">
+                <h2 className="font-serif text-xl sm:text-3xl text-[var(--asa-ink)]">
                   {t('admin.title')}
                 </h2>
               </div>
@@ -551,9 +551,9 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       'Reset all settings and translation dictionaries to defaults.'
                     );
                   }}
-                  className="px-3 py-2 text-xs bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2 text-xs bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] text-[var(--asa-muted)] hover:text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#C8A96A]" />
+                  <RotateCcw className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                   <span>{t('admin.resetDefaults')}</span>
                 </button>
 
@@ -561,7 +561,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label="Close Admin Panel"
-                  className="w-9 h-9 bg-[#0D0F0E] border border-white/15 flex items-center justify-center text-[#9E988E] hover:text-[#F5F2EB] hover:border-[#C8A96A] cursor-pointer"
+                  className="w-9 h-9 bg-[var(--asa-bg)] border border-white/15 flex items-center justify-center text-[var(--asa-muted)] hover:text-[var(--asa-ink)] hover:border-[var(--asa-gold)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -569,7 +569,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             </div>
 
             {/* Navigation Tabs */}
-            <div className="bg-[#0D0F0E] border-b border-white/10 px-4 sm:px-6 py-2.5 flex flex-wrap gap-1.5 shrink-0">
+            <div className="bg-[var(--asa-bg)] border-b border-white/10 px-4 sm:px-6 py-2.5 flex flex-wrap gap-1.5 shrink-0">
               {tabs.map((tabItem) => {
                 const active = activeTab === tabItem.id;
                 return (
@@ -579,8 +579,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     onClick={() => setActiveTab(tabItem.id)}
                     className={`px-3 py-2 text-xs font-medium flex items-center gap-1.5 border transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-semibold shadow-sm'
-                        : 'bg-[#151816] text-[#9E988E] border-white/10 hover:text-[#F5F2EB] hover:border-[#C8A96A]/45'
+                        ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] font-semibold shadow-sm'
+                        : 'bg-[var(--asa-surface)] text-[var(--asa-muted)] border-white/10 hover:text-[var(--asa-ink)] hover:border-[var(--asa-gold)]/45'
                     }`}
                   >
                     {tabItem.icon}
@@ -589,8 +589,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       <span
                         className={`px-1.5 py-0.2 text-[10px] font-mono font-bold ${
                           active
-                            ? 'bg-[#0D0F0E] text-[#C8A96A]'
-                            : 'bg-[#C8A96A] text-[#0D0F0E]'
+                            ? 'bg-[var(--asa-bg)] text-[var(--asa-gold)]'
+                            : 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)]'
                         }`}
                       >
                         {tabItem.badgeCount}
@@ -601,8 +601,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               })}
 
               {savedToast && (
-                <div className="ms-auto inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#2E5A44]/40 border border-[#3E7B5E] text-xs text-[#F5F2EB]">
-                  <Check className="w-3.5 h-3.5 text-[#C8A96A]" />
+                <div className="ms-auto inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] text-xs text-[var(--asa-ink)]">
+                  <Check className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                   <span>{savedToast}</span>
                 </div>
               )}
@@ -615,77 +615,77 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                 <div className="space-y-6">
                   {/* Top KPI Summary Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="bg-[#151816] border border-[#C8A96A]/45 p-4">
-                      <span className="text-xs text-[#9E988E] block mb-1">
+                    <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-4">
+                      <span className="text-xs text-[var(--asa-muted)] block mb-1">
                         {isFa ? 'درآمد خالص کارمزد خدمات آسا (۶ هفته)' : 'Net Asa Service Fee Revenue (6 Wks)'}
                       </span>
-                      <span className="font-mono text-2xl text-[#C8A96A] font-bold block">
+                      <span className="font-mono text-2xl text-[var(--asa-gold)] font-bold block">
                         $11,780
                       </span>
-                      <span className="text-[11px] text-[#3E7B5E] mt-1 block">
+                      <span className="text-[11px] text-[var(--asa-green-mid)] mt-1 block">
                         {isFa ? '+۲۸٪ رشد هفتگی مستمر' : '+28% WoW Growth'}
                       </span>
                     </div>
 
-                    <div className="bg-[#151816] border border-white/10 p-4">
-                      <span className="text-xs text-[#9E988E] block mb-1">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-4">
+                      <span className="text-xs text-[var(--asa-muted)] block mb-1">
                         {isFa ? 'گردش مالی کالای سوپرمارکتی (۰٪ سود)' : 'Pass-Through Store Goods Volume'}
                       </span>
-                      <span className="font-mono text-2xl text-[#F5F2EB] font-bold block">
+                      <span className="font-mono text-2xl text-[var(--asa-ink)] font-bold block">
                         $17,810
                       </span>
-                      <span className="text-[11px] text-[#C8A96A] mt-1 block">
+                      <span className="text-[11px] text-[var(--asa-gold)] mt-1 block">
                         {isFa ? '۱۰۰٪ منطبق با فاکتور رسمی فروشگاه' : '100% Store-Receipt Reconciled'}
                       </span>
                     </div>
 
-                    <div className="bg-[#151816] border border-white/10 p-4">
-                      <span className="text-xs text-[#9E988E] block mb-1">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-4">
+                      <span className="text-xs text-[var(--asa-muted)] block mb-1">
                         {isFa ? 'پرتقاضاترین دسته ماه' : 'Top Performing Category'}
                       </span>
-                      <span className="font-serif text-lg text-[#F5F2EB] font-semibold block">
+                      <span className="font-serif text-lg text-[var(--asa-ink)] font-semibold block">
                         {isFa ? 'آسا خوراک (غذای کم‌نمک)' : 'Asa Khoraak Prepared Meals'}
                       </span>
-                      <span className="text-[11px] text-[#3E7B5E] mt-1 block">
+                      <span className="text-[11px] text-[var(--asa-green-mid)] mt-1 block">
                         {isFa ? '۳۱٪ از کل سفارش‌های خانواده‌ها' : '31% of total family orders'}
                       </span>
                     </div>
 
-                    <div className="bg-[#151816] border border-white/10 p-4">
-                      <span className="text-xs text-[#9E988E] block mb-1">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-4">
+                      <span className="text-xs text-[var(--asa-muted)] block mb-1">
                         {isFa ? 'ساعت اوج عملیات تهران' : 'Peak Tehran Dispatch Window'}
                       </span>
-                      <span className="font-mono text-xl text-[#C8A96A] font-bold block">
+                      <span className="font-mono text-xl text-[var(--asa-gold)] font-bold block">
                         10:00 – 12:30 IRST
                       </span>
-                      <span className="text-[11px] text-[#9E988E] mt-1 block">
+                      <span className="text-[11px] text-[var(--asa-muted)] mt-1 block">
                         {isFa ? 'خرید صبحگاهی، سنگک داغ و نوبت کلینیک' : 'Morning produce, Sangak & clinic visits'}
                       </span>
                     </div>
                   </div>
 
                   {/* Chart 1: Order & Revenue Trends AreaChart */}
-                  <div className="bg-[#151816] border border-[#C8A96A]/40 p-5 space-y-4">
+                  <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/40 p-5 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
                       <div>
-                        <span className="text-xs uppercase tracking-[0.15em] text-[#C8A96A] font-semibold block">
+                        <span className="text-xs uppercase tracking-[0.15em] text-[var(--asa-gold)] font-semibold block">
                           {isFa
                             ? 'نمودار ۱: روند رشد سفارش‌ها و تفکیک کارمزد آسا از هزینه کالا (Recharts AreaChart)'
                             : 'Chart 1: Weekly Order Growth & Service Fee vs. Pass-Through Goods ($ USD)'}
                         </span>
-                        <h3 className="font-serif text-xl text-[#F5F2EB]">
+                        <h3 className="font-serif text-xl text-[var(--asa-ink)]">
                           {isFa
                             ? 'روند ۶ هفته‌ای درآمد خدمات آسا در مقایسه با حجم خرید فاکتور رسمی'
                             : '6-Week Revenue & Pass-Through Grocery Volume Trend'}
                         </h3>
                       </div>
                       <div className="flex items-center gap-4 text-xs">
-                        <span className="flex items-center gap-1.5 text-[#C8A96A]">
-                          <span className="w-3 h-3 bg-[#C8A96A] inline-block" />
+                        <span className="flex items-center gap-1.5 text-[var(--asa-gold)]">
+                          <span className="w-3 h-3 bg-[var(--asa-gold)] inline-block" />
                           {isFa ? 'کارمزد خدمات آسا ($)' : 'Asa Service Fee ($)'}
                         </span>
-                        <span className="flex items-center gap-1.5 text-[#3E7B5E]">
-                          <span className="w-3 h-3 bg-[#3E7B5E] inline-block" />
+                        <span className="flex items-center gap-1.5 text-[var(--asa-green-mid)]">
+                          <span className="w-3 h-3 bg-[var(--asa-green-mid)] inline-block" />
                           {isFa ? 'کالای فاکتور فروشگاه ($)' : 'Pass-Through Goods ($)'}
                         </span>
                       </div>
@@ -696,26 +696,26 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         <AreaChart data={ORDER_TRENDS_DATA} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
                           <defs>
                             <linearGradient id="asaGoldGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#C8A96A" stopOpacity={0.65} />
-                              <stop offset="95%" stopColor="#C8A96A" stopOpacity={0.05} />
+                              <stop offset="5%" stopColor="var(--asa-gold)" stopOpacity={0.65} />
+                              <stop offset="95%" stopColor="var(--asa-gold)" stopOpacity={0.05} />
                             </linearGradient>
                             <linearGradient id="asaEmeraldGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#3E7B5E" stopOpacity={0.55} />
-                              <stop offset="95%" stopColor="#3E7B5E" stopOpacity={0.05} />
+                              <stop offset="5%" stopColor="var(--asa-green-mid)" stopOpacity={0.55} />
+                              <stop offset="95%" stopColor="var(--asa-green-mid)" stopOpacity={0.05} />
                             </linearGradient>
                           </defs>
                           <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
                           <XAxis
                             dataKey={isFa ? 'periodFa' : 'periodEn'}
-                            stroke="#9E988E"
+                            stroke="var(--asa-muted)"
                             fontSize={11}
                           />
-                          <YAxis stroke="#9E988E" fontSize={11} />
+                          <YAxis stroke="var(--asa-muted)" fontSize={11} />
                           <Tooltip
                             contentStyle={{
-                              backgroundColor: '#0D0F0E',
-                              borderColor: '#C8A96A',
-                              color: '#F5F2EB',
+                              backgroundColor: 'var(--asa-bg)',
+                              borderColor: 'var(--asa-gold)',
+                              color: 'var(--asa-ink)',
                               fontSize: '12px',
                             }}
                           />
@@ -723,7 +723,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="monotone"
                             dataKey="passThroughGoodsUsd"
                             name={isFa ? 'کالای فاکتور رسمی ($)' : 'Pass-Through Goods ($)'}
-                            stroke="#3E7B5E"
+                            stroke="var(--asa-green-mid)"
                             fillOpacity={1}
                             fill="url(#asaEmeraldGrad)"
                             strokeWidth={2}
@@ -732,7 +732,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="monotone"
                             dataKey="serviceRevenueUsd"
                             name={isFa ? 'کارمزد خدمات آسا ($)' : 'Asa Service Fee ($)'}
-                            stroke="#C8A96A"
+                            stroke="var(--asa-gold)"
                             fillOpacity={1}
                             fill="url(#asaGoldGrad)"
                             strokeWidth={2.5}
@@ -745,14 +745,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   {/* Charts 2 & 3 Side-by-Side: High-Demand Categories & Peak Service Hours */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {/* Chart 2: High-Demand Categories */}
-                    <div className="bg-[#151816] border border-white/10 p-5 space-y-4">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-4">
                       <div>
-                        <span className="text-xs uppercase tracking-[0.14em] text-[#C8A96A] font-semibold block">
+                        <span className="text-xs uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold block">
                           {isFa
                             ? 'نمودار ۲: دسته‌های پرتقاضای سوپرمارکت و خدمات'
                             : 'Chart 2: High-Demand Product & Service Categories'}
                         </span>
-                        <h4 className="font-serif text-lg text-[#F5F2EB]">
+                        <h4 className="font-serif text-lg text-[var(--asa-ink)]">
                           {isFa
                             ? 'تعداد سفارش به تفکیک دسته‌بندی تخصصی'
                             : 'Order Volume by Category'}
@@ -767,26 +767,26 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             margin={{ top: 5, right: 20, left: 25, bottom: 5 }}
                           >
                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-                            <XAxis type="number" stroke="#9E988E" fontSize={11} />
+                            <XAxis type="number" stroke="var(--asa-muted)" fontSize={11} />
                             <YAxis
                               dataKey={isFa ? 'categoryFa' : 'categoryEn'}
                               type="category"
-                              stroke="#F5F2EB"
+                              stroke="var(--asa-ink)"
                               fontSize={11}
                               width={125}
                             />
                             <Tooltip
                               contentStyle={{
-                                backgroundColor: '#0D0F0E',
-                                borderColor: '#C8A96A',
-                                color: '#F5F2EB',
+                                backgroundColor: 'var(--asa-bg)',
+                                borderColor: 'var(--asa-gold)',
+                                color: 'var(--asa-ink)',
                                 fontSize: '12px',
                               }}
                             />
                             <Bar
                               dataKey="ordersCount"
                               name={isFa ? 'تعداد سفارش' : 'Orders'}
-                              fill="#C8A96A"
+                              fill="var(--asa-gold)"
                               radius={[0, 3, 3, 0]}
                             />
                           </BarChart>
@@ -795,9 +795,9 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     </div>
 
                     {/* Chart 3: Peak Service Hours in Tehran */}
-                    <div className="bg-[#151816] border border-white/10 p-5 space-y-4">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-4">
                       <div>
-                        <span className="text-xs uppercase tracking-[0.14em] text-[#C8A96A] font-semibold flex items-center gap-1.5">
+                        <span className="text-xs uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold flex items-center gap-1.5">
                           <Clock className="w-3.5 h-3.5" />
                           <span>
                             {isFa
@@ -805,7 +805,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               : 'Chart 3: Peak Service Hours in Tehran (IRST)'}
                           </span>
                         </span>
-                        <h4 className="font-serif text-lg text-[#F5F2EB]">
+                        <h4 className="font-serif text-lg text-[var(--asa-ink)]">
                           {isFa
                             ? 'توزیع ساعتی عملیات برای برنامه‌ریزی شیفت همراهان'
                             : 'Hourly Dispatch Load for Steward Shift Planning'}
@@ -819,20 +819,20 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             margin={{ top: 5, right: 15, left: 0, bottom: 5 }}
                           >
                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-                            <XAxis dataKey="hour" stroke="#9E988E" fontSize={11} />
-                            <YAxis stroke="#9E988E" fontSize={11} />
+                            <XAxis dataKey="hour" stroke="var(--asa-muted)" fontSize={11} />
+                            <YAxis stroke="var(--asa-muted)" fontSize={11} />
                             <Tooltip
                               contentStyle={{
-                                backgroundColor: '#0D0F0E',
-                                borderColor: '#3E7B5E',
-                                color: '#F5F2EB',
+                                backgroundColor: 'var(--asa-bg)',
+                                borderColor: 'var(--asa-green-mid)',
+                                color: 'var(--asa-ink)',
                                 fontSize: '12px',
                               }}
                             />
                             <Bar
                               dataKey="activeDispatches"
                               name={isFa ? 'اعزام فعال در این ساعت' : 'Active Dispatches'}
-                              fill="#3E7B5E"
+                              fill="var(--asa-green-mid)"
                               radius={[3, 3, 0, 0]}
                             />
                           </BarChart>
@@ -850,8 +850,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   <AdminOrdersSection lang={lang} />
 
                   {/* Concierge Chat Inquiries Inbox */}
-                  <div className="bg-[#151816] border border-white/10 p-5 space-y-4">
-                    <h3 className="font-serif text-xl text-[#C8A96A] flex items-center gap-2">
+                  <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-4">
+                    <h3 className="font-serif text-xl text-[var(--asa-gold)] flex items-center gap-2">
                       <MessageSquare className="w-4 h-4" />
                       <span>
                         {isFa
@@ -864,17 +864,17 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       {conciergeMessages.map((msg) => (
                         <div
                           key={msg.id}
-                          className="bg-[#0D0F0E] border border-white/10 p-4 space-y-2.5 text-xs"
+                          className="bg-[var(--asa-bg)] border border-white/10 p-4 space-y-2.5 text-xs"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-semibold text-[#F5F2EB]">
+                            <span className="font-semibold text-[var(--asa-ink)]">
                               {msg.senderName} ({msg.senderContact})
                             </span>
                             <span
                               className={`px-2 py-0.5 font-mono text-[10px] ${
                                 msg.status === 'unread'
-                                  ? 'bg-[#C8A96A] text-[#0D0F0E] font-bold'
-                                  : 'bg-[#2E5A44]/35 text-[#8FE3B8]'
+                                  ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-bold'
+                                  : 'bg-[var(--asa-green-deep)]/35 text-[var(--asa-green-bright)]'
                               }`}
                             >
                               {msg.status === 'unread'
@@ -886,10 +886,10 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 : 'REPLIED'}
                             </span>
                           </div>
-                          <p className="text-[#F5F2EB]/90">{msg.message}</p>
+                          <p className="text-[var(--asa-ink)]/90">{msg.message}</p>
 
                           {msg.adminReply && (
-                            <div className="p-2.5 bg-[#151A17] border border-[#3E7B5E] text-[#8FE3B8]">
+                            <div className="p-2.5 bg-[var(--asa-surface)] border border-[var(--asa-green-mid)] text-[var(--asa-green-bright)]">
                               <strong>{isFa ? 'پاسخ ثبت‌شده:' : 'Sent Reply:'}</strong> {msg.adminReply}
                             </div>
                           )}
@@ -910,7 +910,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                     ? 'پاسخ مستقیم به مشتری (در ویجت چت نمایش داده می‌شود)...'
                                     : 'Write reply to customer...'
                                 }
-                                className="flex-1 bg-[#151816] border border-white/15 focus:border-[#C8A96A] px-3 py-1.5 text-xs text-[#F5F2EB] outline-none"
+                                className="flex-1 bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-1.5 text-xs text-[var(--asa-ink)] outline-none"
                               />
                               <button
                                 type="button"
@@ -924,7 +924,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                     'Reply sent to customer chat widget.'
                                   );
                                 }}
-                                className="px-3.5 py-1.5 bg-[#C8A96A] text-[#0D0F0E] font-semibold flex items-center gap-1 cursor-pointer"
+                                className="px-3.5 py-1.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-semibold flex items-center gap-1 cursor-pointer"
                               >
                                 <Send className="w-3 h-3" />
                                 <span>{isFa ? 'ارسال پاسخ' : 'Reply'}</span>
@@ -937,8 +937,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   </div>
 
                   {/* Submitted Family Satisfaction Reviews */}
-                  <div className="bg-[#151816] border border-white/10 p-5 space-y-4">
-                    <h3 className="font-serif text-xl text-[#C8A96A] flex items-center gap-2">
+                  <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-4">
+                    <h3 className="font-serif text-xl text-[var(--asa-gold)] flex items-center gap-2">
                       <Star className="w-4 h-4" />
                       <span>
                         {isFa
@@ -951,10 +951,10 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       {submittedReviews.map((rev) => (
                         <div
                           key={rev.id}
-                          className="bg-[#0D0F0E] border border-white/10 p-4 space-y-2 text-xs"
+                          className="bg-[var(--asa-bg)] border border-white/10 p-4 space-y-2 text-xs"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-[#C8A96A] font-semibold">
+                            <span className="font-mono text-[var(--asa-gold)] font-semibold">
                               {rev.referenceCode} · {'★'.repeat(rev.rating)}
                             </span>
                             {onToggleApproveReview && (
@@ -963,8 +963,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 onClick={() => onToggleApproveReview(rev.id)}
                                 className={`px-2.5 py-1 text-[10px] border cursor-pointer ${
                                   rev.approved
-                                    ? 'bg-[#2E5A44]/40 border-[#3E7B5E] text-[#F5F2EB]'
-                                    : 'bg-[#151816] border-white/20 text-[#9E988E]'
+                                    ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-ink)]'
+                                    : 'bg-[var(--asa-surface)] border-white/20 text-[var(--asa-muted)]'
                                 }`}
                               >
                                 {rev.approved
@@ -977,7 +977,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               </button>
                             )}
                           </div>
-                          <p className="text-[#F5F2EB]/90 italic">“{rev.comment}”</p>
+                          <p className="text-[var(--asa-ink)]/90 italic">“{rev.comment}”</p>
                         </div>
                       ))}
                     </div>
@@ -1001,7 +1001,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* TAB 3: CUSTOMER PROFILES & PARENT CARE DOSSIERS MANAGEMENT */}
               {activeTab === 'users' && (
                 <div className="space-y-5">
-                  <div className="bg-[#151816] border border-[#C8A96A]/40 p-4 text-xs text-[#9E988E]">
+                  <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/40 p-4 text-xs text-[var(--asa-muted)]">
                     {isFa
                       ? 'تمامی حساب‌های کاربری ثبت‌نام‌شده به همراه «پرونده اختصاصی والدین در تهران» (نشانی، فروشگاه‌های محبوب، محدودیت نمک/قند و پزشکان) در این بخش قابل بررسی، تایید و ویرایش توسط مدیر هستند.'
                       : 'All registered family members and their Parents’ Tehran Care Profiles (addresses, grocers, dietary restrictions, doctors) can be audited and updated here.'}
@@ -1011,14 +1011,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     {registeredUsers.map((usr) => (
                       <div
                         key={usr.id}
-                        className="bg-[#151816] border border-white/15 p-5 space-y-4 text-xs"
+                        className="bg-[var(--asa-surface)] border border-white/15 p-5 space-y-4 text-xs"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
                           <div>
-                            <h4 className="font-serif text-lg text-[#F5F2EB] font-semibold">
+                            <h4 className="font-serif text-lg text-[var(--asa-ink)] font-semibold">
                               {usr.fullName}
                             </h4>
-                            <span className="font-mono text-[#C8A96A]">
+                            <span className="font-mono text-[var(--asa-gold)]">
                               {usr.email} · {usr.phoneOrWhatsapp} · {usr.countryOfResidence}
                             </span>
                           </div>
@@ -1037,7 +1037,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   `Membership tier updated for ${usr.fullName}.`
                                 );
                               }}
-                              className="bg-[#0D0F0E] border border-[#C8A96A]/50 px-3 py-1.5 text-[#C8A96A] font-semibold outline-none"
+                              className="bg-[var(--asa-bg)] border border-[var(--asa-gold)]/50 px-3 py-1.5 text-[var(--asa-gold)] font-semibold outline-none"
                             >
                               <option value="Standard">Standard</option>
                               <option value="Silver">Silver Plan</option>
@@ -1059,8 +1059,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               }}
                               className={`px-3 py-1.5 border font-semibold cursor-pointer ${
                                 usr.verifiedStatus === 'verified'
-                                  ? 'bg-[#2E5A44]/40 border-[#3E7B5E] text-[#8FE3B8]'
-                                  : 'bg-[#C85A5A]/20 border-[#C85A5A] text-[#F5F2EB]'
+                                  ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-green-bright)]'
+                                  : 'bg-[#C85A5A]/20 border-[#C85A5A] text-[var(--asa-ink)]'
                               }`}
                             >
                               {usr.verifiedStatus === 'verified'
@@ -1074,37 +1074,37 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 bg-[#0D0F0E] p-3.5 border border-white/10">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 bg-[var(--asa-bg)] p-3.5 border border-white/10">
                           <div>
-                            <span className="text-[#9E988E] block mb-0.5">
+                            <span className="text-[var(--asa-muted)] block mb-0.5">
                               {isFa ? 'والدین و نشانی تهران:' : 'Parents & Tehran Address:'}
                             </span>
-                            <p className="text-[#F5F2EB] font-medium">
+                            <p className="text-[var(--asa-ink)] font-medium">
                               {usr.parentProfile.parentNames}
                             </p>
-                            <p className="text-[#9E988E] mt-0.5">
+                            <p className="text-[var(--asa-muted)] mt-0.5">
                               {usr.parentProfile.residenceAddress}
                             </p>
                           </div>
                           <div>
-                            <span className="text-[#9E988E] block mb-0.5">
+                            <span className="text-[var(--asa-muted)] block mb-0.5">
                               {isFa ? 'رژیم غذایی و فروشگاه‌های محبوب:' : 'Diet & Preferred Grocers:'}
                             </span>
-                            <p className="text-[#C8A96A]">
+                            <p className="text-[var(--asa-gold)]">
                               {usr.parentProfile.dietarySodiumSugarLimits.join(' · ')}
                             </p>
-                            <p className="text-[#F5F2EB]/90 mt-0.5">
+                            <p className="text-[var(--asa-ink)]/90 mt-0.5">
                               {usr.parentProfile.preferredLocalGrocers}
                             </p>
                           </div>
                           <div>
-                            <span className="text-[#9E988E] block mb-0.5">
+                            <span className="text-[var(--asa-muted)] block mb-0.5">
                               {isFa ? 'پزشکان و یادداشت مدیریت:' : 'Doctors & Admin Notes:'}
                             </span>
-                            <p className="text-[#F5F2EB]/90">
+                            <p className="text-[var(--asa-ink)]/90">
                               {usr.parentProfile.preferredDoctorsAndClinics}
                             </p>
-                            <p className="text-[#8FE3B8] mt-0.5">{usr.adminNotes}</p>
+                            <p className="text-[var(--asa-green-bright)] mt-0.5">{usr.adminNotes}</p>
                           </div>
                         </div>
                       </div>
@@ -1116,15 +1116,15 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* TAB 4: LIVE EXTERNAL SUPERMARKET API PRICE SYNC SERVICE */}
               {activeTab === 'market-sync' && (
                 <div className="space-y-6">
-                  <div className="bg-gradient-to-r from-[#17201B] to-[#131715] border-2 border-[#C8A96A] p-5 sm:p-6 space-y-4">
+                  <div className="bg-gradient-to-r from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)] p-5 sm:p-6 space-y-4">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                       <div>
-                        <span className="text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold block mb-1">
+                        <span className="text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold block mb-1">
                           {isFa
                             ? 'سرویس استعلام زنده قیمت از API سوپرمارکت‌های آنلاین تهران (supermarketPriceSyncService.ts)'
                             : 'Live External Supermarket Pricing Service (supermarketPriceSyncService.ts)'}
                         </span>
-                        <h3 className="font-serif text-xl sm:text-2xl text-[#F5F2EB]">
+                        <h3 className="font-serif text-xl sm:text-2xl text-[var(--asa-ink)]">
                           {isFa
                             ? 'بروزرسانی خودکار `productsCatalog` از اسنپ‌مارکت، دیجی‌کالا جت، هایپراستار و شهروند'
                             : 'Automatically Update `productsCatalog` from Live Supermarket APIs'}
@@ -1133,12 +1133,12 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
                       <div className="flex flex-wrap items-center gap-3">
                         {onToggleAutoPriceSync && (
-                          <label className="px-3.5 py-2.5 bg-[#0D0F0E] border border-[#3E7B5E] text-xs text-[#F5F2EB] flex items-center gap-2 cursor-pointer">
+                          <label className="px-3.5 py-2.5 bg-[var(--asa-bg)] border border-[var(--asa-green-mid)] text-xs text-[var(--asa-ink)] flex items-center gap-2 cursor-pointer">
                             <input
                               type="checkbox"
                               checked={autoPriceSyncEnabled}
                               onChange={(e) => onToggleAutoPriceSync(e.target.checked)}
-                              className="accent-[#C8A96A]"
+                              className="accent-[var(--asa-gold)]"
                             />
                             <span>
                               {isFa
@@ -1152,7 +1152,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           type="button"
                           onClick={handleRunSupermarketPriceSync}
                           disabled={isSyncingPrices}
-                          className="px-5 py-3 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.14em] font-bold flex items-center gap-2 cursor-pointer shrink-0 shadow-[0_0_25px_rgba(200,169,106,0.35)]"
+                          className="px-5 py-3 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.14em] font-bold flex items-center gap-2 cursor-pointer shrink-0 shadow-[0_0_25px_rgba(200,169,106,0.35)]"
                         >
                           <RefreshCw
                             className={`w-4 h-4 ${isSyncingPrices ? 'animate-spin' : ''}`}
@@ -1177,8 +1177,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         onClick={() => setSyncStrategy('lowest-receipt')}
                         className={`p-3 text-xs border text-start cursor-pointer ${
                           syncStrategy === 'lowest-receipt'
-                            ? 'bg-[#C8A96A]/20 border-[#C8A96A] text-[#F5F2EB] font-semibold'
-                            : 'bg-[#0D0F0E] border-white/10 text-[#9E988E]'
+                            ? 'bg-[var(--asa-gold)]/20 border-[var(--asa-gold)] text-[var(--asa-ink)] font-semibold'
+                            : 'bg-[var(--asa-bg)] border-white/10 text-[var(--asa-muted)]'
                         }`}
                       >
                         {isFa
@@ -1190,8 +1190,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         onClick={() => setSyncStrategy('primary-store')}
                         className={`p-3 text-xs border text-start cursor-pointer ${
                           syncStrategy === 'primary-store'
-                            ? 'bg-[#C8A96A]/20 border-[#C8A96A] text-[#F5F2EB] font-semibold'
-                            : 'bg-[#0D0F0E] border-white/10 text-[#9E988E]'
+                            ? 'bg-[var(--asa-gold)]/20 border-[var(--asa-gold)] text-[var(--asa-ink)] font-semibold'
+                            : 'bg-[var(--asa-bg)] border-white/10 text-[var(--asa-muted)]'
                         }`}
                       >
                         {isFa
@@ -1203,8 +1203,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         onClick={() => setSyncStrategy('average-market')}
                         className={`p-3 text-xs border text-start cursor-pointer ${
                           syncStrategy === 'average-market'
-                            ? 'bg-[#C8A96A]/20 border-[#C8A96A] text-[#F5F2EB] font-semibold'
-                            : 'bg-[#0D0F0E] border-white/10 text-[#9E988E]'
+                            ? 'bg-[var(--asa-gold)]/20 border-[var(--asa-gold)] text-[var(--asa-ink)] font-semibold'
+                            : 'bg-[var(--asa-bg)] border-white/10 text-[var(--asa-muted)]'
                         }`}
                       >
                         {isFa
@@ -1219,12 +1219,12 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     {apis.map((api) => (
                       <div
                         key={api.id}
-                        className={`bg-[#151816] border p-4 space-y-2 ${
-                          api.enabled ? 'border-[#C8A96A]/55' : 'border-white/10 opacity-60'
+                        className={`bg-[var(--asa-surface)] border p-4 space-y-2 ${
+                          api.enabled ? 'border-[var(--asa-gold)]/55' : 'border-white/10 opacity-60'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono text-[#3E7B5E]">
+                          <span className="text-[10px] font-mono text-[var(--asa-green-mid)]">
                             {api.syncMethod}
                           </span>
                           <input
@@ -1239,13 +1239,13 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 )
                               )
                             }
-                            className="accent-[#C8A96A] cursor-pointer"
+                            className="accent-[var(--asa-gold)] cursor-pointer"
                           />
                         </div>
-                        <h4 className="font-serif text-sm text-[#F5F2EB] font-semibold">
+                        <h4 className="font-serif text-sm text-[var(--asa-ink)] font-semibold">
                           {isFa ? api.nameFa : api.nameEn}
                         </h4>
-                        <p className="font-mono text-[10px] text-[#C8A96A] truncate">
+                        <p className="font-mono text-[10px] text-[var(--asa-gold)] truncate">
                           {api.apiEndpoint}
                         </p>
                       </div>
@@ -1254,14 +1254,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
                   {/* Live Multi-Store Price Comparison Table */}
                   {localSyncReport && (
-                    <div className="bg-[#151816] border border-white/10 p-5 space-y-3">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="font-serif text-lg text-[#C8A96A]">
+                        <h4 className="font-serif text-lg text-[var(--asa-gold)]">
                           {isFa
                             ? `جدول مقایسه زنده قیمت‌های دریافت‌شده (${localSyncReport.syncId} · ${localSyncReport.timestampFa})`
                             : `Live Multi-Supermarket SKU Quote Comparison (${localSyncReport.syncId})`}
                         </h4>
-                        <span className="text-xs text-[#3E7B5E] font-mono">
+                        <span className="text-xs text-[var(--asa-green-mid)] font-mono">
                           {isFa
                             ? `${localSyncReport.totalSkusUpdated} کالا در productsCatalog بروزرسانی شد`
                             : `${localSyncReport.totalSkusUpdated} SKUs updated in productsCatalog`}
@@ -1271,7 +1271,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                           <thead>
-                            <tr className="bg-[#0D0F0E] text-[#C8A96A] border-b border-white/15">
+                            <tr className="bg-[var(--asa-bg)] text-[var(--asa-gold)] border-b border-white/15">
                               <th className="p-2.5 text-start">
                                 {isFa ? 'نام کالای سوپرمارکتی' : 'Product'}
                               </th>
@@ -1292,16 +1292,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 key={q.productId}
                                 className="border-b border-white/5 hover:bg-white/[0.02]"
                               >
-                                <td className="p-2.5 text-[#F5F2EB]">
+                                <td className="p-2.5 text-[var(--asa-ink)]">
                                   {isFa ? q.productNameFa : q.productNameEn}
                                 </td>
-                                <td className="p-2.5 font-mono text-[#9E988E]">
+                                <td className="p-2.5 font-mono text-[var(--asa-muted)]">
                                   ${q.previousPriceUsd}
                                 </td>
-                                <td className="p-2.5 font-mono text-[#C8A96A] font-bold">
+                                <td className="p-2.5 font-mono text-[var(--asa-gold)] font-bold">
                                   ${q.syncedPriceUsd}
                                 </td>
-                                <td className="p-2.5 text-[#8FE3B8]">
+                                <td className="p-2.5 text-[var(--asa-green-bright)]">
                                   {isFa ? q.winningStoreFa : q.winningStoreEn}
                                 </td>
                               </tr>
@@ -1319,9 +1319,9 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                 <div className="space-y-6">
                   <form
                     onSubmit={handleAddService}
-                    className="bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-4"
+                    className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 space-y-4"
                   >
-                    <h3 className="font-serif text-lg text-[#C8A96A] flex items-center gap-2">
+                    <h3 className="font-serif text-lg text-[var(--asa-gold)] flex items-center gap-2">
                       <Plus className="w-4 h-4" />
                       <span>
                         {isFa
@@ -1336,7 +1336,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         value={newServiceTitleFa}
                         onChange={(e) => setNewServiceTitleFa(e.target.value)}
                         placeholder={isFa ? 'عنوان خدمت (فارسی)...' : 'Service Title (Farsi)...'}
-                        className="bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                        className="bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                       />
                       <input
                         type="text"
@@ -1345,7 +1345,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         placeholder={
                           isFa ? 'عنوان انگلیسی (اختیاری)...' : 'Service Title (English)...'
                         }
-                        className="bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                        className="bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                       />
                       <select
                         value={newServiceDept}
@@ -1354,7 +1354,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             e.target.value as Exclude<ServiceDepartment, 'All Divisions'>
                           )
                         }
-                        className="bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                        className="bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                       >
                         <option value="Asa Hamrah">آسا همراه (Asa Hamrah)</option>
                         <option value="Asa Khoraak">آسا خوراک (Asa Khoraak)</option>
@@ -1368,11 +1368,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           value={newServicePrice}
                           onChange={(e) => setNewServicePrice(e.target.value)}
                           placeholder="Price (USD)"
-                          className="w-28 bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] font-mono outline-none"
+                          className="w-28 bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] font-mono outline-none"
                         />
                         <button
                           type="submit"
-                          className="flex-1 py-2 px-3 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer"
+                          className="flex-1 py-2 px-3 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>{isFa ? 'افزودن خدمت' : 'Add'}</span>
@@ -1387,21 +1387,21 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       return (
                         <div
                           key={srv.id}
-                          className="bg-[#151816] border border-white/10 p-4 flex flex-col gap-3"
+                          className="bg-[var(--asa-surface)] border border-white/10 p-4 flex flex-col gap-3"
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="space-y-1 min-w-0">
-                              <span className="text-[10px] uppercase tracking-wider text-[#C8A96A] block">
+                              <span className="text-[10px] uppercase tracking-wider text-[var(--asa-gold)] block">
                                 {isFa ? SERVICE_DEPT_FA[srv.department] : srv.department}
                               </span>
-                              <p className="font-serif text-base text-[#F5F2EB] truncate">
+                              <p className="font-serif text-base text-[var(--asa-ink)] truncate">
                                 {isFa ? srv.titleFa : srv.title}
                               </p>
                             </div>
 
                             <div className="flex items-center gap-2 shrink-0">
-                              <div className="flex items-center gap-1 bg-[#0D0F0E] border border-white/15 px-2.5 py-1">
-                                <span className="text-[10px] text-[#9E988E]">$</span>
+                              <div className="flex items-center gap-1 bg-[var(--asa-bg)] border border-white/15 px-2.5 py-1">
+                                <span className="text-[10px] text-[var(--asa-muted)]">$</span>
                                 <input
                                   type="number"
                                   min="0"
@@ -1413,7 +1413,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                       Math.max(0, Number(e.target.value) || 0)
                                     )
                                   }
-                                  className="w-16 bg-transparent text-xs font-mono text-[#C8A96A] outline-none"
+                                  className="w-16 bg-transparent text-xs font-mono text-[var(--asa-gold)] outline-none"
                                 />
                               </div>
 
@@ -1422,16 +1422,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 onClick={() =>
                                   setEditingServiceId(isEditing ? null : srv.id)
                                 }
-                                className="px-3 py-1.5 bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] text-xs text-[#F5F2EB] flex items-center gap-1 cursor-pointer"
+                                className="px-3 py-1.5 bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] text-xs text-[var(--asa-ink)] flex items-center gap-1 cursor-pointer"
                               >
-                                <Edit3 className="w-3.5 h-3.5 text-[#C8A96A]" />
+                                <Edit3 className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                                 <span>{isFa ? 'ویرایش متن' : 'Edit Text'}</span>
                               </button>
 
                               <button
                                 type="button"
                                 onClick={() => handleDeleteService(srv.id)}
-                                className="p-1.5 bg-[#0D0F0E] border border-white/15 hover:border-[#C85A5A] text-[#9E988E] hover:text-[#C85A5A] cursor-pointer"
+                                className="p-1.5 bg-[var(--asa-bg)] border border-white/15 hover:border-[#C85A5A] text-[var(--asa-muted)] hover:text-[#C85A5A] cursor-pointer"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -1446,7 +1446,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 onChange={(e) =>
                                   handleUpdateServiceField(srv.id, 'titleFa', e.target.value)
                                 }
-                                className="w-full bg-[#0D0F0E] border border-white/15 px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                                className="w-full bg-[var(--asa-bg)] border border-white/15 px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                               />
                               <input
                                 type="text"
@@ -1454,7 +1454,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 onChange={(e) =>
                                   handleUpdateServiceField(srv.id, 'title', e.target.value)
                                 }
-                                className="w-full bg-[#0D0F0E] border border-white/15 px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                                className="w-full bg-[var(--asa-bg)] border border-white/15 px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                               />
                             </div>
                           )}
@@ -1479,15 +1479,15 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       products table has active rows. */}
                   <AdminProductsSection lang={lang} />
 
-                  <p className="text-xs text-[#9E988E] bg-[#151816] border border-white/10 px-4 py-3 leading-relaxed">
+                  <p className="text-xs text-[var(--asa-muted)] bg-[var(--asa-surface)] border border-white/10 px-4 py-3 leading-relaxed">
                     {t('admin.products.fallbackNote')}
                   </p>
 
                   <form
                     onSubmit={handleAddProduct}
-                    className="bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-4"
+                    className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 space-y-4"
                   >
-                    <h3 className="font-serif text-lg text-[#C8A96A] flex items-center gap-2">
+                    <h3 className="font-serif text-lg text-[var(--asa-gold)] flex items-center gap-2">
                       <Plus className="w-4 h-4" />
                       <span>
                         {isFa
@@ -1502,14 +1502,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         value={newProdNameFa}
                         onChange={(e) => setNewProdNameFa(e.target.value)}
                         placeholder={isFa ? 'نام کالا (فارسی)...' : 'Product Name (Farsi)...'}
-                        className="bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                        className="bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                       />
                       <input
                         type="text"
                         value={newProdNameEn}
                         onChange={(e) => setNewProdNameEn(e.target.value)}
                         placeholder={isFa ? 'نام انگلیسی (اختیاری)...' : 'Product Name (EN)...'}
-                        className="bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                        className="bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                       />
                       <select
                         value={newProdCategory}
@@ -1518,7 +1518,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             e.target.value as Exclude<GroceryCategory, 'All Provisions'>
                           )
                         }
-                        className="bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                        className="bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                       >
                         <option value="Asa Khoraak Prepared Meals">آسا خوراک (غذاهای آماده)</option>
                         <option value="Fresh Tehran Orchard Produce">میوه و سبزیجات دست‌چین</option>
@@ -1532,7 +1532,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         value={newProdUnitFa}
                         onChange={(e) => setNewProdUnitFa(e.target.value)}
                         placeholder={isFa ? 'واحد (مثلاً ۱ کیلوگرم)...' : 'Unit size...'}
-                        className="bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                        className="bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                       />
                       <div className="flex items-center gap-2">
                         <input
@@ -1541,11 +1541,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           step="0.5"
                           value={newProdPrice}
                           onChange={(e) => setNewProdPrice(e.target.value)}
-                          className="w-20 bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-2.5 py-2 text-xs font-mono text-[#F5F2EB] outline-none"
+                          className="w-20 bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-2.5 py-2 text-xs font-mono text-[var(--asa-ink)] outline-none"
                         />
                         <button
                           type="submit"
-                          className="flex-1 py-2 px-3 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer"
+                          className="flex-1 py-2 px-3 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>{isFa ? 'افزودن' : 'Add'}</span>
@@ -1558,7 +1558,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     {products.map((prod) => (
                       <div
                         key={prod.id}
-                        className="bg-[#151816] border border-white/10 p-3.5 flex items-center justify-between gap-3"
+                        className="bg-[var(--asa-surface)] border border-white/10 p-3.5 flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <img
@@ -1568,18 +1568,18 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             className="w-11 h-11 object-cover border border-white/10 shrink-0"
                           />
                           <div className="min-w-0">
-                            <span className="text-[10px] text-[#C8A96A] block truncate">
+                            <span className="text-[10px] text-[var(--asa-gold)] block truncate">
                               {isFa ? GROCERY_CAT_FA[prod.category] : prod.category}
                             </span>
-                            <p className="text-xs sm:text-sm text-[#F5F2EB] font-medium truncate">
+                            <p className="text-xs sm:text-sm text-[var(--asa-ink)] font-medium truncate">
                               {isFa ? prod.nameFa : prod.name}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
-                          <div className="flex items-center gap-1 bg-[#0D0F0E] border border-white/15 px-2 py-1">
-                            <span className="text-[10px] text-[#9E988E]">$</span>
+                          <div className="flex items-center gap-1 bg-[var(--asa-bg)] border border-white/15 px-2 py-1">
+                            <span className="text-[10px] text-[var(--asa-muted)]">$</span>
                             <input
                               type="number"
                               min="0.5"
@@ -1591,13 +1591,13 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   Number(e.target.value) || prod.price
                                 )
                               }
-                              className="w-14 bg-transparent text-xs font-mono text-[#C8A96A] outline-none"
+                              className="w-14 bg-transparent text-xs font-mono text-[var(--asa-gold)] outline-none"
                             />
                           </div>
                           <button
                             type="button"
                             onClick={() => handleDeleteProduct(prod.id)}
-                            className="p-1.5 bg-[#0D0F0E] border border-white/15 hover:border-[#C85A5A] text-[#9E988E] hover:text-[#C85A5A] cursor-pointer"
+                            className="p-1.5 bg-[var(--asa-bg)] border border-white/15 hover:border-[#C85A5A] text-[var(--asa-muted)] hover:text-[#C85A5A] cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1611,7 +1611,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* TAB 7: 3 PAYMENT GATEWAYS CONFIGURATION */}
               {activeTab === 'gateways' && (
                 <div className="space-y-4">
-                  <p className="text-xs text-[#C8A96A] bg-[#C8A96A]/10 border border-[#C8A96A]/35 px-3.5 py-2.5 leading-relaxed">
+                  <p className="text-xs text-[var(--asa-gold)] bg-[var(--asa-gold)]/10 border border-[var(--asa-gold)]/35 px-3.5 py-2.5 leading-relaxed">
                     {isFa
                       ? 'به‌زودی: آسا هنوز هیچ درگاه پرداختی ندارد. پرداخت‌ها تا زمان اتصال درگاه‌ها به‌صورت دستی تأیید می‌شوند؛ این بخش غیرفعال است.'
                       : 'Coming soon: ASA has no payment gateways yet. Until gateways are connected, payments are confirmed manually — this section is disabled.'}
@@ -1620,13 +1620,13 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   {paymentGateways.map((gw, idx) => (
                     <div
                       key={gw.id}
-                      className={`bg-[#151816] border p-5 flex flex-col justify-between space-y-4 ${
-                        gw.enabled ? 'border-[#C8A96A]/55' : 'border-white/10 opacity-65'
+                      className={`bg-[var(--asa-surface)] border p-5 flex flex-col justify-between space-y-4 ${
+                        gw.enabled ? 'border-[var(--asa-gold)]/55' : 'border-white/10 opacity-65'
                       }`}
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-mono uppercase tracking-wider text-[#C8A96A]">
+                          <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--asa-gold)]">
                             {isFa ? `درگاه شماره ${idx + 1}` : `Gateway #${idx + 1}`}
                           </span>
                           <label className="inline-flex items-center gap-1.5 text-xs cursor-pointer">
@@ -1637,11 +1637,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               onChange={(e) =>
                                 handleUpdateGateway(gw.id, { enabled: e.target.checked })
                               }
-                              className="accent-[#C8A96A]"
+                              className="accent-[var(--asa-gold)]"
                             />
                             <span
                               className={
-                                gw.enabled ? 'text-[#3E7B5E] font-semibold' : 'text-[#9E988E]'
+                                gw.enabled ? 'text-[var(--asa-green-mid)] font-semibold' : 'text-[var(--asa-muted)]'
                               }
                             >
                               {gw.enabled ? (isFa ? 'فعال' : 'Active') : isFa ? 'غیرفعال' : 'Disabled'}
@@ -1656,7 +1656,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           onChange={(e) =>
                             handleUpdateGateway(gw.id, { nameFa: e.target.value })
                           }
-                          className="w-full bg-[#0D0F0E] border border-white/15 px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                          className="w-full bg-[var(--asa-bg)] border border-white/15 px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                         />
 
                         <input
@@ -1668,7 +1668,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               merchantIdOrEndpoint: e.target.value,
                             })
                           }
-                          className="w-full bg-[#0D0F0E] border border-[#C8A96A]/40 px-3 py-2 text-xs font-mono text-[#C8A96A] outline-none"
+                          className="w-full bg-[var(--asa-bg)] border border-[var(--asa-gold)]/40 px-3 py-2 text-xs font-mono text-[var(--asa-gold)] outline-none"
                         />
                       </div>
                     </div>
@@ -1679,10 +1679,10 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
               {/* TAB 8: EDIT PAGES & BRAND MOTTO */}
               {activeTab === 'pages' && (
-                <div className="bg-[#151816] border border-[#C8A96A]/45 p-5 sm:p-6 space-y-5">
+                <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 sm:p-6 space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs text-[#C8A96A] block mb-1.5">
+                      <label className="text-xs text-[var(--asa-gold)] block mb-1.5">
                         {isFa ? 'نام برند در کنار لوگو (فارسی):' : 'Brand Name beside Logo (FA):'}
                       </label>
                       <input
@@ -1691,12 +1691,12 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         onChange={(e) =>
                           onUpdateSiteConfig({ ...siteConfig, brandNameFa: e.target.value })
                         }
-                        className="w-full bg-[#0D0F0E] border border-white/15 px-3.5 py-2.5 text-xs text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 px-3.5 py-2.5 text-xs text-[var(--asa-ink)] outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs text-[#C8A96A] block mb-1.5">
+                      <label className="text-xs text-[var(--asa-gold)] block mb-1.5">
                         {isFa ? 'شعار رسمی آسا (معنای واژه ASA به فارسی):' : 'Official ASA Motto:'}
                       </label>
                       <input
@@ -1705,7 +1705,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         onChange={(e) =>
                           onUpdateSiteConfig({ ...siteConfig, brandMottoFa: e.target.value })
                         }
-                        className="w-full bg-[#0D0F0E] border border-[#C8A96A]/50 px-3.5 py-2.5 text-xs text-[#C8A96A] font-semibold outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-[var(--asa-gold)]/50 px-3.5 py-2.5 text-xs text-[var(--asa-gold)] font-semibold outline-none"
                       />
                     </div>
                   </div>
@@ -1714,14 +1714,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
               {/* TAB 9: BILINGUAL JSON LOCALIZATION DICTIONARY MANAGER */}
               {activeTab === 'localization' && (
-                <div className="bg-[#151816] border border-[#C8A96A]/45 p-5 sm:p-6 space-y-5">
+                <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 sm:p-6 space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
-                      <h4 className="font-serif text-xl text-[#F5F2EB] flex items-center gap-2">
-                        <Globe className="w-5 h-5 text-[#C8A96A]" />
+                      <h4 className="font-serif text-xl text-[var(--asa-ink)] flex items-center gap-2">
+                        <Globe className="w-5 h-5 text-[var(--asa-gold)]" />
                         <span>{t('admin.localizationEditor.title')}</span>
                       </h4>
-                      <p className="text-xs text-[#9E988E] mt-1">
+                      <p className="text-xs text-[var(--asa-muted)] mt-1">
                         {t('admin.localizationEditor.subtitle')}
                       </p>
                     </div>
@@ -1736,16 +1736,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             t('admin.localizationEditor.savedToast')
                           );
                         }}
-                        className="px-3 py-2 bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] text-xs text-[#9E988E] hover:text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-2 bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] text-xs text-[var(--asa-muted)] hover:text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 text-[#C8A96A]" />
+                        <RotateCcw className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                         <span>{t('admin.localizationEditor.resetTranslations')}</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={exportActiveLocaleJson}
-                        className="px-3 py-2 bg-[#C8A96A] text-[#0D0F0E] font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-2 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>{t('admin.localizationEditor.exportJson')}</span>
@@ -1755,20 +1755,20 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
                   {/* Search Input */}
                   <div className="relative">
-                    <Search className="w-4 h-4 text-[#C8A96A] absolute top-3 start-3.5" />
+                    <Search className="w-4 h-4 text-[var(--asa-gold)] absolute top-3 start-3.5" />
                     <input
                       type="text"
                       value={i18nSearchQuery}
                       onChange={(e) => setI18nSearchQuery(e.target.value)}
                       placeholder={t('admin.localizationEditor.searchPlaceholder')}
-                      className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] ps-10 pe-4 py-2.5 text-xs text-[#F5F2EB] outline-none"
+                      className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] ps-10 pe-4 py-2.5 text-xs text-[var(--asa-ink)] outline-none"
                     />
                   </div>
 
                   {/* Editable JSON Key-Value Table */}
                   <div className="max-h-[420px] overflow-y-auto border border-white/10">
                     <table className="w-full text-start text-xs border-collapse">
-                      <thead className="bg-[#0D0F0E] sticky top-0 z-10 border-b border-white/15 text-[#C8A96A]">
+                      <thead className="bg-[var(--asa-bg)] sticky top-0 z-10 border-b border-white/15 text-[var(--asa-gold)]">
                         <tr>
                           <th className="p-3 text-start font-mono w-1/4">
                             {t('admin.localizationEditor.keyColumn')}
@@ -1784,7 +1784,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       <tbody className="divide-y divide-white/5">
                         {filteredI18nEntries.map((item) => (
                           <tr key={item.keyPath} className="hover:bg-white/[0.02]">
-                            <td className="p-2.5 font-mono text-[11px] text-[#C8A96A] align-top">
+                            <td className="p-2.5 font-mono text-[11px] text-[var(--asa-gold)] align-top">
                               {item.keyPath}
                             </td>
                             <td className="p-2 align-top">
@@ -1799,7 +1799,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                     e.target.value
                                   )
                                 }
-                                className="w-full bg-[#0D0F0E] border border-white/10 focus:border-[#C8A96A] px-2.5 py-1.5 text-xs text-[#F5F2EB] outline-none"
+                                className="w-full bg-[var(--asa-bg)] border border-white/10 focus:border-[var(--asa-gold)] px-2.5 py-1.5 text-xs text-[var(--asa-ink)] outline-none"
                               />
                             </td>
                             <td className="p-2 align-top">
@@ -1814,7 +1814,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                     e.target.value
                                   )
                                 }
-                                className="w-full bg-[#0D0F0E] border border-white/10 focus:border-[#C8A96A] px-2.5 py-1.5 text-xs text-[#F5F2EB] outline-none"
+                                className="w-full bg-[var(--asa-bg)] border border-white/10 focus:border-[var(--asa-gold)] px-2.5 py-1.5 text-xs text-[var(--asa-ink)] outline-none"
                               />
                             </td>
                           </tr>
@@ -1827,15 +1827,15 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="p-4 sm:p-5 bg-[#151A17] border-t border-white/10 flex items-center justify-between text-xs text-[#9E988E] shrink-0">
+            <div className="p-4 sm:p-5 bg-[var(--asa-surface)] border-t border-white/10 flex items-center justify-between text-xs text-[var(--asa-muted)] shrink-0">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#3E7B5E]" />
+                <ShieldCheck className="w-4 h-4 text-[var(--asa-green-mid)]" />
                 {t('admin.badge')}
               </span>
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2 bg-[#C8A96A] text-[#0D0F0E] font-semibold uppercase tracking-wider cursor-pointer"
+                className="px-5 py-2 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-semibold uppercase tracking-wider cursor-pointer"
               >
                 {t('admin.closeAndApply')}
               </button>

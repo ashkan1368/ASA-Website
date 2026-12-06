@@ -34,8 +34,8 @@ interface DbContentRow {
 }
 
 const inputCls =
-  'w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none';
-const labelCls = 'text-[#9E988E] block mb-1 text-[11px]';
+  'w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none';
+const labelCls = 'text-[var(--asa-muted)] block mb-1 text-[11px]';
 
 export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
   const { t } = useLocalization();
@@ -132,21 +132,21 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <h3 className="font-serif text-xl text-[#C8A96A] flex items-center gap-2">
+          <h3 className="font-serif text-xl text-[var(--asa-gold)] flex items-center gap-2">
             <FileText className="w-5 h-5" />
             <span>{t('admin.content.title')}</span>
           </h3>
-          <p className="text-xs text-[#9E988E] mt-1.5 leading-relaxed max-w-2xl">
+          <p className="text-xs text-[var(--asa-muted)] mt-1.5 leading-relaxed max-w-2xl">
             {t('admin.content.subtitle')}
           </p>
         </div>
         <button
           type="button"
           onClick={loadAll}
-          className="px-3 py-2 text-xs bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer shrink-0"
+          className="px-3 py-2 text-xs bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer shrink-0"
         >
           <RefreshCw
-            className={`w-3.5 h-3.5 text-[#C8A96A] ${loading ? 'animate-spin' : ''}`}
+            className={`w-3.5 h-3.5 text-[var(--asa-gold)] ${loading ? 'animate-spin' : ''}`}
           />
           <span>{t('admin.content.retry')}</span>
         </button>
@@ -156,12 +156,12 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
         <div
           className={`px-4 py-2.5 text-xs flex items-center gap-2 border ${
             notice.kind === 'success'
-              ? 'bg-[#2E5A44]/40 border-[#3E7B5E] text-[#F5F2EB]'
-              : 'bg-[#5A2E2E]/40 border-[#C85A5A] text-[#F5F2EB]'
+              ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-ink)]'
+              : 'bg-[var(--asa-danger-bg)]/40 border-[#C85A5A] text-[var(--asa-ink)]'
           }`}
         >
           {notice.kind === 'success' ? (
-            <Check className="w-4 h-4 text-[#C8A96A] shrink-0" />
+            <Check className="w-4 h-4 text-[var(--asa-gold)] shrink-0" />
           ) : (
             <AlertTriangle className="w-4 h-4 text-[#C85A5A] shrink-0" />
           )}
@@ -170,8 +170,8 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
       )}
 
       {/* Guidance */}
-      <div className="bg-[#151816] border border-[#3E7B5E]/50 p-5">
-        <h4 className="text-sm font-semibold text-[#8FE3B8] flex items-center gap-2 mb-3">
+      <div className="bg-[var(--asa-surface)] border border-[var(--asa-green-mid)]/50 p-5">
+        <h4 className="text-sm font-semibold text-[var(--asa-green-bright)] flex items-center gap-2 mb-3">
           <Info className="w-4 h-4" />
           <span>{t('admin.content.guidance.title')}</span>
         </h4>
@@ -179,9 +179,9 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
           {guidanceItems.map((item, i) => (
             <li
               key={i}
-              className="text-xs text-[#F5F2EB]/85 leading-relaxed flex items-start gap-2"
+              className="text-xs text-[var(--asa-ink)]/85 leading-relaxed flex items-start gap-2"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C8A96A] shrink-0 mt-1.5" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--asa-gold)] shrink-0 mt-1.5" />
               <span>{item}</span>
             </li>
           ))}
@@ -189,44 +189,44 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
       </div>
 
       {loading ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
           {t('admin.content.loading')}
         </div>
       ) : loadFailed ? (
-        <div className="bg-[#151816] border border-[#C85A5A]/60 p-8 text-center space-y-3">
-          <p className="text-xs text-[#F5F2EB]">{t('admin.content.loadError')}</p>
+        <div className="bg-[var(--asa-surface)] border border-[#C85A5A]/60 p-8 text-center space-y-3">
+          <p className="text-xs text-[var(--asa-ink)]">{t('admin.content.loadError')}</p>
           <button
             type="button"
             onClick={loadAll}
-            className="px-4 py-2 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs font-semibold cursor-pointer"
           >
             {t('admin.content.retry')}
           </button>
         </div>
       ) : rows.length === 0 ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center space-y-2">
-          <p className="text-xs text-[#F5F2EB]">{t('admin.content.empty')}</p>
-          <p className="text-[11px] text-[#9E988E] leading-relaxed">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center space-y-2">
+          <p className="text-xs text-[var(--asa-ink)]">{t('admin.content.empty')}</p>
+          <p className="text-[11px] text-[var(--asa-muted)] leading-relaxed">
             {t('admin.content.emptyHint')}
           </p>
         </div>
       ) : (
         groups.map(([section, sectionRows]) => (
           <div key={section} className="space-y-4">
-            <h4 className="font-serif text-lg text-[#F5F2EB]">
+            <h4 className="font-serif text-lg text-[var(--asa-ink)]">
               {sectionLabel(section)}
             </h4>
 
             {sectionRows.map((row) => (
               <div
                 key={row.key}
-                className="bg-[#151816] border border-white/10 p-4 space-y-3"
+                className="bg-[var(--asa-surface)] border border-white/10 p-4 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#F5F2EB]">
+                  <span className="text-xs font-semibold text-[var(--asa-ink)]">
                     {(isFa ? row.label_fa : row.label_en) || row.key}
                   </span>
-                  <span className="text-[10px] font-mono text-[#9E988E]">
+                  <span className="text-[10px] font-mono text-[var(--asa-muted)]">
                     {row.key}
                   </span>
                 </div>
@@ -287,7 +287,7 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
                     type="button"
                     disabled={savingKey === row.key}
                     onClick={() => saveRow(row)}
-                    className="px-4 py-2 bg-[#C8A96A] hover:bg-[#DFC48D] disabled:opacity-50 text-[#0D0F0E] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] disabled:opacity-50 text-[var(--asa-on-gold)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>

@@ -78,8 +78,8 @@ interface DbLeadNote {
 }
 
 const selectCls =
-  'w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] px-2 py-1.5 text-[11px] text-[#F5F2EB] outline-none cursor-pointer';
-const labelCls = 'text-[#9E988E] block mb-1 text-[11px]';
+  'w-full bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] px-2 py-1.5 text-[11px] text-[var(--asa-ink)] outline-none cursor-pointer';
+const labelCls = 'text-[var(--asa-muted)] block mb-1 text-[11px]';
 
 export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
   const { t } = useLocalization();
@@ -259,31 +259,31 @@ export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
     <div
       key={lead.id}
       onClick={() => selectLead(lead)}
-      className={`bg-[#0D0F0E] border p-3 space-y-2 text-xs cursor-pointer transition-colors ${
+      className={`bg-[var(--asa-bg)] border p-3 space-y-2 text-xs cursor-pointer transition-colors ${
         selectedId === lead.id
-          ? 'border-[#C8A96A]'
-          : 'border-white/10 hover:border-[#C8A96A]/50'
+          ? 'border-[var(--asa-gold)]'
+          : 'border-white/10 hover:border-[var(--asa-gold)]/50'
       }`}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[#F5F2EB] font-semibold leading-snug">
+        <span className="text-[var(--asa-ink)] font-semibold leading-snug">
           {lead.contact_name}
         </span>
-        <span className="text-[10px] text-[#9E988E]">
+        <span className="text-[10px] text-[var(--asa-muted)]">
           {fmtDate(lead.created_at)}
         </span>
       </div>
-      <div className="text-[#9E988E] leading-snug">
+      <div className="text-[var(--asa-muted)] leading-snug">
         {serviceName(lead.service_interest)}
         {lead.country ? ` · ${lead.country}` : ''}
       </div>
       {lead.whatsapp && (
-        <div className="text-[#9E988E] leading-snug" dir="ltr">
+        <div className="text-[var(--asa-muted)] leading-snug" dir="ltr">
           {lead.whatsapp}
         </div>
       )}
       {lead.follow_up_due && (
-        <div className="text-[#C8A96A] text-[11px]">
+        <div className="text-[var(--asa-gold)] text-[11px]">
           {t('admin.crm.followUp')}: {fmtDate(lead.follow_up_due)}
         </div>
       )}
@@ -309,20 +309,20 @@ export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-serif text-xl text-[#F5F2EB] flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[#C8A96A]" />
+          <h3 className="font-serif text-xl text-[var(--asa-ink)] flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-[var(--asa-gold)]" />
             <span>{t('admin.crm.title')}</span>
           </h3>
-          <p className="text-xs text-[#9E988E] mt-1 max-w-2xl">
+          <p className="text-xs text-[var(--asa-muted)] mt-1 max-w-2xl">
             {t('admin.crm.subtitle')}
           </p>
         </div>
         <button
           type="button"
           onClick={loadLeads}
-          className="px-3 py-2 text-xs bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
+          className="px-3 py-2 text-xs bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] text-[var(--asa-muted)] hover:text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
         >
-          <RefreshCw className="w-3.5 h-3.5 text-[#C8A96A]" />
+          <RefreshCw className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           <span>{t('admin.crm.refresh')}</span>
         </button>
       </div>
@@ -331,36 +331,36 @@ export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
         <div
           className={`px-3 py-2 text-xs flex items-center gap-2 border ${
             notice.kind === 'success'
-              ? 'bg-[#2E5A44]/40 border-[#3E7B5E] text-[#F5F2EB]'
-              : 'bg-[#5A2E2E]/40 border-[#8a4444] text-[#F5F2EB]'
+              ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-ink)]'
+              : 'bg-[var(--asa-danger-bg)]/40 border-[#8a4444] text-[var(--asa-ink)]'
           }`}
         >
           {notice.kind === 'success' ? (
-            <Check className="w-3.5 h-3.5 text-[#C8A96A]" />
+            <Check className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           ) : (
-            <AlertTriangle className="w-3.5 h-3.5 text-[#C8A96A]" />
+            <AlertTriangle className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           )}
           <span>{notice.text}</span>
         </div>
       )}
 
       {loading ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
           {t('admin.crm.loading')}
         </div>
       ) : loadFailed ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center space-y-3">
-          <p className="text-xs text-[#9E988E]">{t('admin.crm.loadError')}</p>
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center space-y-3">
+          <p className="text-xs text-[var(--asa-muted)]">{t('admin.crm.loadError')}</p>
           <button
             type="button"
             onClick={loadLeads}
-            className="px-3.5 py-1.5 bg-[#C8A96A] text-[#0D0F0E] text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-1.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs font-semibold cursor-pointer"
           >
             {t('admin.crm.retry')}
           </button>
         </div>
       ) : leads.length === 0 ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
           {t('admin.crm.empty')}
         </div>
       ) : (
@@ -372,20 +372,20 @@ export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
               return (
                 <div
                   key={stage}
-                  className="min-w-[224px] w-[224px] shrink-0 bg-[#151816] border border-white/10 p-2.5 space-y-2.5"
+                  className="min-w-[224px] w-[224px] shrink-0 bg-[var(--asa-surface)] border border-white/10 p-2.5 space-y-2.5"
                 >
                   <div className="flex items-center justify-between px-1 pt-1">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C8A96A]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--asa-gold)]">
                       {t(`admin.crm.stage.${stage}`)}
                     </span>
-                    <span className="font-mono text-[11px] text-[#9E988E]">
+                    <span className="font-mono text-[11px] text-[var(--asa-muted)]">
                       {isFa
                         ? stageLeads.length.toLocaleString('fa-IR')
                         : stageLeads.length}
                     </span>
                   </div>
                   {stageLeads.length === 0 ? (
-                    <p className="text-[11px] text-[#9E988E] px-1 py-3 text-center">
+                    <p className="text-[11px] text-[var(--asa-muted)] px-1 py-3 text-center">
                       {t('admin.crm.emptyColumn')}
                     </p>
                   ) : (
@@ -398,13 +398,13 @@ export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
 
           {/* Lead detail + notes timeline */}
           {selectedLead && (
-            <div className="bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-5 text-xs">
+            <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 space-y-5 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                 <div>
-                  <span className="font-serif text-base text-[#F5F2EB] font-semibold">
+                  <span className="font-serif text-base text-[var(--asa-ink)] font-semibold">
                     {selectedLead.contact_name}
                   </span>
-                  <span className="text-[#9E988E] ms-2">
+                  <span className="text-[var(--asa-muted)] ms-2">
                     {serviceName(selectedLead.service_interest)}
                     {selectedLead.country ? ` · ${selectedLead.country}` : ''}
                   </span>
@@ -413,15 +413,15 @@ export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
                   type="button"
                   onClick={() => setSelectedId(null)}
                   aria-label={t('admin.crm.closeDetail')}
-                  className="w-8 h-8 bg-[#0D0F0E] border border-white/15 flex items-center justify-center text-[#9E988E] hover:text-[#F5F2EB] hover:border-[#C8A96A] cursor-pointer"
+                  className="w-8 h-8 bg-[var(--asa-bg)] border border-white/15 flex items-center justify-center text-[var(--asa-muted)] hover:text-[var(--asa-ink)] hover:border-[var(--asa-gold)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[#F5F2EB]/90">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[var(--asa-ink)]/90">
                 <p>
-                  <span className="text-[#9E988E] block mb-0.5">
+                  <span className="text-[var(--asa-muted)] block mb-0.5">
                     {t('admin.crm.whatsapp')}
                   </span>
                   <span dir="ltr" className="inline-block">
@@ -429,19 +429,19 @@ export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
                   </span>
                 </p>
                 <p>
-                  <span className="text-[#9E988E] block mb-0.5">
+                  <span className="text-[var(--asa-muted)] block mb-0.5">
                     {t('admin.crm.source')}
                   </span>
                   {selectedLead.source ?? '—'}
                 </p>
                 <p>
-                  <span className="text-[#9E988E] block mb-0.5">
+                  <span className="text-[var(--asa-muted)] block mb-0.5">
                     {t('admin.crm.stageLabel')}
                   </span>
                   {t(`admin.crm.stage.${selectedLead.stage}`)}
                 </p>
                 <p>
-                  <span className="text-[#9E988E] block mb-0.5">
+                  <span className="text-[var(--asa-muted)] block mb-0.5">
                     {t('admin.crm.followUp')}
                   </span>
                   {fmtDate(selectedLead.follow_up_due)}
@@ -449,34 +449,34 @@ export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
               </div>
 
               <div className="space-y-3">
-                <h5 className="text-[#C8A96A] font-semibold uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <h5 className="text-[var(--asa-gold)] font-semibold uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>{t('admin.crm.notesTitle')}</span>
                 </h5>
 
                 {notesLoading ? (
-                  <p className="text-[#9E988E]">{t('admin.crm.loading')}</p>
+                  <p className="text-[var(--asa-muted)]">{t('admin.crm.loading')}</p>
                 ) : notes.length === 0 ? (
-                  <p className="text-[#9E988E]">{t('admin.crm.noNotes')}</p>
+                  <p className="text-[var(--asa-muted)]">{t('admin.crm.noNotes')}</p>
                 ) : (
                   <ul className="space-y-2">
                     {notes.map((note) => (
                       <li
                         key={note.id}
-                        className="bg-[#0D0F0E] border border-white/10 px-3 py-2.5 space-y-1"
+                        className="bg-[var(--asa-bg)] border border-white/10 px-3 py-2.5 space-y-1"
                       >
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#9E988E]">
-                          <span className="text-[#C8A96A] font-semibold">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--asa-muted)]">
+                          <span className="text-[var(--asa-gold)] font-semibold">
                             {note.profiles?.full_name ?? '—'}
                           </span>
                           {note.channel && (
-                            <span className="px-1.5 py-0.5 bg-[#151816] border border-white/10">
+                            <span className="px-1.5 py-0.5 bg-[var(--asa-surface)] border border-white/10">
                               {t(`admin.crm.channel.${note.channel}`, undefined, note.channel)}
                             </span>
                           )}
                           <span>{fmtDateTime(note.created_at)}</span>
                         </div>
-                        <p className="text-[#F5F2EB]/90 leading-relaxed">
+                        <p className="text-[var(--asa-ink)]/90 leading-relaxed">
                           {note.body}
                         </p>
                       </li>
@@ -512,14 +512,14 @@ export const AdminCrmSection: React.FC<{ lang: Language }> = ({ lang }) => {
                           onChange={(e) => setNoteBody(e.target.value)}
                           placeholder={t('admin.crm.addNotePlaceholder')}
                           rows={2}
-                          className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none resize-y"
+                          className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none resize-y"
                         />
                       </div>
                     </div>
                     <button
                       type="submit"
                       disabled={addingNote || !noteBody.trim()}
-                      className="px-3.5 py-1.5 bg-[#C8A96A] text-[#0D0F0E] text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="px-3.5 py-1.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       <Send className="w-3 h-3" />
                       <span>

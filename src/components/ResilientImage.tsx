@@ -24,15 +24,15 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   if (hasError || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#151816] text-[#C8A96A] p-6 text-center select-none border border-[#C8A96A]/20 ${className}`}
+        className={`flex flex-col items-center justify-center bg-[var(--asa-surface)] text-[var(--asa-gold)] p-6 text-center select-none border border-[var(--asa-gold)]/20 ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Sparkles className="w-6 h-6 mb-2 text-[#C8A96A] opacity-80" />
-        <span className="font-serif text-base text-[#F5F2EB]">
+        <Sparkles className="w-6 h-6 mb-2 text-[var(--asa-gold)] opacity-80" />
+        <span className="font-serif text-base text-[var(--asa-ink)]">
           {fallbackLabel || alt}
         </span>
-        <span className="text-[11px] text-[#9E988E] mt-1">
+        <span className="text-[11px] text-[var(--asa-muted)] mt-1">
           ASA · آسایش · سهولت · آرامش
         </span>
       </div>
@@ -42,7 +42,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   const isExternalHttp = src.startsWith('http://') || src.startsWith('https://');
 
   return (
-    <div className={`relative overflow-hidden bg-[#151816] ${className}`}>
+    <div className={`relative overflow-hidden bg-[var(--asa-surface)] ${className}`}>
       <img
         src={src}
         alt={alt}

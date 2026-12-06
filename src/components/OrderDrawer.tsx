@@ -745,18 +745,16 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
             transition={{ type: 'spring', damping: 28, stiffness: 260 }}
             className={`fixed top-0 ${
               isFa ? 'left-0 border-r' : 'right-0 border-l'
-            } z-50 h-full w-full max-w-xl bg-[#111412] border-[#C8A96A]/35 shadow-2xl flex flex-col justify-between overflow-hidden`}
+            } z-50 h-full w-full max-w-xl bg-[var(--asa-surface-2)] border-[var(--asa-gold)]/35 shadow-2xl flex flex-col justify-between overflow-hidden`}
           >
             {/* Drawer Header with Brand Motto, Reorder from Last & Currency Switcher */}
-            <div className="p-4 sm:p-6 border-b border-white/10 bg-[#151816] space-y-3">
+            <div className="p-4 sm:p-6 border-b border-white/10 bg-[var(--asa-surface)] space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#C8A96A] mb-0.5">
-                    {isFa
-                      ? 'آسـا · آسایش · سهولت · آرامش'
-                      : 'ASA · COMFORT · EASE · PEACE OF MIND'}
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--asa-gold)] mb-0.5">
+                    {isFa ? 'آسـا' : 'ASA'}
                   </p>
-                  <h3 className="font-serif text-xl sm:text-2xl text-[#F5F2EB]">
+                  <h3 className="font-serif text-xl sm:text-2xl text-[var(--asa-ink)]">
                     {isFa ? 'سبد سفارش و درگاه پرداخت آسا' : 'Asa Family Care Order & Checkout'}
                   </h3>
                 </div>
@@ -769,8 +767,8 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                       onClick={handleTriggerReorder}
                       className={`px-3 py-1.5 text-xs border flex items-center gap-1.5 transition-all cursor-pointer ${
                         reorderFeedback
-                          ? 'bg-[#3E7B5E] text-[#F5F2EB] border-[#3E7B5E]'
-                          : 'bg-[#0D0F0E] text-[#C8A96A] border-[#C8A96A]/45 hover:bg-[#C8A96A] hover:text-[#0D0F0E]'
+                          ? 'bg-[var(--asa-green-mid)] text-[#FFFFFF] border-[var(--asa-green-mid)]'
+                          : 'bg-[var(--asa-bg)] text-[var(--asa-gold)] border-[var(--asa-gold)]/45 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)]'
                       }`}
                     >
                       {reorderFeedback ? (
@@ -790,7 +788,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                   <button
                     onClick={onClose}
                     aria-label="Close ledger"
-                    className="w-9 h-9 border border-white/15 flex items-center justify-center text-[#9E988E] hover:text-[#F5F2EB] hover:border-[#C8A96A] transition-colors cursor-pointer"
+                    className="w-9 h-9 border border-white/15 flex items-center justify-center text-[var(--asa-muted)] hover:text-[var(--asa-ink)] hover:border-[var(--asa-gold)] transition-colors cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -799,9 +797,9 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
 
               {/* Currency Toggle inside Drawer */}
               {onSelectCurrency && (
-                <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0D0F0E] border border-white/10 px-3 py-2 text-xs">
-                  <span className="text-[#9E988E] flex items-center gap-1.5">
-                    <Coins className="w-3.5 h-3.5 text-[#C8A96A]" />
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-[var(--asa-bg)] border border-white/10 px-3 py-2 text-xs">
+                  <span className="text-[var(--asa-muted)] flex items-center gap-1.5">
+                    <Coins className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                     <span>
                       {isFa ? 'واحد نمایش قیمت:' : 'Display Currency:'}
                     </span>
@@ -816,8 +814,8 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                           onClick={() => onSelectCurrency(code)}
                           className={`px-2.5 py-1 text-[11px] font-mono transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#C8A96A] text-[#0D0F0E] font-bold'
-                              : 'text-[#9E988E] hover:text-[#F5F2EB]'
+                              ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-bold'
+                              : 'text-[var(--asa-muted)] hover:text-[var(--asa-ink)]'
                           }`}
                         >
                           {code === 'IRR' ? (isFa ? 'ریال (IRR)' : 'IRR') : code}
@@ -833,9 +831,9 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
               {/* Voice-to-Text Microphone API Assistant Module */}
               {!orderSubmitted && (
-                <div className="bg-gradient-to-b from-[#1A1F1C] to-[#141715] border border-[#C8A96A]/45 p-4 shadow-md">
+                <div className="bg-gradient-to-b from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border border-[var(--asa-gold)]/45 p-4 shadow-md">
                   <div className="flex items-center justify-between gap-3 mb-2.5">
-                    <span className="text-xs text-[#C8A96A] font-semibold flex items-center gap-1.5">
+                    <span className="text-xs text-[var(--asa-gold)] font-semibold flex items-center gap-1.5">
                       <Volume2 className="w-4 h-4" />
                       <span>
                         {isFa
@@ -849,8 +847,8 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                       onClick={isListening ? stopVoiceRecognition : startVoiceRecognition}
                       className={`px-3.5 py-2 text-xs uppercase tracking-[0.12em] font-semibold flex items-center gap-1.5 transition-all shrink-0 cursor-pointer border ${
                         isListening
-                          ? 'bg-[#C85A5A] text-[#F5F2EB] border-[#C85A5A] animate-pulse'
-                          : 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] hover:bg-[#DFC48D]'
+                          ? 'bg-[#C85A5A] text-[var(--asa-ink)] border-[#C85A5A] animate-pulse'
+                          : 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)]'
                       }`}
                     >
                       {isListening ? (
@@ -868,8 +866,8 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                   </div>
 
                   {isListening && (
-                    <div className="flex items-center justify-center gap-1.5 h-8 bg-[#0D0F0E] border border-[#C8A96A]/30 px-4 mb-2.5">
-                      <span className="text-[11px] text-[#C8A96A] me-2">
+                    <div className="flex items-center justify-center gap-1.5 h-8 bg-[var(--asa-bg)] border border-[var(--asa-gold)]/30 px-4 mb-2.5">
+                      <span className="text-[11px] text-[var(--asa-gold)] me-2">
                         {isFa ? 'دریافت صدا:' : 'Mic Active:'}
                       </span>
                       {micAudioLevels.map((lvl, idx) => (
@@ -877,7 +875,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                           key={idx}
                           animate={{ height: `${lvl}%` }}
                           transition={{ duration: 0.1 }}
-                          className="w-1 bg-[#C8A96A] inline-block"
+                          className="w-1 bg-[var(--asa-gold)] inline-block"
                         />
                       ))}
                     </div>
@@ -899,12 +897,12 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                           ? 'بگویید یا بنویسید: «نان سنگک، پنیر لیقوان، همراهی پزشک»...'
                           : 'Speak or type: "Sangak bread, Lighvan cheese, doctor visit"...'
                       }
-                      className="flex-1 bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] placeholder-[#9E988E]/60 outline-none"
+                      className="flex-1 bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] placeholder-[var(--asa-muted)]/60 outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => processSpokenOrderText(voiceTranscript)}
-                      className="px-3 py-2 bg-white/[0.08] hover:bg-[#C8A96A] text-[#F5F2EB] hover:text-[#0D0F0E] border border-white/15 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                      className="px-3 py-2 bg-white/[0.08] hover:bg-[var(--asa-gold)] text-[var(--asa-ink)] hover:text-[var(--asa-on-gold)] border border-white/15 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
                     >
                       <Wand2 className="w-3.5 h-3.5" />
                       <span>{isFa ? 'افزودن' : 'Add'}</span>
@@ -921,7 +919,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                           setVoiceTranscript(cmd);
                           processSpokenOrderText(cmd);
                         }}
-                        className="text-[10px] bg-[#0D0F0E] hover:bg-[#C8A96A]/15 text-[#9E988E] hover:text-[#C8A96A] border border-white/10 px-2 py-1 transition-colors cursor-pointer text-start"
+                        className="text-[10px] bg-[var(--asa-bg)] hover:bg-[var(--asa-gold)]/15 text-[var(--asa-muted)] hover:text-[var(--asa-gold)] border border-white/10 px-2 py-1 transition-colors cursor-pointer text-start"
                       >
                         + «{cmd}»
                       </button>
@@ -929,9 +927,9 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                   </div>
 
                   {voiceStatusMessage && (
-                    <div className="mt-2.5 p-2.5 bg-[#0D0F0E] border border-[#3E7B5E]/60 text-xs">
-                      <p className="text-[#C8A96A] font-medium flex items-center gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-[#3E7B5E] shrink-0" />
+                    <div className="mt-2.5 p-2.5 bg-[var(--asa-bg)] border border-[var(--asa-green-mid)]/60 text-xs">
+                      <p className="text-[var(--asa-gold)] font-medium flex items-center gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-[var(--asa-green-mid)] shrink-0" />
                         <span>{voiceStatusMessage}</span>
                       </p>
                       {voiceMatchedItems.length > 0 && (
@@ -939,7 +937,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                           {voiceMatchedItems.map((itemLabel, idx) => (
                             <span
                               key={idx}
-                              className="text-[10px] bg-[#2E5A44]/30 border border-[#3E7B5E]/50 text-[#F5F2EB] px-2 py-0.5"
+                              className="text-[10px] bg-[var(--asa-green-deep)]/30 border border-[var(--asa-green-mid)]/50 text-[var(--asa-ink)] px-2 py-0.5"
                             >
                               + {itemLabel}
                             </span>
@@ -955,56 +953,56 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-[#151816] border border-[#C8A96A]/50 p-6 text-center space-y-4"
+                  className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/50 p-6 text-center space-y-4"
                 >
-                  <div className="w-12 h-12 mx-auto bg-[#2E5A44]/30 border border-[#3E7B5E] flex items-center justify-center text-[#C8A96A]">
+                  <div className="w-12 h-12 mx-auto bg-[var(--asa-green-deep)]/30 border border-[var(--asa-green-mid)] flex items-center justify-center text-[var(--asa-gold)]">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
-                  <h4 className="font-serif text-2xl text-[#F5F2EB]">
+                  <h4 className="font-serif text-2xl text-[var(--asa-ink)]">
                     {isFa
                       ? 'سفارش شما با موفقیت ثبت و تایید شد'
                       : 'Your Asa Order Has Been Scheduled'}
                   </h4>
-                  <div className="bg-[#0D0F0E] border border-white/10 p-4 text-start space-y-2 text-xs">
+                  <div className="bg-[var(--asa-bg)] border border-white/10 p-4 text-start space-y-2 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-[#9E988E]">
+                      <span className="text-[var(--asa-muted)]">
                         {isFa ? 'کد پیگیری آسا:' : 'Reference:'}
                       </span>
-                      <span className="font-mono text-[#C8A96A] font-semibold">
+                      <span className="font-mono text-[var(--asa-gold)] font-semibold">
                         {referenceCode}
                       </span>
                     </div>
                     {activeGatewayObj && (
                       <div className="flex justify-between">
-                        <span className="text-[#9E988E]">
+                        <span className="text-[var(--asa-muted)]">
                           {isFa ? 'درگاه پرداخت انتخاب‌شده:' : 'Payment Gateway:'}
                         </span>
-                        <span className="text-[#F5F2EB] font-medium">
+                        <span className="text-[var(--asa-ink)] font-medium">
                           {isFa ? activeGatewayObj.nameFa : activeGatewayObj.nameEn}
                         </span>
                       </div>
                     )}
                     <div className="flex justify-between">
-                      <span className="text-[#9E988E]">
+                      <span className="text-[var(--asa-muted)]">
                         {isFa ? 'هزینه کالا (طبق فاکتور):' : 'Pass-Through Goods:'}
                       </span>
-                      <span className="font-mono text-[#F5F2EB]">
+                      <span className="font-mono text-[var(--asa-ink)]">
                         {formatPrice(groceriesPassThroughTotal, lang, '', '', currency).amount}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#9E988E]">
+                      <span className="text-[var(--asa-muted)]">
                         {isFa ? 'کارمزد خدمات آسا:' : 'Asa Service Fee:'}
                       </span>
-                      <span className="font-mono text-[#C8A96A]">
+                      <span className="font-mono text-[var(--asa-gold)]">
                         {formatPrice(totalAsaServiceFee, lang, '', '', currency).amount}
                       </span>
                     </div>
                     <div className="flex justify-between pt-2 border-t border-white/10">
-                      <span className="text-[#F5F2EB] font-semibold">
+                      <span className="text-[var(--asa-ink)] font-semibold">
                         {isFa ? 'مجموع کل:' : 'Total:'}
                       </span>
-                      <span className="font-mono text-[#C8A96A] font-semibold">
+                      <span className="font-mono text-[var(--asa-gold)] font-semibold">
                         {formatPrice(grandTotal, lang, '', '', currency).amount}
                       </span>
                     </div>
@@ -1014,7 +1012,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     <button
                       type="button"
                       onClick={handleDownloadConfirmationDossier}
-                      className="w-full py-3 bg-[#0D0F0E] hover:bg-[#C8A96A]/15 text-[#C8A96A] border border-[#C8A96A] text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 bg-[var(--asa-bg)] hover:bg-[var(--asa-gold)]/15 text-[var(--asa-gold)] border border-[var(--asa-gold)] text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Download className="w-4 h-4" />
                       <span>
@@ -1032,7 +1030,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                             onClearAll();
                             onOpenTracking();
                           }}
-                          className="w-full py-3 bg-[#2E5A44] text-[#F5F2EB] border border-[#3E7B5E] text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                          className="w-full py-3 bg-[var(--asa-green-deep)] text-[var(--asa-ink)] border border-[var(--asa-green-mid)] text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <Activity className="w-4 h-4" />
                           <span>{isFa ? 'رهگیری زنده سفارش' : 'Live Tracker'}</span>
@@ -1040,7 +1038,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                       )}
                       <button
                         onClick={handleResetAndClose}
-                        className="w-full py-3 bg-[#C8A96A] text-[#0D0F0E] text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
+                        className="w-full py-3 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
                       >
                         {isFa ? 'بازگشت به سایت' : 'Done'}
                       </button>
@@ -1049,11 +1047,11 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 </motion.div>
               ) : basketEmpty ? (
                 <div className="py-10 text-center space-y-4">
-                  <Sparkles className="w-7 h-7 text-[#C8A96A] mx-auto opacity-75" />
-                  <h4 className="font-serif text-xl text-[#F5F2EB]">
+                  <Sparkles className="w-7 h-7 text-[var(--asa-gold)] mx-auto opacity-75" />
+                  <h4 className="font-serif text-xl text-[var(--asa-ink)]">
                     {isFa ? 'سبد سفارش شما خالی است' : 'Your Order Portfolio Is Empty'}
                   </h4>
-                  <p className="text-xs text-[#9E988E] max-w-xs mx-auto">
+                  <p className="text-xs text-[var(--asa-muted)] max-w-xs mx-auto">
                     {isFa
                       ? 'با میکروفون بالا سفارش خود را بگویید، از صفحه انتخاب کنید، یا آخرین سفارش خود را با یک کلیک تکرار نمایید.'
                       : 'Speak your order above, select items from the page, or reorder your previous basket in one click.'}
@@ -1062,7 +1060,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     <button
                       type="button"
                       onClick={handleTriggerReorder}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>
@@ -1079,24 +1077,24 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                   {selectedPackage && (
                     <div>
                       <div className="flex items-center justify-between mb-2.5">
-                        <h4 className="text-xs uppercase tracking-[0.14em] text-[#C8A96A] font-semibold">
+                        <h4 className="text-xs uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold">
                           {t('checkout.selectedPackage')}
                         </h4>
                       </div>
-                      <div className="bg-[#151816] border border-[#C8A96A]/50 p-3 flex items-center justify-between gap-3">
+                      <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/50 p-3 flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="font-serif text-sm sm:text-base text-[#F5F2EB] truncate">
+                          <p className="font-serif text-sm sm:text-base text-[var(--asa-ink)] truncate">
                             {isFa ? selectedPackage.name_fa : selectedPackage.name_en}
                           </p>
                           {selectedPackage.visits_included != null && (
-                            <p className="text-[11px] text-[#9E988E]">
+                            <p className="text-[11px] text-[var(--asa-muted)]">
                               {t('checkout.packageVisitsPerMonth', {
                                 count: selectedPackage.visits_included,
                               })}
                             </p>
                           )}
                           {selectedPackage.price_toman != null && (
-                            <p className="text-[11px] text-[#C8A96A] font-mono">
+                            <p className="text-[11px] text-[var(--asa-gold)] font-mono">
                               {t('checkout.packagePriceToman', {
                                 amount: selectedPackage.price_toman.toLocaleString(
                                   isFa ? 'fa-IR' : 'en-US'
@@ -1109,7 +1107,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                           <button
                             onClick={onRemovePackage}
                             aria-label="Remove package"
-                            className="text-[#9E988E] hover:text-[#C85A5A] p-1.5 transition-colors cursor-pointer shrink-0"
+                            className="text-[var(--asa-muted)] hover:text-[#C85A5A] p-1.5 transition-colors cursor-pointer shrink-0"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1122,12 +1120,12 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                   {selectedServices.length > 0 && (
                     <div>
                       <div className="flex items-center justify-between mb-2.5">
-                        <h4 className="text-xs uppercase tracking-[0.14em] text-[#C8A96A] font-semibold">
+                        <h4 className="text-xs uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold">
                           {isFa
                             ? `خدمات آسا (${selectedServices.length.toLocaleString('fa-IR')})`
                             : `Asa Services (${selectedServices.length})`}
                         </h4>
-                        <span className="font-mono text-xs text-[#F5F2EB]">
+                        <span className="font-mono text-xs text-[var(--asa-ink)]">
                           {formatPrice(servicesTotal, lang, '', '', currency).amount}
                         </span>
                       </div>
@@ -1135,20 +1133,20 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                         {selectedServices.map((srv) => (
                           <div
                             key={srv.id}
-                            className="bg-[#151816] border border-white/10 p-3 flex items-center justify-between gap-3"
+                            className="bg-[var(--asa-surface)] border border-white/10 p-3 flex items-center justify-between gap-3"
                           >
                             <div className="min-w-0">
-                              <p className="font-serif text-sm sm:text-base text-[#F5F2EB] truncate">
+                              <p className="font-serif text-sm sm:text-base text-[var(--asa-ink)] truncate">
                                 {isFa ? srv.titleFa : srv.title}
                               </p>
-                              <p className="text-[11px] text-[#C8A96A] font-mono">
+                              <p className="text-[11px] text-[var(--asa-gold)] font-mono">
                                 {formatPrice(srv.price, lang, '', '', currency).amount}
                               </p>
                             </div>
                             <button
                               onClick={() => onRemoveService(srv.id)}
                               aria-label="Remove service"
-                              className="text-[#9E988E] hover:text-[#C85A5A] p-1.5 transition-colors cursor-pointer shrink-0"
+                              className="text-[var(--asa-muted)] hover:text-[#C85A5A] p-1.5 transition-colors cursor-pointer shrink-0"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -1162,12 +1160,12 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                   {cartProducts.length > 0 && (
                     <div>
                       <div className="flex items-center justify-between mb-2.5">
-                        <h4 className="text-xs uppercase tracking-[0.14em] text-[#C8A96A] font-semibold">
+                        <h4 className="text-xs uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold">
                           {isFa
                             ? `اقلام سوپرمارکت (${cartProducts.length.toLocaleString('fa-IR')})`
                             : `Market Items (${cartProducts.length})`}
                         </h4>
-                        <span className="font-mono text-xs text-[#F5F2EB]">
+                        <span className="font-mono text-xs text-[var(--asa-ink)]">
                           {formatPrice(groceriesPassThroughTotal, lang, '', '', currency).amount}
                         </span>
                       </div>
@@ -1175,7 +1173,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                         {cartProducts.map(({ product, quantity }) => (
                           <div
                             key={product.id}
-                            className="bg-[#151816] border border-white/10 p-2.5 flex items-center justify-between gap-3"
+                            className="bg-[var(--asa-surface)] border border-white/10 p-2.5 flex items-center justify-between gap-3"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <img
@@ -1185,29 +1183,29 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                                 className="w-10 h-10 object-cover shrink-0 border border-white/10"
                               />
                               <div className="min-w-0">
-                                <p className="text-xs sm:text-sm text-[#F5F2EB] truncate">
+                                <p className="text-xs sm:text-sm text-[var(--asa-ink)] truncate">
                                   {isFa ? product.nameFa : product.name}
                                 </p>
-                                <p className="text-[11px] text-[#9E988E] font-mono">
+                                <p className="text-[11px] text-[var(--asa-muted)] font-mono">
                                   {formatPrice(product.price, lang, '', '', currency).amount} ×{' '}
                                   {isFa ? quantity.toLocaleString('fa-IR') : quantity}
                                 </p>
                               </div>
                             </div>
 
-                            <div className="flex items-center border border-white/15 bg-[#0D0F0E] shrink-0">
+                            <div className="flex items-center border border-white/15 bg-[var(--asa-bg)] shrink-0">
                               <button
                                 onClick={() => onUpdateProductQuantity(product, -1)}
-                                className="w-6 h-6 flex items-center justify-center text-[#9E988E] hover:text-[#F5F2EB] cursor-pointer"
+                                className="w-6 h-6 flex items-center justify-center text-[var(--asa-muted)] hover:text-[var(--asa-ink)] cursor-pointer"
                               >
                                 <Minus className="w-3 h-3" />
                               </button>
-                              <span className="w-6 text-center font-mono text-xs text-[#F5F2EB]">
+                              <span className="w-6 text-center font-mono text-xs text-[var(--asa-ink)]">
                                 {isFa ? quantity.toLocaleString('fa-IR') : quantity}
                               </span>
                               <button
                                 onClick={() => onUpdateProductQuantity(product, 1)}
-                                className="w-6 h-6 flex items-center justify-center text-[#9E988E] hover:text-[#F5F2EB] cursor-pointer"
+                                className="w-6 h-6 flex items-center justify-center text-[var(--asa-muted)] hover:text-[var(--asa-ink)] cursor-pointer"
                               >
                                 <Plus className="w-3 h-3" />
                               </button>
@@ -1225,10 +1223,10 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     className="space-y-4 pt-4 border-t border-white/10"
                   >
                     {/* NEW: Dedicated Special Instructions & Dietary Requirements Textarea */}
-                    <div className="bg-[#151816] border border-[#C8A96A]/40 p-3.5 space-y-2.5">
+                    <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/40 p-3.5 space-y-2.5">
                       <label
                         htmlFor="asa-special-dietary-notes"
-                        className="text-xs uppercase tracking-[0.13em] text-[#C8A96A] font-semibold flex items-center gap-1.5"
+                        className="text-xs uppercase tracking-[0.13em] text-[var(--asa-gold)] font-semibold flex items-center gap-1.5"
                       >
                         <FileText className="w-3.5 h-3.5" />
                         <span>
@@ -1247,7 +1245,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                             ? 'ملاحظات تغذیه‌ای (مثلاً بدون نمک، کم‌چرب، حساسیت غذایی)، نحوه دست‌چین میوه یا ساعت تماس با والدین را بنویسید...'
                             : 'Enter dietary restrictions (low-sodium, diabetic-friendly), fruit ripeness preferences, or doorbell instructions...'
                         }
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] p-2.5 text-xs text-[#F5F2EB] placeholder-[#9E988E]/60 outline-none resize-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] p-2.5 text-xs text-[var(--asa-ink)] placeholder-[var(--asa-muted)]/60 outline-none resize-none"
                       />
                       {/* Quick-Insert Dietary & Care Tags */}
                       <div className="flex flex-wrap gap-1.5">
@@ -1266,7 +1264,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                                     : text
                                 )
                               }
-                              className="text-[10px] bg-[#0D0F0E] hover:bg-[#C8A96A]/15 text-[#9E988E] hover:text-[#C8A96A] border border-white/10 px-2 py-1 transition-colors cursor-pointer"
+                              className="text-[10px] bg-[var(--asa-bg)] hover:bg-[var(--asa-gold)]/15 text-[var(--asa-muted)] hover:text-[var(--asa-gold)] border border-white/10 px-2 py-1 transition-colors cursor-pointer"
                             >
                               + {text}
                             </button>
@@ -1276,9 +1274,9 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     </div>
 
                     {/* NEW: Personal Calligraphy Greeting Card & 30-Second Voice Note for Parents */}
-                    <div className="bg-gradient-to-b from-[#191E1B] to-[#141715] border border-[#C8A96A]/45 p-3.5 space-y-2.5">
+                    <div className="bg-gradient-to-b from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border border-[var(--asa-gold)]/45 p-3.5 space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs text-[#C8A96A] font-semibold flex items-center gap-1.5">
+                        <span className="text-xs text-[var(--asa-gold)] font-semibold flex items-center gap-1.5">
                           <Mail className="w-3.5 h-3.5" />
                           <span>
                             {isFa
@@ -1286,7 +1284,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                               : 'Personal Calligraphy Card & 30s Voice Note for Parents'}
                           </span>
                         </span>
-                        <span className="text-[10px] text-[#3E7B5E] font-mono">
+                        <span className="text-[10px] text-[var(--asa-green-mid)] font-mono">
                           {isFa ? 'هدیه رایگان آسا' : 'Complimentary'}
                         </span>
                       </div>
@@ -1300,12 +1298,12 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                             ? 'پیام محبت‌آمیز خود را بنویسید تا با خط خوشنویسی در پاکت طلاکوب همراه سفارش تقدیم والدین شود...'
                             : 'Write a personal greeting card message to be delivered in a gold-embossed envelope...'
                         }
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] p-2.5 text-xs text-[#F5F2EB] placeholder-[#9E988E]/60 outline-none resize-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] p-2.5 text-xs text-[var(--asa-ink)] placeholder-[var(--asa-muted)]/60 outline-none resize-none"
                       />
 
-                      <div className="flex items-center justify-between gap-2 bg-[#0D0F0E] border border-white/10 px-3 py-2 text-xs">
-                        <span className="text-[#9E988E] flex items-center gap-1.5">
-                          <Heart className="w-3.5 h-3.5 text-[#C8A96A]" />
+                      <div className="flex items-center justify-between gap-2 bg-[var(--asa-bg)] border border-white/10 px-3 py-2 text-xs">
+                        <span className="text-[var(--asa-muted)] flex items-center gap-1.5">
+                          <Heart className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                           <span>
                             {isRecordingParentVoice
                               ? isFa
@@ -1335,10 +1333,10 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                           }}
                           className={`px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1 cursor-pointer shrink-0 ${
                             isRecordingParentVoice
-                              ? 'bg-[#C85A5A] text-[#F5F2EB]'
+                              ? 'bg-[#C85A5A] text-[var(--asa-ink)]'
                               : hasParentVoiceNote
-                              ? 'bg-[#3E7B5E] text-[#F5F2EB]'
-                              : 'bg-[#C8A96A]/20 text-[#C8A96A] border border-[#C8A96A]/50 hover:bg-[#C8A96A] hover:text-[#0D0F0E]'
+                              ? 'bg-[var(--asa-green-mid)] text-[#FFFFFF]'
+                              : 'bg-[var(--asa-gold)]/20 text-[var(--asa-gold)] border border-[var(--asa-gold)]/50 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)]'
                           }`}
                         >
                           <Mic className="w-3 h-3" />
@@ -1367,7 +1365,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder={isFa ? 'نام شما (سفارش‌دهنده)' : 'Your Name'}
-                        className="w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-xs sm:text-sm text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-xs sm:text-sm text-[var(--asa-ink)] outline-none"
                       />
                       <input
                         type="text"
@@ -1375,7 +1373,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                         value={recipientName}
                         onChange={(e) => setRecipientName(e.target.value)}
                         placeholder={isFa ? 'نام والدین / گیرنده' : 'Recipient Name'}
-                        className="w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-xs sm:text-sm text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-xs sm:text-sm text-[var(--asa-ink)] outline-none"
                       />
                     </div>
 
@@ -1393,7 +1391,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                           }
                           setTehranZoneId(val);
                         }}
-                        className="w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-xs sm:text-sm text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-xs sm:text-sm text-[var(--asa-ink)] outline-none"
                       >
                         <optgroup
                           label={
@@ -1434,14 +1432,14 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenWaitlistModal()}
-                          className="w-full text-start px-2.5 py-1.5 bg-[#151816]/90 border border-[#C8A96A]/35 hover:border-[#C8A96A] text-[11px] text-[#C8A96A] flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                          className="w-full text-start px-2.5 py-1.5 bg-[var(--asa-surface)]/90 border border-[var(--asa-gold)]/35 hover:border-[var(--asa-gold)] text-[11px] text-[var(--asa-gold)] flex items-center justify-between gap-2 transition-colors cursor-pointer"
                         >
                           <span>
                             {isFa
                               ? 'محله والدین شما خارج از مناطق ۱ تا ۶ است؟ ثبت در فهرست انتظار افتتاح محله'
                               : 'District not yet serviced? Join the Priority Neighborhood Waitlist'}
                           </span>
-                          <span className="font-mono text-[10px] bg-[#C8A96A]/15 px-1.5 py-0.5 text-[#F5F2EB] shrink-0">
+                          <span className="font-mono text-[10px] bg-[var(--asa-gold)]/15 px-1.5 py-0.5 text-[var(--asa-ink)] shrink-0">
                             {isFa ? '+۱۵٪ هدیه' : '+15% Privilege'}
                           </span>
                         </button>
@@ -1458,14 +1456,14 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                           ? 'نشانی دقیق منزل و شماره تلفن والدین'
                           : 'Full street address & recipient phone'
                       }
-                      className="w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-xs sm:text-sm text-[#F5F2EB] outline-none"
+                      className="w-full bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-xs sm:text-sm text-[var(--asa-ink)] outline-none"
                     />
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <select
                         value={deliveryWindow}
                         onChange={(e) => setDeliveryWindow(e.target.value)}
-                        className="w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                       >
                         <option value="Today · Afternoon Slot (2:00 PM – 5:00 PM)">
                           {isFa ? 'امروز بعدازظهر (۱۴ تا ۱۷)' : 'Today Afternoon (2–5 PM)'}
@@ -1481,7 +1479,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                       <select
                         value={substitutionRule}
                         onChange={(e) => setSubstitutionRule(e.target.value)}
-                        className="w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none"
                       >
                         <option value="replace-closest-grade-a">
                           {isFa ? 'جایگزینی با برند درجه یک مشابه' : 'Replace with closest Grade-A'}
@@ -1498,7 +1496,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     {/* NEW: 3 Prepared Payment Gateways Selector */}
                     {enabledGateways.length > 0 && (
                       <div className="space-y-2 pt-1">
-                        <span className="text-xs uppercase tracking-[0.14em] text-[#C8A96A] font-semibold flex items-center gap-1.5">
+                        <span className="text-xs uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold flex items-center gap-1.5">
                           <CreditCard className="w-3.5 h-3.5" />
                           <span>
                             {isFa
@@ -1517,24 +1515,24 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                                 onClick={() => setSelectedGatewayId(gw.id)}
                                 className={`w-full p-3 text-start border transition-all cursor-pointer flex flex-col gap-1 ${
                                   selected
-                                    ? 'bg-[#C8A96A]/15 border-[#C8A96A] text-[#F5F2EB]'
-                                    : 'bg-[#151816] border-white/10 text-[#9E988E] hover:border-white/25'
+                                    ? 'bg-[var(--asa-gold)]/15 border-[var(--asa-gold)] text-[var(--asa-ink)]'
+                                    : 'bg-[var(--asa-surface)] border-white/10 text-[var(--asa-muted)] hover:border-white/25'
                                 }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-xs font-semibold text-[#F5F2EB] flex items-center gap-1.5">
+                                  <span className="text-xs font-semibold text-[var(--asa-ink)] flex items-center gap-1.5">
                                     <span
                                       className={`w-2 h-2 rounded-full ${
-                                        selected ? 'bg-[#C8A96A]' : 'bg-white/25'
+                                        selected ? 'bg-[var(--asa-gold)]' : 'bg-white/25'
                                       }`}
                                     />
                                     <span>{isFa ? gw.nameFa : gw.nameEn}</span>
                                   </span>
-                                  <span className="text-[10px] font-mono text-[#C8A96A] bg-[#0D0F0E] px-2 py-0.5 border border-[#C8A96A]/30">
+                                  <span className="text-[10px] font-mono text-[var(--asa-gold)] bg-[var(--asa-bg)] px-2 py-0.5 border border-[var(--asa-gold)]/30">
                                     {isFa ? gw.badgeFa : gw.badgeEn}
                                   </span>
                                 </div>
-                                <p className="text-[11px] text-[#9E988E] ps-3.5">
+                                <p className="text-[11px] text-[var(--asa-muted)] ps-3.5">
                                   {isFa ? gw.instructionsFa : gw.instructionsEn}
                                 </p>
                               </button>
@@ -1544,14 +1542,14 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                       </div>
                     )}
 
-                    <label className="flex items-start gap-2 bg-[#151816] border border-[#C8A96A]/30 p-3 cursor-pointer">
+                    <label className="flex items-start gap-2 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/30 p-3 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={consentChecked}
                         onChange={(e) => setConsentChecked(e.target.checked)}
-                        className="mt-0.5 accent-[#C8A96A]"
+                        className="mt-0.5 accent-[var(--asa-gold)]"
                       />
-                      <span className="text-[11px] text-[#F5F2EB]/90 leading-relaxed">
+                      <span className="text-[11px] text-[var(--asa-ink)]/90 leading-relaxed">
                         {isFa
                           ? 'تایید اطلاع خانواده، ارسال گزارش واقعی خانواده و ماهیت غیربالینی خدمات آسا.'
                           : 'I confirm recipient consent for this non-clinical service & Family Update.'}
@@ -1564,35 +1562,35 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
 
             {/* Drawer Footer Summary with Multi-Currency Breakdown */}
             {!orderSubmitted && !basketEmpty && (
-              <div className="p-4 sm:p-6 bg-[#151816] border-t border-white/10 space-y-3.5">
+              <div className="p-4 sm:p-6 bg-[var(--asa-surface)] border-t border-white/10 space-y-3.5">
                 <div className="space-y-1 text-xs">
-                  <div className="flex justify-between text-[#9E988E]">
+                  <div className="flex justify-between text-[var(--asa-muted)]">
                     <span>
                       {isFa
                         ? 'بهای خالص کالا (طبق فاکتور رسمی فروشگاه):'
                         : 'Pass-Through Store Goods:'}
                     </span>
-                    <span className="font-mono text-[#F5F2EB]">
+                    <span className="font-mono text-[var(--asa-ink)]">
                       {formatPrice(groceriesPassThroughTotal, lang, '', '', currency).amount}
                     </span>
                   </div>
-                  <div className="flex justify-between text-[#9E988E]">
+                  <div className="flex justify-between text-[var(--asa-muted)]">
                     <span>
                       {isFa ? 'کارمزد خدمات و هماهنگی آسا:' : 'Asa Service & Coordination Fee:'}
                     </span>
-                    <span className="font-mono text-[#C8A96A]">
+                    <span className="font-mono text-[var(--asa-gold)]">
                       {formatPrice(totalAsaServiceFee, lang, '', '', currency).amount}
                     </span>
                   </div>
-                  <div className="flex justify-between text-sm font-semibold text-[#F5F2EB] pt-2 border-t border-white/10">
+                  <div className="flex justify-between text-sm font-semibold text-[var(--asa-ink)] pt-2 border-t border-white/10">
                     <span>
                       {isFa ? 'مجموع کل تخمینی:' : 'Estimated Total:'}
                     </span>
-                    <span className="font-mono text-base sm:text-lg text-[#C8A96A]">
+                    <span className="font-mono text-base sm:text-lg text-[var(--asa-gold)]">
                       {formatPrice(grandTotal, lang, '', '', currency).amount}
                     </span>
                   </div>
-                  <p className="text-[10px] text-[#9E988E]">
+                  <p className="text-[10px] text-[var(--asa-muted)]">
                     {isFa
                       ? CURRENCY_META[currency].rateNoteFa
                       : CURRENCY_META[currency].rateNoteEn}
@@ -1600,7 +1598,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 </div>
 
                 {orderError && (
-                  <div className="p-2.5 bg-[#A63A3A]/20 border border-[#A63A3A] text-xs text-[#F5F2EB]">
+                  <div className="p-2.5 bg-[#A63A3A]/20 border border-[#A63A3A] text-xs text-[var(--asa-ink)]">
                     {orderError}
                   </div>
                 )}
@@ -1609,7 +1607,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                   type="submit"
                   form="dispatch-order-form"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                  className="w-full py-3.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>

@@ -44,8 +44,8 @@ interface DbPackage {
 }
 
 const inputCls =
-  'w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-xs text-[#F5F2EB] outline-none';
-const labelCls = 'text-[#9E988E] block mb-1 text-[11px]';
+  'w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-xs text-[var(--asa-ink)] outline-none';
+const labelCls = 'text-[var(--asa-muted)] block mb-1 text-[11px]';
 
 export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
   const { t } = useLocalization();
@@ -302,20 +302,20 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <h3 className="font-serif text-xl text-[#C8A96A] flex items-center gap-2">
+          <h3 className="font-serif text-xl text-[var(--asa-gold)] flex items-center gap-2">
             <Tags className="w-5 h-5" />
             <span>{t('admin.pricing.title')}</span>
           </h3>
-          <p className="text-xs text-[#9E988E] mt-1.5 leading-relaxed max-w-2xl">
+          <p className="text-xs text-[var(--asa-muted)] mt-1.5 leading-relaxed max-w-2xl">
             {t('admin.pricing.subtitle')}
           </p>
         </div>
         <button
           type="button"
           onClick={loadAll}
-          className="px-3 py-2 text-xs bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer shrink-0"
+          className="px-3 py-2 text-xs bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer shrink-0"
         >
-          <RefreshCw className={`w-3.5 h-3.5 text-[#C8A96A] ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 text-[var(--asa-gold)] ${loading ? 'animate-spin' : ''}`} />
           <span>{t('admin.pricing.retry')}</span>
         </button>
       </div>
@@ -324,12 +324,12 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
         <div
           className={`px-4 py-2.5 text-xs flex items-center gap-2 border ${
             notice.kind === 'success'
-              ? 'bg-[#2E5A44]/40 border-[#3E7B5E] text-[#F5F2EB]'
-              : 'bg-[#5A2E2E]/40 border-[#C85A5A] text-[#F5F2EB]'
+              ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-ink)]'
+              : 'bg-[var(--asa-danger-bg)]/40 border-[#C85A5A] text-[var(--asa-ink)]'
           }`}
         >
           {notice.kind === 'success' ? (
-            <Check className="w-4 h-4 text-[#C8A96A] shrink-0" />
+            <Check className="w-4 h-4 text-[var(--asa-gold)] shrink-0" />
           ) : (
             <AlertTriangle className="w-4 h-4 text-[#C85A5A] shrink-0" />
           )}
@@ -338,8 +338,8 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
       )}
 
       {/* Guidance */}
-      <div className="bg-[#151816] border border-[#3E7B5E]/50 p-5">
-        <h4 className="text-sm font-semibold text-[#8FE3B8] flex items-center gap-2 mb-3">
+      <div className="bg-[var(--asa-surface)] border border-[var(--asa-green-mid)]/50 p-5">
+        <h4 className="text-sm font-semibold text-[var(--asa-green-bright)] flex items-center gap-2 mb-3">
           <Info className="w-4 h-4" />
           <span>{t('admin.pricing.guidance.title')}</span>
         </h4>
@@ -347,9 +347,9 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
           {guidanceItems.map((item, i) => (
             <li
               key={i}
-              className="text-xs text-[#F5F2EB]/85 leading-relaxed flex items-start gap-2"
+              className="text-xs text-[var(--asa-ink)]/85 leading-relaxed flex items-start gap-2"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C8A96A] shrink-0 mt-1.5" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--asa-gold)] shrink-0 mt-1.5" />
               <span>{item}</span>
             </li>
           ))}
@@ -357,16 +357,16 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
       </div>
 
       {loading ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
           {t('admin.pricing.loading')}
         </div>
       ) : loadFailed ? (
-        <div className="bg-[#151816] border border-[#C85A5A]/60 p-8 text-center space-y-3">
-          <p className="text-xs text-[#F5F2EB]">{t('admin.pricing.loadError')}</p>
+        <div className="bg-[var(--asa-surface)] border border-[#C85A5A]/60 p-8 text-center space-y-3">
+          <p className="text-xs text-[var(--asa-ink)]">{t('admin.pricing.loadError')}</p>
           <button
             type="button"
             onClick={loadAll}
-            className="px-4 py-2 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs font-semibold cursor-pointer"
           >
             {t('admin.pricing.retry')}
           </button>
@@ -376,12 +376,12 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             {/* ------------------------------------------------ Packages editor */}
             <div className="xl:col-span-7 space-y-4">
-              <h4 className="font-serif text-lg text-[#F5F2EB]">
+              <h4 className="font-serif text-lg text-[var(--asa-ink)]">
                 {t('admin.pricing.packagesTitle')}
               </h4>
 
               {packages.length === 0 && (
-                <p className="text-xs text-[#9E988E] bg-[#151816] border border-white/10 p-4">
+                <p className="text-xs text-[var(--asa-muted)] bg-[var(--asa-surface)] border border-white/10 p-4">
                   {t('admin.pricing.emptyPackages')}
                 </p>
               )}
@@ -389,23 +389,23 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
               {packages.map((pkg) => (
                 <div
                   key={pkg.id}
-                  className={`bg-[#151816] border p-4 space-y-3 ${
-                    pkg.active ? 'border-[#C8A96A]/45' : 'border-white/10 opacity-75'
+                  className={`bg-[var(--asa-surface)] border p-4 space-y-3 ${
+                    pkg.active ? 'border-[var(--asa-gold)]/45' : 'border-white/10 opacity-75'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`text-[10px] font-semibold px-2 py-0.5 border ${
                         pkg.active
-                          ? 'bg-[#2E5A44]/40 border-[#3E7B5E] text-[#8FE3B8]'
-                          : 'bg-[#0D0F0E] border-white/15 text-[#9E988E]'
+                          ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-green-bright)]'
+                          : 'bg-[var(--asa-bg)] border-white/15 text-[var(--asa-muted)]'
                       }`}
                     >
                       {pkg.active
                         ? t('admin.pricing.active')
                         : t('admin.pricing.inactive')}
                     </span>
-                    <span className="text-[10px] font-mono text-[#9E988E]">
+                    <span className="text-[10px] font-mono text-[var(--asa-muted)]">
                       {services.find((s) => s.id === pkg.service_id)
                         ? isFa
                           ? services.find((s) => s.id === pkg.service_id)!.name_fa
@@ -492,7 +492,7 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
                       type="button"
                       disabled={savingId === pkg.id}
                       onClick={() => savePackage(pkg)}
-                      className="px-4 py-2 bg-[#C8A96A] hover:bg-[#DFC48D] disabled:opacity-50 text-[#0D0F0E] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] disabled:opacity-50 text-[var(--asa-on-gold)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>
@@ -505,9 +505,9 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
                       type="button"
                       disabled={savingId === pkg.id}
                       onClick={() => togglePackageActive(pkg)}
-                      className="px-3 py-2 bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] disabled:opacity-50 text-xs text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-2 bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] disabled:opacity-50 text-xs text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Power className="w-3.5 h-3.5 text-[#C8A96A]" />
+                      <Power className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                       <span>
                         {pkg.active
                           ? t('admin.pricing.deactivate')
@@ -515,7 +515,7 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
                       </span>
                     </button>
                     {pkg.price_toman != null && (
-                      <span className="ms-auto font-mono text-sm text-[#C8A96A] font-bold">
+                      <span className="ms-auto font-mono text-sm text-[var(--asa-gold)] font-bold">
                         {fmtToman(pkg.price_toman)} {t('admin.pricing.toman')}
                       </span>
                     )}
@@ -526,9 +526,9 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
               {/* Add package */}
               <form
                 onSubmit={addPackage}
-                className="bg-[#151816] border border-dashed border-[#C8A96A]/50 p-4 space-y-3"
+                className="bg-[var(--asa-surface)] border border-dashed border-[var(--asa-gold)]/50 p-4 space-y-3"
               >
-                <h5 className="text-sm font-semibold text-[#C8A96A] flex items-center gap-2">
+                <h5 className="text-sm font-semibold text-[var(--asa-gold)] flex items-center gap-2">
                   <Plus className="w-4 h-4" />
                   <span>{t('admin.pricing.addTitle')}</span>
                 </h5>
@@ -597,7 +597,7 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
                 <button
                   type="submit"
                   disabled={adding}
-                  className="px-4 py-2 bg-[#C8A96A] hover:bg-[#DFC48D] disabled:opacity-50 text-[#0D0F0E] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] disabled:opacity-50 text-[var(--asa-on-gold)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{t('admin.pricing.addButton')}</span>
@@ -606,13 +606,13 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
             </div>
 
             {/* ------------------------------------------------------ Calculator */}
-            <div className="xl:col-span-5 bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-4 xl:sticky xl:top-0">
+            <div className="xl:col-span-5 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 space-y-4 xl:sticky xl:top-0">
               <div>
-                <h4 className="font-serif text-lg text-[#C8A96A] flex items-center gap-2">
+                <h4 className="font-serif text-lg text-[var(--asa-gold)] flex items-center gap-2">
                   <Calculator className="w-5 h-5" />
                   <span>{t('admin.pricing.calculator.title')}</span>
                 </h4>
-                <p className="text-[11px] text-[#9E988E] mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-[var(--asa-muted)] mt-1.5 leading-relaxed">
                   {t('admin.pricing.calculator.subtitle')}
                 </p>
               </div>
@@ -629,20 +629,20 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
                 {calcField('discount12', 'admin.pricing.calculator.discount12', 0.5)}
               </div>
 
-              <div className="bg-[#0D0F0E] border border-white/10 p-4 space-y-2.5">
+              <div className="bg-[var(--asa-bg)] border border-white/10 p-4 space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#9E988E]">
+                  <span className="text-[var(--asa-muted)]">
                     {t('admin.pricing.calculator.perVisitCost')}
                   </span>
-                  <span className="font-mono text-[#F5F2EB]">
+                  <span className="font-mono text-[var(--asa-ink)]">
                     {fmtToman(calcResult.fullCost)} {t('admin.pricing.toman')}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#9E988E]">
+                  <span className="text-[var(--asa-muted)]">
                     {t('admin.pricing.calculator.perVisitPrice')}
                   </span>
-                  <span className="font-mono text-[#C8A96A] font-bold">
+                  <span className="font-mono text-[var(--asa-gold)] font-bold">
                     {fmtToman(calcResult.perVisitPrice)} {t('admin.pricing.toman')}
                   </span>
                 </div>
@@ -652,18 +652,18 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
                       key={cp.visits}
                       className="flex items-center justify-between text-xs"
                     >
-                      <span className="text-[#F5F2EB]">
+                      <span className="text-[var(--asa-ink)]">
                         {t('admin.pricing.calculator.packageOf', { visits: cp.visits })}
                         {' · '}
                         {t('admin.pricing.calculator.perMonth')}
                       </span>
-                      <span className="font-mono text-[#C8A96A] font-bold">
+                      <span className="font-mono text-[var(--asa-gold)] font-bold">
                         {fmtToman(cp.price)} {t('admin.pricing.toman')}
                       </span>
                     </div>
                   ))}
                 </div>
-                <p className="text-[10px] text-[#9E988E] leading-relaxed">
+                <p className="text-[10px] text-[var(--asa-muted)] leading-relaxed">
                   {t('admin.pricing.calculator.roundingNote')}
                 </p>
               </div>
@@ -671,7 +671,7 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
               <button
                 type="button"
                 onClick={applyCalculatedPrices}
-                className="w-full py-2.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Calculator className="w-4 h-4" />
                 <span>{t('admin.pricing.calculator.apply')}</span>
@@ -681,13 +681,13 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
 
           {/* ------------------------------------------------------ Services editor */}
           <div className="space-y-4">
-            <h4 className="font-serif text-lg text-[#F5F2EB] flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#C8A96A]" />
+            <h4 className="font-serif text-lg text-[var(--asa-ink)] flex items-center gap-2">
+              <Layers className="w-5 h-5 text-[var(--asa-gold)]" />
               <span>{t('admin.pricing.servicesTitle')}</span>
             </h4>
 
             {services.length === 0 && (
-              <p className="text-xs text-[#9E988E] bg-[#151816] border border-white/10 p-4">
+              <p className="text-xs text-[var(--asa-muted)] bg-[var(--asa-surface)] border border-white/10 p-4">
                 {t('admin.pricing.emptyServices')}
               </p>
             )}
@@ -695,17 +695,17 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
             {services.map((svc) => (
               <div
                 key={svc.id}
-                className={`bg-[#151816] border p-4 space-y-3 ${
+                className={`bg-[var(--asa-surface)] border p-4 space-y-3 ${
                   svc.active ? 'border-white/15' : 'border-white/10 opacity-75'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono text-[#9E988E]">{svc.id}</span>
+                  <span className="text-[10px] font-mono text-[var(--asa-muted)]">{svc.id}</span>
                   <span
                     className={`text-[10px] font-semibold px-2 py-0.5 border ${
                       svc.active
-                        ? 'bg-[#2E5A44]/40 border-[#3E7B5E] text-[#8FE3B8]'
-                        : 'bg-[#0D0F0E] border-white/15 text-[#9E988E]'
+                        ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-green-bright)]'
+                        : 'bg-[var(--asa-bg)] border-white/15 text-[var(--asa-muted)]'
                     }`}
                   >
                     {svc.active
@@ -766,7 +766,7 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
                     type="button"
                     disabled={savingId === `svc-${svc.id}`}
                     onClick={() => saveService(svc)}
-                    className="px-4 py-2 bg-[#C8A96A] hover:bg-[#DFC48D] disabled:opacity-50 text-[#0D0F0E] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] disabled:opacity-50 text-[var(--asa-on-gold)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>
@@ -775,12 +775,12 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
                         : t('admin.pricing.save')}
                     </span>
                   </button>
-                  <label className="flex items-center gap-2 text-xs text-[#F5F2EB] cursor-pointer ms-1">
+                  <label className="flex items-center gap-2 text-xs text-[var(--asa-ink)] cursor-pointer ms-1">
                     <input
                       type="checkbox"
                       checked={svc.active}
                       onChange={(e) => patchService(svc.id, { active: e.target.checked })}
-                      className="accent-[#C8A96A] w-4 h-4 cursor-pointer"
+                      className="accent-[var(--asa-gold)] w-4 h-4 cursor-pointer"
                     />
                     <span>{t('admin.pricing.active')}</span>
                   </label>

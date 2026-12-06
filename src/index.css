@@ -7,18 +7,71 @@
   --font-farsi: "Vazirmatn", sans-serif;
 }
 
+/*
+  ASA theme tokens — Fix Package Phase 1.
+  Light is the product default; dark is the colour-only alternative.
+  Every recurring hard-coded colour in the codebase maps to one of these
+  variables, so flipping [data-theme] recolours the whole site without
+  touching layout, content or behaviour.
+*/
+:root,
+:root[data-theme="light"] {
+  --asa-bg: #FDFBF6;
+  --asa-bg-deep: #F1EBDD;
+  --asa-surface: #FFFFFF;
+  --asa-surface-2: #F3EFE6;
+  --asa-ink: #16211D;
+  --asa-ink-soft: #43534B;
+  --asa-muted: #5C6B64;
+  --asa-gold: #C19A3D;
+  --asa-gold-bright: #A9862F;
+  --asa-on-gold: #1D2A24;
+  --asa-green: #0E5E46;
+  --asa-green-mid: #2F7A5C;
+  --asa-green-deep: #0A4634;
+  --asa-green-bright: #0E5E46;
+  --asa-danger-bg: #F9E9E9;
+  /*
+    Tailwind's white scale is used across the codebase for hairlines and
+    washes on dark surfaces (border-white/10, bg-white/[0.06], ...).
+    In the light theme those utilities resolve against the ink colour
+    instead, turning white-on-dark hairlines into ink-on-light ones.
+    Elements that genuinely need literal white use #FFFFFF directly.
+  */
+  --color-white: #16211D;
+}
+
+:root[data-theme="dark"] {
+  --asa-bg: #0D0F0E;
+  --asa-bg-deep: #090B0A;
+  --asa-surface: #151816;
+  --asa-surface-2: #121614;
+  --asa-ink: #F5F2EB;
+  --asa-ink-soft: #D8D2C5;
+  --asa-muted: #9E988E;
+  --asa-gold: #C8A96A;
+  --asa-gold-bright: #DFC48D;
+  --asa-on-gold: #0D0F0E;
+  --asa-green: #35B489;
+  --asa-green-mid: #3E7B5E;
+  --asa-green-deep: #2E5A44;
+  --asa-green-bright: #8FE3B8;
+  --asa-danger-bg: #5A2E2E;
+  --color-white: #FFFFFF;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0D0F0E;
-    color: #F5F2EB;
+    background-color: var(--asa-bg);
+    color: var(--asa-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
   body {
-    background-color: #0D0F0E;
-    color: #F5F2EB;
+    background-color: var(--asa-bg);
+    color: var(--asa-ink);
     overflow-x: hidden;
   }
 
@@ -56,8 +109,8 @@
 }
 
 .luxury-metric-glow:hover {
-  background-color: #1A1F1C;
-  border-color: rgba(200, 169, 106, 0.65);
-  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.8),
-    0 0 28px -4px rgba(200, 169, 106, 0.22);
+  background-color: var(--asa-surface-2);
+  border-color: color-mix(in srgb, var(--asa-gold) 65%, transparent);
+  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.35),
+    0 0 28px -4px color-mix(in srgb, var(--asa-gold) 22%, transparent);
 }

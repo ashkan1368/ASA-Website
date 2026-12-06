@@ -147,43 +147,43 @@ export const AdminCompanionsSection: React.FC<{ lang: Language }> = ({
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-serif text-xl text-[#F5F2EB] flex items-center gap-2">
-            <HeartHandshake className="w-5 h-5 text-[#C8A96A]" />
+          <h3 className="font-serif text-xl text-[var(--asa-ink)] flex items-center gap-2">
+            <HeartHandshake className="w-5 h-5 text-[var(--asa-gold)]" />
             <span>{t('admin.companions.title')}</span>
           </h3>
-          <p className="text-xs text-[#9E988E] mt-1 max-w-2xl">
+          <p className="text-xs text-[var(--asa-muted)] mt-1 max-w-2xl">
             {t('admin.companions.subtitle')}
           </p>
         </div>
         <button
           type="button"
           onClick={load}
-          className="px-3 py-2 text-xs bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
+          className="px-3 py-2 text-xs bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] text-[var(--asa-muted)] hover:text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
         >
-          <RefreshCw className="w-3.5 h-3.5 text-[#C8A96A]" />
+          <RefreshCw className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           <span>{t('admin.companions.refresh')}</span>
         </button>
       </div>
 
       {loading ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
           {t('admin.companions.loading')}
         </div>
       ) : loadFailed ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center space-y-3">
-          <p className="text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center space-y-3">
+          <p className="text-xs text-[var(--asa-muted)]">
             {t('admin.companions.loadError')}
           </p>
           <button
             type="button"
             onClick={load}
-            className="px-3.5 py-1.5 bg-[#C8A96A] text-[#0D0F0E] text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-1.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs font-semibold cursor-pointer"
           >
             {t('admin.companions.retry')}
           </button>
         </div>
       ) : companions.length === 0 ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
           {t('admin.companions.empty')}
         </div>
       ) : (
@@ -198,7 +198,7 @@ export const AdminCompanionsSection: React.FC<{ lang: Language }> = ({
             return (
               <article
                 key={c.id}
-                className="bg-[#151816] border border-white/10 p-4 space-y-3"
+                className="bg-[var(--asa-surface)] border border-white/10 p-4 space-y-3"
               >
                 <div className="flex items-start gap-3">
                   {c.photo_url ? (
@@ -208,22 +208,22 @@ export const AdminCompanionsSection: React.FC<{ lang: Language }> = ({
                       className="w-11 h-11 rounded-full object-cover border border-white/15"
                     />
                   ) : (
-                    <span className="w-11 h-11 rounded-full bg-[#0D0F0E] border border-white/15 flex items-center justify-center font-serif text-[#C8A96A]">
+                    <span className="w-11 h-11 rounded-full bg-[var(--asa-bg)] border border-white/15 flex items-center justify-center font-serif text-[var(--asa-gold)]">
                       {c.full_name.trim().charAt(0) || '؟'}
                     </span>
                   )}
                   <div className="min-w-0">
-                    <p className="text-sm text-[#F5F2EB] font-semibold truncate">
+                    <p className="text-sm text-[var(--asa-ink)] font-semibold truncate">
                       {c.full_name}
                     </p>
-                    <p className="text-[11px] text-[#9E988E] truncate">
+                    <p className="text-[11px] text-[var(--asa-muted)] truncate">
                       {c.profiles?.email ?? t('admin.companions.noAccount')}
                     </p>
                     <span
                       className={`inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 text-[10px] border ${
                         c.verified
-                          ? 'border-[#3E7B5E] text-[#7FC8A9]'
-                          : 'border-white/20 text-[#9E988E]'
+                          ? 'border-[var(--asa-green-mid)] text-[var(--asa-green-bright)]'
+                          : 'border-white/20 text-[var(--asa-muted)]'
                       }`}
                     >
                       <ShieldCheck className="w-3 h-3" />
@@ -234,16 +234,16 @@ export const AdminCompanionsSection: React.FC<{ lang: Language }> = ({
                   </div>
                 </div>
 
-                <div className="space-y-1 text-[11px] text-[#9E988E]">
+                <div className="space-y-1 text-[11px] text-[var(--asa-muted)]">
                   {c.phone && (
                     <p className="flex items-center gap-1.5">
-                      <Phone className="w-3 h-3 text-[#C8A96A]" />
+                      <Phone className="w-3 h-3 text-[var(--asa-gold)]" />
                       <span dir="ltr">{c.phone}</span>
                     </p>
                   )}
                   {c.zones.length > 0 && (
                     <p className="flex items-center gap-1.5">
-                      <MapPin className="w-3 h-3 text-[#C8A96A]" />
+                      <MapPin className="w-3 h-3 text-[var(--asa-gold)]" />
                       {t('admin.companions.zones')}:{' '}
                       {c.zones
                         .map((z) =>
@@ -265,22 +265,22 @@ export const AdminCompanionsSection: React.FC<{ lang: Language }> = ({
 
                 <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-3 text-center">
                   <div>
-                    <p className="text-sm text-[#F5F2EB] font-semibold">
+                    <p className="text-sm text-[var(--asa-ink)] font-semibold">
                       {w.visitsTotal}
-                      <span className="text-[#9E988E] text-[11px]">
+                      <span className="text-[var(--asa-muted)] text-[11px]">
                         {' '}
                         ({w.visitsDone} {t('admin.companions.visitsDone')})
                       </span>
                     </p>
-                    <p className="text-[10px] text-[#9E988E]">
+                    <p className="text-[10px] text-[var(--asa-muted)]">
                       {t('admin.companions.visits')}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm text-[#F5F2EB] font-semibold">
+                    <p className="text-sm text-[var(--asa-ink)] font-semibold">
                       {w.ordersAssigned}
                     </p>
-                    <p className="text-[10px] text-[#9E988E]">
+                    <p className="text-[10px] text-[var(--asa-muted)]">
                       {t('admin.companions.ordersAssigned')}
                     </p>
                   </div>
@@ -288,13 +288,13 @@ export const AdminCompanionsSection: React.FC<{ lang: Language }> = ({
                     <p
                       className={`text-sm font-semibold ${
                         w.reportsPending > 0
-                          ? 'text-[#C8A96A]'
-                          : 'text-[#F5F2EB]'
+                          ? 'text-[var(--asa-gold)]'
+                          : 'text-[var(--asa-ink)]'
                       }`}
                     >
                       {w.reportsPending}
                     </p>
-                    <p className="text-[10px] text-[#9E988E]">
+                    <p className="text-[10px] text-[var(--asa-muted)]">
                       {t('admin.companions.reportsPending')}
                     </p>
                   </div>

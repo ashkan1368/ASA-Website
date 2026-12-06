@@ -248,16 +248,16 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
       {/* Clean, Scannable Section Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#C8A96A] mb-2 font-semibold">
+          <p className="text-xs uppercase tracking-[0.2em] text-[var(--asa-gold)] mb-2 font-semibold">
             {c(
               'supermarket.eyebrow',
               'آسا خوراک و سوپرمارکت خانواده · قیمت خالص فاکتور فروشگاه',
               'Asa Khoraak & Family Supermarket · Exact Store Receipt Pricing'
             )}
           </p>
-          <h2 className="font-serif text-3xl sm:text-5xl text-[#F5F2EB] leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl text-[var(--asa-ink)] leading-tight">
             {c('supermarket.title', 'سوپرمارکت خانواده و', 'Asa Khoraak &')}{' '}
-            <span className="italic font-normal text-[#C8A96A]">
+            <span className="italic font-normal text-[var(--asa-gold)]">
               {c('supermarket.titleHighlight', 'آسا خوراک', 'Family Market')}
             </span>
           </h2>
@@ -266,7 +266,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
         {/* Search Input */}
         <div className="relative w-full lg:w-80">
           <Search
-            className={`w-4 h-4 text-[#C8A96A] absolute ${
+            className={`w-4 h-4 text-[var(--asa-gold)] absolute ${
               isFa ? 'right-3.5' : 'left-3.5'
             } top-1/2 -translate-y-1/2 pointer-events-none`}
           />
@@ -279,7 +279,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
               'جستجوی قورمه‌سبزی، سنگک، میوه، پنیر...',
               'Search meals, Sangak bread, fruit, saffron...'
             )}
-            className={`w-full bg-[#151816] border border-white/15 focus:border-[#C8A96A] text-xs sm:text-sm text-[#F5F2EB] placeholder-[#9E988E]/60 ${
+            className={`w-full bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] text-xs sm:text-sm text-[var(--asa-ink)] placeholder-[var(--asa-muted)]/60 ${
               isFa ? 'pr-10 pl-9' : 'pl-10 pr-9'
             } py-3 outline-none`}
           />
@@ -288,7 +288,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
               onClick={() => setSearchQuery('')}
               className={`absolute ${
                 isFa ? 'left-3' : 'right-3'
-              } top-1/2 -translate-y-1/2 text-[#9E988E] hover:text-[#F5F2EB] cursor-pointer`}
+              } top-1/2 -translate-y-1/2 text-[var(--asa-muted)] hover:text-[var(--asa-ink)] cursor-pointer`}
             >
               <X className="w-4 h-4" />
             </button>
@@ -300,8 +300,8 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
       <div className="mb-12">
         <div className="flex items-center justify-between gap-2 mb-5">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#C8A96A]" />
-            <h3 className="text-xs uppercase tracking-[0.16em] text-[#F5F2EB] font-semibold">
+            <Sparkles className="w-4 h-4 text-[var(--asa-gold)]" />
+            <h3 className="text-xs uppercase tracking-[0.16em] text-[var(--asa-ink)] font-semibold">
               {c(
                 'supermarket.bundlesTitle',
                 'پکیج‌های آماده ۱-کلیکی (تکمیل کل یخچال و غذای هفته در یک انتخاب)',
@@ -309,8 +309,8 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
               )}
             </h3>
           </div>
-          <span className="hidden sm:flex items-center gap-1.5 text-xs text-[#9E988E]">
-            <Receipt className="w-3.5 h-3.5 text-[#C8A96A]" />
+          <span className="hidden sm:flex items-center gap-1.5 text-xs text-[var(--asa-muted)]">
+            <Receipt className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
             {c('supermarket.bundlesNote', 'بدون حاشیه سود پنهان روی کالاها', '0% Hidden Markup on Groceries')}
           </span>
         </div>
@@ -336,22 +336,22 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
                   scale: 0.994,
                   transition: SPRING_LIFT_TRANSITION,
                 }}
-                className="bg-gradient-to-b from-[#1A1E1B] to-[#131614] border border-[#C8A96A]/35 p-5 flex flex-col justify-between relative overflow-hidden group shadow-lg"
+                className="bg-gradient-to-b from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border border-[var(--asa-gold)]/35 p-5 flex flex-col justify-between relative overflow-hidden group shadow-lg"
               >
                 <div>
-                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#C8A96A] font-semibold block mb-1.5">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold block mb-1.5">
                     {isFa ? bundle.pillarBadgeFa : bundle.pillarBadge}
                   </span>
-                  <h4 className="font-serif text-xl text-[#F5F2EB] mb-2 group-hover:text-[#C8A96A] transition-colors">
+                  <h4 className="font-serif text-xl text-[var(--asa-ink)] mb-2 group-hover:text-[var(--asa-gold)] transition-colors">
                     {isFa ? bundle.titleFa : bundle.title}
                   </h4>
                   <ul className="space-y-1 mb-4 border-t border-white/10 pt-3">
                     {itemsList.slice(0, 3).map((line, idx) => (
                       <li
                         key={idx}
-                        className="text-xs text-[#F5F2EB]/85 flex items-center gap-1.5 truncate"
+                        className="text-xs text-[var(--asa-ink)]/85 flex items-center gap-1.5 truncate"
                       >
-                        <span className="text-[#C8A96A]">·</span>
+                        <span className="text-[var(--asa-gold)]">·</span>
                         <span className="truncate">{line}</span>
                       </li>
                     ))}
@@ -359,24 +359,24 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
                 </div>
 
                 <div>
-                  <div className="bg-[#0D0F0E]/80 border border-white/10 px-3 py-2 mb-3 text-[11px] flex items-center justify-between text-[#9E988E]">
+                  <div className="bg-[var(--asa-bg)]/80 border border-white/10 px-3 py-2 mb-3 text-[11px] flex items-center justify-between text-[var(--asa-muted)]">
                     <span>
                       {isFa ? 'کالا:' : 'Goods:'}{' '}
-                      <strong className="font-mono text-[#F5F2EB]">{passFmt.amount}</strong>
+                      <strong className="font-mono text-[var(--asa-ink)]">{passFmt.amount}</strong>
                     </span>
                     <span>+</span>
                     <span>
                       {isFa ? 'کارمزد آسا:' : 'Asa Fee:'}{' '}
-                      <strong className="font-mono text-[#C8A96A]">{feeFmt.amount}</strong>
+                      <strong className="font-mono text-[var(--asa-gold)]">{feeFmt.amount}</strong>
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between pt-2">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-[#9E988E] block">
+                      <span className="text-[10px] uppercase tracking-wider text-[var(--asa-muted)] block">
                         {isFa ? 'مجموع کل' : 'Total Bundle'}
                       </span>
-                      <span className="font-mono text-lg text-[#C8A96A] font-semibold">
+                      <span className="font-mono text-lg text-[var(--asa-gold)] font-semibold">
                         {totalFmt.amount}
                       </span>
                     </div>
@@ -384,8 +384,8 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
                       onClick={() => handleTriggerBundle(bundle)}
                       className={`px-4 py-2.5 text-xs uppercase tracking-[0.14em] font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                         isAdded
-                          ? 'bg-[#3E7B5E] text-[#F5F2EB]'
-                          : 'bg-[#C8A96A] text-[#0D0F0E] hover:bg-[#DFC48D]'
+                          ? 'bg-[var(--asa-green-mid)] text-[#FFFFFF]'
+                          : 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] hover:bg-[var(--asa-gold-bright)]'
                       }`}
                     >
                       {isAdded ? (
@@ -409,10 +409,10 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
       </div>
 
       {/* NEW: Dynamic 'Frequently Purchased Together / Family Favorites' Strip */}
-      <div className="mb-12 bg-[#141816] border border-[#C8A96A]/40 p-5 sm:p-6">
+      <div className="mb-12 bg-[var(--asa-surface-2)] border border-[var(--asa-gold)]/40 p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-5 border-b border-white/10">
           <div>
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold mb-1">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold mb-1">
               <HeartHandshake className="w-4 h-4" />
               <span>
                 {complementaryRecommendation.hasSeed
@@ -424,7 +424,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
                   : 'Family Favorites · Top Tehran Staples'}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#9E988E]">
+            <p className="text-xs sm:text-sm text-[var(--asa-muted)]">
               {isFa
                 ? complementaryRecommendation.reasonFa
                 : complementaryRecommendation.reasonEn}
@@ -436,8 +436,8 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
             onClick={handleAddAllComplements}
             className={`px-4 py-2.5 text-xs uppercase tracking-[0.13em] font-semibold flex items-center gap-2 transition-all cursor-pointer shrink-0 self-start sm:self-center ${
               addedAllComplements
-                ? 'bg-[#3E7B5E] text-[#F5F2EB]'
-                : 'bg-[#C8A96A]/15 hover:bg-[#C8A96A] text-[#C8A96A] hover:text-[#0D0F0E] border border-[#C8A96A]/55'
+                ? 'bg-[var(--asa-green-mid)] text-[#FFFFFF]'
+                : 'bg-[var(--asa-gold)]/15 hover:bg-[var(--asa-gold)] text-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] border border-[var(--asa-gold)]/55'
             }`}
           >
             {addedAllComplements ? (
@@ -475,7 +475,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
               <motion.div
                 key={`comp-${item.id}`}
                 whileHover={{ y: -4, transition: SPRING_LIFT_TRANSITION }}
-                className="bg-[#0D0F0E] border border-white/10 hover:border-[#C8A96A]/55 p-3.5 flex items-center justify-between gap-3 transition-colors"
+                className="bg-[var(--asa-bg)] border border-white/10 hover:border-[var(--asa-gold)]/55 p-3.5 flex items-center justify-between gap-3 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
@@ -485,13 +485,13 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
                     className="w-14 h-14 object-cover border border-white/10 shrink-0"
                   />
                   <div className="min-w-0">
-                    <span className="text-[10px] text-[#C8A96A] block truncate">
+                    <span className="text-[10px] text-[var(--asa-gold)] block truncate">
                       {isFa ? GROCERY_CAT_FA[item.category] : item.category}
                     </span>
-                    <h4 className="font-serif text-sm text-[#F5F2EB] line-clamp-1">
+                    <h4 className="font-serif text-sm text-[var(--asa-ink)] line-clamp-1">
                       {shortTitle}
                     </h4>
-                    <span className="font-mono text-xs text-[#C8A96A] font-semibold">
+                    <span className="font-mono text-xs text-[var(--asa-gold)] font-semibold">
                       {priceFmt.amount}
                     </span>
                   </div>
@@ -502,8 +502,8 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
                   onClick={() => onUpdateQuantity(item, 1)}
                   className={`px-2.5 py-2 text-xs font-semibold flex items-center gap-1 shrink-0 transition-colors cursor-pointer ${
                     qty > 0
-                      ? 'bg-[#3E7B5E] text-[#F5F2EB]'
-                      : 'bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E]'
+                      ? 'bg-[var(--asa-green-mid)] text-[#FFFFFF]'
+                      : 'bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)]'
                   }`}
                 >
                   {qty > 0 ? (
@@ -542,13 +542,13 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
               onClick={() => onSelectCategory(category)}
               className={`p-3 text-start border transition-all cursor-pointer flex flex-col justify-between ${
                 isActive
-                  ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-semibold shadow-[0_6px_20px_rgba(200,169,106,0.25)]'
-                  : 'bg-[#151816] text-[#9E988E] border-white/10 hover:border-[#C8A96A]/45 hover:text-[#F5F2EB]'
+                  ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] font-semibold shadow-[0_6px_20px_rgba(200,169,106,0.25)]'
+                  : 'bg-[var(--asa-surface)] text-[var(--asa-muted)] border-white/10 hover:border-[var(--asa-gold)]/45 hover:text-[var(--asa-ink)]'
               }`}
             >
               <span
                 className={`font-mono text-[10px] mb-1 ${
-                  isActive ? 'text-[#0D0F0E]/80' : 'text-[#C8A96A]'
+                  isActive ? 'text-[var(--asa-on-gold)]/80' : 'text-[var(--asa-gold)]'
                 }`}
               >
                 {isFa ? `${count.toLocaleString('fa-IR')} قلم` : `${count} items`}
@@ -562,8 +562,8 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
       </div>
 
       {/* NEW: Interactive Senior Nutritional & Dietary Filter Toggles */}
-      <div className="bg-[#131715] border border-white/10 p-3.5 mb-8 flex flex-wrap items-center justify-between gap-2.5">
-        <span className="text-xs text-[#C8A96A] font-semibold flex items-center gap-1.5">
+      <div className="bg-[var(--asa-surface-2)] border border-white/10 p-3.5 mb-8 flex flex-wrap items-center justify-between gap-2.5">
+        <span className="text-xs text-[var(--asa-gold)] font-semibold flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5" />
           <span>
             {isFa
@@ -581,11 +581,11 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
                 onClick={() => setSelectedDietaryFilter(df.id)}
                 className={`px-3 py-1.5 text-xs border transition-all cursor-pointer flex items-center gap-1.5 ${
                   active
-                    ? 'bg-[#2E5A44] text-[#F5F2EB] border-[#3E7B5E] font-semibold'
-                    : 'bg-[#0D0F0E] text-[#9E988E] border-white/10 hover:border-[#C8A96A]/50 hover:text-[#F5F2EB]'
+                    ? 'bg-[var(--asa-green-deep)] text-[var(--asa-ink)] border-[var(--asa-green-mid)] font-semibold'
+                    : 'bg-[var(--asa-bg)] text-[var(--asa-muted)] border-white/10 hover:border-[var(--asa-gold)]/50 hover:text-[var(--asa-ink)]'
                 }`}
               >
-                {active && <Check className="w-3 h-3 text-[#C8A96A]" />}
+                {active && <Check className="w-3 h-3 text-[var(--asa-gold)]" />}
                 <span>{isFa ? df.labelFa : df.labelEn}</span>
               </button>
             );
@@ -595,8 +595,8 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
 
       {/* Clean 4-Column Product Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="bg-[#151816] border border-white/10 p-12 text-center">
-          <p className="font-serif text-xl text-[#F5F2EB] mb-4">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-12 text-center">
+          <p className="font-serif text-xl text-[var(--asa-ink)] mb-4">
             {isFa ? 'کالایی با این عنوان یافت نشد' : 'No matching items found'}
           </p>
           <button
@@ -605,7 +605,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
               setSelectedDietaryFilter('all');
               setSearchQuery('');
             }}
-            className="px-5 py-2.5 bg-[#C8A96A] text-[#0D0F0E] text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer"
+            className="px-5 py-2.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer"
           >
             {isFa ? 'نمایش همه اقلام' : 'Show All Items'}
           </button>
@@ -647,27 +647,27 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
                     scale: 0.992,
                     transition: SPRING_LIFT_TRANSITION,
                   }}
-                  className={`group bg-[#151816] border transition-colors duration-300 flex flex-col justify-between shadow-md ${
+                  className={`group bg-[var(--asa-surface)] border transition-colors duration-300 flex flex-col justify-between shadow-md ${
                     qty > 0
-                      ? 'border-[#C8A96A] ring-1 ring-[#C8A96A]/40'
-                      : 'border-white/10 hover:border-[#C8A96A]/55'
+                      ? 'border-[var(--asa-gold)] ring-1 ring-[var(--asa-gold)]/40'
+                      : 'border-white/10 hover:border-[var(--asa-gold)]/55'
                   }`}
                 >
                   <div>
                     {/* Product Image */}
-                    <div className="relative h-40 overflow-hidden bg-[#0D0F0E]">
+                    <div className="relative h-40 overflow-hidden bg-[var(--asa-bg)]">
                       <img
                         src={product.image}
                         alt={cleanName}
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#151816] via-transparent to-black/25" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--asa-surface)] via-transparent to-black/25" />
 
                       <div
                         className={`absolute top-2.5 ${
                           isFa ? 'right-2.5' : 'left-2.5'
-                        } bg-[#0D0F0E]/90 backdrop-blur-md border border-white/15 px-2 py-0.5 text-[10px] text-[#C8A96A]`}
+                        } bg-[var(--asa-bg)]/90 backdrop-blur-md border border-white/15 px-2 py-0.5 text-[10px] text-[var(--asa-gold)]`}
                       >
                         {isFa ? GROCERY_CAT_FA[product.category] : product.category}
                       </div>
@@ -675,44 +675,44 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
 
                     {/* Concise Product Info */}
                     <div className="p-4 pb-2">
-                      <h4 className="font-serif text-lg text-[#F5F2EB] group-hover:text-[#C8A96A] transition-colors mb-1 line-clamp-2 leading-snug">
+                      <h4 className="font-serif text-lg text-[var(--asa-ink)] group-hover:text-[var(--asa-gold)] transition-colors mb-1 line-clamp-2 leading-snug">
                         {cleanName}
                       </h4>
-                      <p className="text-[11px] text-[#9E988E] truncate">{unit}</p>
+                      <p className="text-[11px] text-[var(--asa-muted)] truncate">{unit}</p>
                     </div>
                   </div>
 
                   {/* Price & Instant Add Stepper */}
                   <div className="p-4 pt-2">
                     <div className="flex items-center justify-between pt-2.5 border-t border-white/10">
-                      <span className="font-mono text-sm sm:text-base text-[#C8A96A] font-semibold">
+                      <span className="font-mono text-sm sm:text-base text-[var(--asa-gold)] font-semibold">
                         {priceObj.amount}
                       </span>
 
                       {qty === 0 ? (
                         <button
                           onClick={() => onUpdateQuantity(product, 1)}
-                          className="px-3.5 py-1.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
+                          className="px-3.5 py-1.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                           <span>{isFa ? 'افزودن' : 'Add'}</span>
                         </button>
                       ) : (
-                        <div className="flex items-center border border-[#C8A96A] bg-[#0D0F0E]">
+                        <div className="flex items-center border border-[var(--asa-gold)] bg-[var(--asa-bg)]">
                           <button
                             onClick={() => onUpdateQuantity(product, -1)}
                             aria-label="Decrease quantity"
-                            className="w-7 h-7 flex items-center justify-center text-[#C8A96A] hover:bg-[#C8A96A]/15 transition-colors cursor-pointer"
+                            className="w-7 h-7 flex items-center justify-center text-[var(--asa-gold)] hover:bg-[var(--asa-gold)]/15 transition-colors cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="w-7 text-center font-mono text-xs text-[#F5F2EB] font-semibold">
+                          <span className="w-7 text-center font-mono text-xs text-[var(--asa-ink)] font-semibold">
                             {isFa ? qty.toLocaleString('fa-IR') : qty}
                           </span>
                           <button
                             onClick={() => onUpdateQuantity(product, 1)}
                             aria-label="Increase quantity"
-                            className="w-7 h-7 flex items-center justify-center text-[#C8A96A] hover:bg-[#C8A96A]/15 transition-colors cursor-pointer"
+                            className="w-7 h-7 flex items-center justify-center text-[var(--asa-gold)] hover:bg-[var(--asa-gold)]/15 transition-colors cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>

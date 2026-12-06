@@ -32,7 +32,10 @@
     "livePricesConnected": "Live Prices ({count} Stores)",
     "logoMotion": "Logo Motion",
     "standaloneHtml": "Standalone HTML",
-    "switchLanguageLabel": "فارسی"
+    "switchLanguageLabel": "فارسی",
+    "themeToggleLabel": "Switch light / dark theme",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme"
   },
   "breadcrumbs": {
     "services": "Services",
@@ -52,7 +55,12 @@
     "metricGatewaysTitle": "Pay After Consultation",
     "metricGatewaysSub": "Manual confirmation by ASA",
     "metricReportTitle": "Family Update",
-    "metricReportSub": "Sent after every visit"
+    "metricReportSub": "Sent after every visit",
+    "consultCta": "Request Consultation",
+    "serviceNames": "Asa Hamrah · Asa Ghaza · Asa Salamat · Asa Neshat · Asa Khaneh · Asa Gozaresh",
+    "trustDistricts": "Tehran districts 1–6",
+    "trustCompanion": "Human companionship",
+    "trustReport": "Photo report after every visit"
   },
   "admin": {
     "badge": "ASA Unified Executive Console · Operations, Analytics & Content Control",
@@ -546,7 +554,7 @@
     "signInRequired": "Sign in with your companion account to see your visits."
   },
   "footer": {
-    "rights": "© 2026 ASA (Comfort, Ease, Peace of Mind) · All Rights Reserved.",
+    "rights": "© 2026 ASA · All Rights Reserved.",
     "disclaimer": "ASA is a non-clinical family companionship, receipt-reconciled home shopping, and medical visit coordination service (currently operating in Tehran)."
   }
 }

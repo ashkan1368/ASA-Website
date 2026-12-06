@@ -291,23 +291,23 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#C8A96A] mb-2 font-semibold flex items-center gap-2">
+          <p className="text-xs uppercase tracking-[0.2em] text-[var(--asa-gold)] mb-2 font-semibold flex items-center gap-2">
             <Sparkles className="w-4 h-4" />
             <span>
               {c(
                 'packages.eyebrow',
-                'ابزارهای هوشمند برنامه‌ریزی و شفافیت مالی آسا (آسایش · سهولت · آرامش)',
+                'ابزارهای هوشمند برنامه‌ریزی و شفافیت مالی آسا',
                 'ASA Smart Family Planning & Financial Transparency Suite'
               )}
             </span>
           </p>
-          <h2 className="font-serif text-3xl sm:text-5xl text-[#F5F2EB] leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl text-[var(--asa-ink)] leading-tight">
             {c(
               'packages.title',
               'اشتراک ماهانه، تقویم مناسبت‌ها و',
               'Monthly Plans, Occasion Calendar &'
             )}{' '}
-            <span className="italic font-normal text-[#C8A96A]">
+            <span className="italic font-normal text-[var(--asa-gold)]">
               {c('packages.titleHighlight', 'شفافیت ۱۰۰٪ فاکتور', 'Zero-Markup Proof')}
             </span>
           </h2>
@@ -317,7 +317,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <button
             type="button"
             onClick={onOpenParentProfile}
-            className="px-4 py-2.5 bg-[#151816] border border-[#C8A96A]/55 hover:bg-[#C8A96A] hover:text-[#0D0F0E] text-[#C8A96A] text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer"
+            className="px-4 py-2.5 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/55 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] text-[var(--asa-gold)] text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer"
           >
             <HeartHandshake className="w-4 h-4" />
             <span>
@@ -330,9 +330,9 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <button
             type="button"
             onClick={() => setIsProofLightboxOpen(true)}
-            className="px-4 py-2.5 bg-[#2E5A44]/40 hover:bg-[#2E5A44] border border-[#3E7B5E] text-[#F5F2EB] text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer"
+            className="px-4 py-2.5 bg-[var(--asa-green-deep)]/40 hover:bg-[var(--asa-green-deep)] border border-[var(--asa-green-mid)] text-[var(--asa-ink)] text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer"
           >
-            <Eye className="w-4 h-4 text-[#C8A96A]" />
+            <Eye className="w-4 h-4 text-[var(--asa-gold)]" />
             <span>
               {isFa
                 ? 'مشاهده نمونه فاکتور و چیدمان یخچال'
@@ -349,8 +349,8 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           onClick={() => setActiveTab('subscription')}
           className={`p-3.5 text-start border transition-all flex items-center gap-3 cursor-pointer ${
             activeTab === 'subscription'
-              ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-semibold shadow-lg'
-              : 'bg-[#151816] text-[#F5F2EB] border-white/10 hover:border-[#C8A96A]/50'
+              ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] font-semibold shadow-lg'
+              : 'bg-[var(--asa-surface)] text-[var(--asa-ink)] border-white/10 hover:border-[var(--asa-gold)]/50'
           }`}
         >
           <Crown className="w-5 h-5 shrink-0" />
@@ -369,8 +369,8 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           onClick={() => setActiveTab('calculator')}
           className={`p-3.5 text-start border transition-all flex items-center gap-3 cursor-pointer ${
             activeTab === 'calculator'
-              ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-semibold shadow-lg'
-              : 'bg-[#151816] text-[#F5F2EB] border-white/10 hover:border-[#C8A96A]/50'
+              ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] font-semibold shadow-lg'
+              : 'bg-[var(--asa-surface)] text-[var(--asa-ink)] border-white/10 hover:border-[var(--asa-gold)]/50'
           }`}
         >
           <Calculator className="w-5 h-5 shrink-0" />
@@ -389,8 +389,8 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           onClick={() => setActiveTab('occasions')}
           className={`p-3.5 text-start border transition-all flex items-center gap-3 cursor-pointer ${
             activeTab === 'occasions'
-              ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-semibold shadow-lg'
-              : 'bg-[#151816] text-[#F5F2EB] border-white/10 hover:border-[#C8A96A]/50'
+              ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] font-semibold shadow-lg'
+              : 'bg-[var(--asa-surface)] text-[var(--asa-ink)] border-white/10 hover:border-[var(--asa-gold)]/50'
           }`}
         >
           <CalendarHeart className="w-5 h-5 shrink-0" />
@@ -409,8 +409,8 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           onClick={() => setActiveTab('proof')}
           className={`p-3.5 text-start border transition-all flex items-center gap-3 cursor-pointer ${
             activeTab === 'proof'
-              ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-semibold shadow-lg'
-              : 'bg-[#151816] text-[#F5F2EB] border-white/10 hover:border-[#C8A96A]/50'
+              ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] font-semibold shadow-lg'
+              : 'bg-[var(--asa-surface)] text-[var(--asa-ink)] border-white/10 hover:border-[var(--asa-gold)]/50'
           }`}
         >
           <Receipt className="w-5 h-5 shrink-0" />
@@ -446,53 +446,53 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                 whileHover={{ y: -6 }}
                 className={`p-6 flex flex-col justify-between border transition-all ${
                   tier.recommended
-                    ? 'bg-gradient-to-b from-[#1B211E] to-[#121614] border-2 border-[#C8A96A] shadow-[0_20px_50px_rgba(200,169,106,0.18)]'
-                    : 'bg-[#151816] border-white/15'
+                    ? 'bg-gradient-to-b from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)] shadow-[0_20px_50px_rgba(200,169,106,0.18)]'
+                    : 'bg-[var(--asa-surface)] border-white/15'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] uppercase tracking-[0.14em] text-[#C8A96A] font-semibold">
+                    <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold">
                       {isFa ? tier.badgeFa : tier.badgeEn}
                     </span>
-                    <span className="text-[10px] font-mono bg-[#2E5A44]/40 border border-[#3E7B5E] text-[#F5F2EB] px-2 py-0.5">
+                    <span className="text-[10px] font-mono bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] text-[var(--asa-ink)] px-2 py-0.5">
                       {isFa ? '۱۵٪ تخفیف ماهانه' : 'Save 15%'}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl text-[#F5F2EB] mb-2">
+                  <h3 className="font-serif text-2xl text-[var(--asa-ink)] mb-2">
                     {isFa ? tier.nameFa : tier.nameEn}
                   </h3>
-                  <p className="text-xs text-[#9E988E] mb-4 leading-relaxed">
+                  <p className="text-xs text-[var(--asa-muted)] mb-4 leading-relaxed">
                     {isFa ? tier.subtitleFa : tier.subtitleEn}
                   </p>
 
-                  <div className="bg-[#0D0F0E] border border-white/10 p-3.5 mb-4 space-y-1.5">
+                  <div className="bg-[var(--asa-bg)] border border-white/10 p-3.5 mb-4 space-y-1.5">
                     <div className="flex items-baseline justify-between">
-                      <span className="text-xs text-[#9E988E]">
+                      <span className="text-xs text-[var(--asa-muted)]">
                         {isFa ? 'حق اشتراک خدمات آسا (با تخفیف ۱۵٪):' : 'Monthly Asa Fee (15% Off):'}
                       </span>
                       <div className="text-end">
-                        <span className="text-[11px] text-[#9E988E] line-through me-1.5 font-mono">
+                        <span className="text-[11px] text-[var(--asa-muted)] line-through me-1.5 font-mono">
                           {regFmt}
                         </span>
-                        <span className="font-mono text-lg text-[#C8A96A] font-bold">
+                        <span className="font-mono text-lg text-[var(--asa-gold)] font-bold">
                           {discFmt}
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-[#9E988E] pt-1 border-t border-white/5">
+                    <div className="flex items-center justify-between text-[11px] text-[var(--asa-muted)] pt-1 border-t border-white/5">
                       <span>
                         {isFa ? 'برآورد کالای سوپرمارکتی (طبق فاکتور):' : 'Est. Pass-Through Goods:'}
                       </span>
-                      <span className="font-mono text-[#F5F2EB]">{passFmt}</span>
+                      <span className="font-mono text-[var(--asa-ink)]">{passFmt}</span>
                     </div>
                   </div>
 
                   <ul className="space-y-2 mb-6">
                     {(isFa ? tier.featuresFa : tier.featuresEn).map((feat, i) => (
-                      <li key={i} className="text-xs text-[#F5F2EB]/90 flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#C8A96A] shrink-0 mt-0.5" />
+                      <li key={i} className="text-xs text-[var(--asa-ink)]/90 flex items-start gap-2">
+                        <Check className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -508,8 +508,8 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                   }}
                   className={`w-full py-3 text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                     isEnrolled
-                      ? 'bg-[#3E7B5E] text-[#F5F2EB]'
-                      : 'bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E]'
+                      ? 'bg-[var(--asa-green-mid)] text-[#FFFFFF]'
+                      : 'bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)]'
                   }`}
                 >
                   {isEnrolled ? (
@@ -538,14 +538,14 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
 
       {/* LIVE HAMRAH PACKAGES (from Supabase, priced in Toman) */}
       {activeTab === 'subscription' && livePackages.length > 0 && (
-        <div className="mt-6 bg-[#151816] border border-[#C8A96A]/45 p-5 sm:p-6">
+        <div className="mt-6 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <h3 className="font-serif text-xl text-[#F5F2EB]">
+            <h3 className="font-serif text-xl text-[var(--asa-ink)]">
               {isFa
                 ? 'بسته‌های فعلی آسا همراه (قیمت به تومان)'
                 : 'Current Asa Hamrah Packages (Priced in Toman)'}
             </h3>
-            <span className="text-[11px] text-[#9E988E]">
+            <span className="text-[11px] text-[var(--asa-muted)]">
               {isFa
                 ? 'هر بازدید ۲ ساعت همراهی در منزل والدین در تهران است.'
                 : 'Each visit is 2 hours of in-home companionship in Tehran.'}
@@ -555,22 +555,22 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
             {livePackages.map((pkg) => (
               <div
                 key={pkg.id}
-                className="bg-[#0D0F0E] border border-white/10 p-4 space-y-1.5"
+                className="bg-[var(--asa-bg)] border border-white/10 p-4 space-y-1.5"
               >
-                <span className="text-xs text-[#C8A96A] font-semibold block">
+                <span className="text-xs text-[var(--asa-gold)] font-semibold block">
                   {isFa ? pkg.name_fa : pkg.name_en}
                 </span>
                 {pkg.visits_included != null && (
-                  <span className="text-[11px] text-[#9E988E] block">
+                  <span className="text-[11px] text-[var(--asa-muted)] block">
                     {isFa
                       ? `${pkg.visits_included.toLocaleString('fa-IR')} بازدید در ماه`
                       : `${pkg.visits_included} visit${pkg.visits_included === 1 ? '' : 's'} per month`}
                   </span>
                 )}
                 {pkg.price_toman != null && (
-                  <span className="font-mono text-lg text-[#F5F2EB] font-bold block">
+                  <span className="font-mono text-lg text-[var(--asa-ink)] font-bold block">
                     {fmtToman(pkg.price_toman)}
-                    <span className="text-[11px] text-[#9E988E] font-sans ms-1.5">
+                    <span className="text-[11px] text-[var(--asa-muted)] font-sans ms-1.5">
                       {isFa ? 'تومان' : 'Toman'}
                     </span>
                   </span>
@@ -579,7 +579,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                   <button
                     type="button"
                     onClick={() => onStartWithPackage(pkg)}
-                    className="w-full mt-2 py-2 border border-[#C8A96A] text-[#C8A96A] hover:bg-[#C8A96A] hover:text-[#0D0F0E] text-xs font-semibold transition-colors cursor-pointer"
+                    className="w-full mt-2 py-2 border border-[var(--asa-gold)] text-[var(--asa-gold)] hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] text-xs font-semibold transition-colors cursor-pointer"
                   >
                     {t('packages.startWithPackage')}
                   </button>
@@ -592,35 +592,35 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
 
       {/* TAB 2: INTERACTIVE ZERO-MARKUP TRANSPARENCY CALCULATOR */}
       {activeTab === 'calculator' && (
-        <div className="bg-[#151816] border border-[#C8A96A]/45 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
             <div>
-              <span className="text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold block mb-1">
+              <span className="text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold block mb-1">
                 {isFa
                   ? 'مقایسه شفافیت مالی آسا با روش‌های سنتی و واسطه‌ای'
                   : 'Financial Transparency Audit · 0% Grocery Markup'}
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB]">
+              <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)]">
                 {isFa
                   ? 'ماشین‌حساب شفافیت مالی (۰٪ سود پنهان روی کالاها)'
                   : 'Zero-Markup Transparency Calculator'}
               </h3>
-              <p className="text-xs sm:text-sm text-[#9E988E] mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--asa-muted)] mt-2 leading-relaxed">
                 {isFa
                   ? 'در روش‌های غیررسمی یا پلتفرم‌های واسطه، معمولاً ۱۸٪ تا ۲۵٪ به قیمت اقلام سوپرمارکتی و نرخ تبدیل ارز اضافه می‌شود. در آسا، شما دقیقاً مبلغ چاپ‌شده روی فاکتور رسمی فروشگاه را می‌پردازید.'
                   : 'Informal errand runners and gift sites often add 18–25% hidden markups on groceries and FX spreads. With ASA, you pay the exact store receipt price plus a flat service fee.'}
               </p>
             </div>
 
-            <div className="space-y-4 bg-[#0D0F0E] border border-white/10 p-4">
+            <div className="space-y-4 bg-[var(--asa-bg)] border border-white/10 p-4">
               <div>
                 <div className="flex justify-between text-xs mb-1.5">
-                  <span className="text-[#F5F2EB]">
+                  <span className="text-[var(--asa-ink)]">
                     {isFa
                       ? '۱. بودجه ماهانه خرید سوپرمارکت و میوه والدین:'
                       : '1. Monthly Family Grocery & Produce Spend:'}
                   </span>
-                  <span className="font-mono text-[#C8A96A] font-bold">
+                  <span className="font-mono text-[var(--asa-gold)] font-bold">
                     {formatPrice(monthlyGrocerySpendUsd, lang, '', '', currency).amount}
                   </span>
                 </div>
@@ -631,18 +631,18 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                   step={20}
                   value={monthlyGrocerySpendUsd}
                   onChange={(e) => setMonthlyGrocerySpendUsd(Number(e.target.value))}
-                  className="w-full accent-[#C8A96A] cursor-pointer"
+                  className="w-full accent-[var(--asa-gold)] cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-xs mb-1.5">
-                  <span className="text-[#F5F2EB]">
+                  <span className="text-[var(--asa-ink)]">
                     {isFa
                       ? '۲. تعداد دفعات مراجعه و خرید در ماه:'
                       : '2. Number of Visits / Deliveries per Month:'}
                   </span>
-                  <span className="font-mono text-[#C8A96A] font-bold">
+                  <span className="font-mono text-[var(--asa-gold)] font-bold">
                     {isFa
                       ? `${visitsPerMonth.toLocaleString('fa-IR')} نوبت در ماه`
                       : `${visitsPerMonth} visits / month`}
@@ -655,7 +655,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                   step={1}
                   value={visitsPerMonth}
                   onChange={(e) => setVisitsPerMonth(Number(e.target.value))}
-                  className="w-full accent-[#C8A96A] cursor-pointer"
+                  className="w-full accent-[var(--asa-gold)] cursor-pointer"
                 />
               </div>
             </div>
@@ -663,12 +663,12 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
 
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Traditional / Informal */}
-            <div className="bg-[#0D0F0E] border border-white/10 p-5 space-y-3">
+            <div className="bg-[var(--asa-bg)] border border-white/10 p-5 space-y-3">
               <span className="text-[11px] uppercase tracking-wider text-[#C85A5A] font-semibold block">
                 {isFa ? 'روش‌های واسطه‌ای و غیررسمی' : 'Informal / Markup Middlemen'}
               </span>
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between text-[#9E988E]">
+                <div className="flex justify-between text-[var(--asa-muted)]">
                   <span>{isFa ? 'بهای اصلی کالاها:' : 'Actual Store Goods:'}</span>
                   <span className="font-mono">
                     {formatPrice(monthlyGrocerySpendUsd, lang, '', '', currency).amount}
@@ -680,13 +680,13 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                     + {formatPrice(informalHiddenMarkupUsd, lang, '', '', currency).amount}
                   </span>
                 </div>
-                <div className="flex justify-between text-[#9E988E]">
+                <div className="flex justify-between text-[var(--asa-muted)]">
                   <span>{isFa ? 'هزینه پیک/آژانس و کارمزد حواله:' : 'Unverified Courier & FX Spread:'}</span>
                   <span className="font-mono">
                     + {formatPrice(informalTaxiAndTipUsd, lang, '', '', currency).amount}
                   </span>
                 </div>
-                <div className="pt-2 border-t border-white/10 flex justify-between font-semibold text-sm text-[#F5F2EB]">
+                <div className="pt-2 border-t border-white/10 flex justify-between font-semibold text-sm text-[var(--asa-ink)]">
                   <span>{isFa ? 'مجموع هزینه غیرشفاف:' : 'Total Informal Cost:'}</span>
                   <span className="font-mono text-[#C85A5A]">
                     {formatPrice(informalTotalUsd, lang, '', '', currency).amount}
@@ -696,37 +696,37 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
             </div>
 
             {/* ASA Zero-Markup Model */}
-            <div className="bg-gradient-to-b from-[#1A221E] to-[#0D0F0E] border-2 border-[#C8A96A] p-5 space-y-3">
-              <span className="text-[11px] uppercase tracking-wider text-[#C8A96A] font-semibold block">
+            <div className="bg-gradient-to-b from-[var(--asa-surface-2)] to-[var(--asa-bg)] border-2 border-[var(--asa-gold)] p-5 space-y-3">
+              <span className="text-[11px] uppercase tracking-wider text-[var(--asa-gold)] font-semibold block">
                 {isFa ? 'استاندارد شفاف آسا (۰٪ سود کالا)' : 'ASA Zero-Markup Standard'}
               </span>
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between text-[#F5F2EB]">
+                <div className="flex justify-between text-[var(--asa-ink)]">
                   <span>{isFa ? 'بهای کالا طبق فاکتور رسمی:' : 'Pass-Through Store Receipt:'}</span>
                   <span className="font-mono">
                     {formatPrice(monthlyGrocerySpendUsd, lang, '', '', currency).amount}
                   </span>
                 </div>
-                <div className="flex justify-between text-[#3E7B5E] font-semibold">
+                <div className="flex justify-between text-[var(--asa-green-mid)] font-semibold">
                   <span>{isFa ? 'سود پنهان روی اقلام خرید:' : 'Grocery Item Markup:'}</span>
                   <span className="font-mono">$0 (0%)</span>
                 </div>
-                <div className="flex justify-between text-[#C8A96A]">
+                <div className="flex justify-between text-[var(--asa-gold)]">
                   <span>{isFa ? 'کارمزد ثابت هماهنگی و چیدمان:' : 'Flat Asa Stewardship Fee:'}</span>
                   <span className="font-mono">
                     + {formatPrice(asaFlatServiceFeeUsd, lang, '', '', currency).amount}
                   </span>
                 </div>
-                <div className="pt-2 border-t border-white/10 flex justify-between font-bold text-sm text-[#C8A96A]">
+                <div className="pt-2 border-t border-white/10 flex justify-between font-bold text-sm text-[var(--asa-gold)]">
                   <span>{isFa ? 'مجموع شفاف آسا:' : 'Total ASA Cost:'}</span>
                   <span className="font-mono">
                     {formatPrice(asaTotalUsd, lang, '', '', currency).amount}
                   </span>
                 </div>
               </div>
-              <div className="bg-[#2E5A44]/35 border border-[#3E7B5E] px-3 py-2 text-[11px] text-[#F5F2EB] flex items-center justify-between">
+              <div className="bg-[var(--asa-green-deep)]/35 border border-[var(--asa-green-mid)] px-3 py-2 text-[11px] text-[var(--asa-ink)] flex items-center justify-between">
                 <span>{isFa ? 'صرفه‌جویی + گزارش خانواده:' : 'Monthly Savings + Report:'}</span>
-                <strong className="font-mono text-[#C8A96A]">
+                <strong className="font-mono text-[var(--asa-gold)]">
                   {formatPrice(netMonthlySavingsUsd, lang, '', '', currency).amount}
                 </strong>
               </div>
@@ -741,9 +741,9 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           {/* Form to Add / Pre-Schedule Special Date */}
           <form
             onSubmit={handleAddOccasion}
-            className="lg:col-span-5 bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-4"
+            className="lg:col-span-5 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 space-y-4"
           >
-            <h3 className="font-serif text-xl text-[#C8A96A] flex items-center gap-2">
+            <h3 className="font-serif text-xl text-[var(--asa-gold)] flex items-center gap-2">
               <Gift className="w-4 h-4" />
               <span>
                 {isFa
@@ -754,13 +754,13 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="text-[#9E988E] block mb-1">
+                <label className="text-[var(--asa-muted)] block mb-1">
                   {isFa ? 'انتخاب مناسبت:' : 'Occasion Type:'}
                 </label>
                 <select
                   value={newOccasionType}
                   onChange={(e) => setNewOccasionType(e.target.value)}
-                  className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-[#F5F2EB] outline-none"
+                  className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-[var(--asa-ink)] outline-none"
                 >
                   <option value="تولد مادر / پدر (Parent’s Birthday)">
                     {isFa ? 'تولد مادر یا پدر گرامی' : 'Parent’s Birthday'}
@@ -782,7 +782,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-[#9E988E] block mb-1">
+                  <label className="text-[var(--asa-muted)] block mb-1">
                     {isFa ? 'نام گیرنده:' : 'Recipient:'}
                   </label>
                   <input
@@ -790,30 +790,30 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                     value={newRecipient}
                     onChange={(e) => setNewRecipient(e.target.value)}
                     placeholder={isFa ? 'مثلاً: مادر عزیزم...' : 'e.g., My Mother'}
-                    className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-[#F5F2EB] outline-none"
+                    className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-[var(--asa-ink)] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-[#9E988E] block mb-1">
+                  <label className="text-[var(--asa-muted)] block mb-1">
                     {isFa ? 'تاریخ مناسبت:' : 'Target Date:'}
                   </label>
                   <input
                     type="date"
                     value={newDate}
                     onChange={(e) => setNewDate(e.target.value)}
-                    className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-[#F5F2EB] font-mono outline-none"
+                    className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-[var(--asa-ink)] font-mono outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[#9E988E] block mb-1">
+                <label className="text-[var(--asa-muted)] block mb-1">
                   {isFa ? 'پکیج هدیه و پذیرایی:' : 'Luxury Gift Box:'}
                 </label>
                 <select
                   value={newGiftPackage}
                   onChange={(e) => setNewGiftPackage(e.target.value)}
-                  className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-[#F5F2EB] outline-none"
+                  className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-[var(--asa-ink)] outline-none"
                 >
                   <option value="باکس گل تازه + زعفران مثقالی + شیرینی ویژه (۵۴ دلار)">
                     {isFa
@@ -829,7 +829,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
               </div>
 
               <div>
-                <label className="text-[#9E988E] block mb-1">
+                <label className="text-[var(--asa-muted)] block mb-1">
                   {isFa
                     ? 'متن کارت تبریک خوشنویسی در پاکت طلاکوب:'
                     : 'Handwritten Persian Calligraphy Card Message:'}
@@ -843,13 +843,13 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                       ? 'متن دلخواه شما با خط خوشنویسی نستعلیق روی کارت طلاکوب نوشته و تقدیم می‌شود...'
                       : 'Write your heartfelt note to be inscribed on a gold-embossed calligraphy card...'
                   }
-                  className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] p-2.5 text-[#F5F2EB] outline-none resize-none"
+                  className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] p-2.5 text-[var(--asa-ink)] outline-none resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>
@@ -866,21 +866,21 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
               return (
                 <div
                   key={occ.id}
-                  className="bg-[#151816] border border-white/10 hover:border-[#C8A96A]/50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="bg-[var(--asa-surface)] border border-white/10 hover:border-[var(--asa-gold)]/50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-[#C8A96A]">
+                      <span className="text-xs font-semibold text-[var(--asa-gold)]">
                         {isFa ? occ.occasionTypeFa : occ.occasionTypeEn}
                       </span>
-                      <span className="font-mono text-[11px] bg-[#0D0F0E] border border-white/10 px-2 py-0.5 text-[#9E988E]">
+                      <span className="font-mono text-[11px] bg-[var(--asa-bg)] border border-white/10 px-2 py-0.5 text-[var(--asa-muted)]">
                         {occ.dateLabel}
                       </span>
                     </div>
-                    <h4 className="font-serif text-lg text-[#F5F2EB]">
+                    <h4 className="font-serif text-lg text-[var(--asa-ink)]">
                       {occ.recipientName} — {isFa ? occ.giftBoxFa : occ.giftBoxEn}
                     </h4>
-                    <p className="text-xs text-[#9E988E] italic">
+                    <p className="text-xs text-[var(--asa-muted)] italic">
                       “{occ.calligraphyNote}”
                     </p>
                   </div>
@@ -894,8 +894,8 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                     }}
                     className={`px-4 py-2.5 text-xs font-semibold shrink-0 flex items-center gap-1.5 cursor-pointer ${
                       isScheduled
-                        ? 'bg-[#3E7B5E] text-[#F5F2EB]'
-                        : 'bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E]'
+                        ? 'bg-[var(--asa-green-mid)] text-[#FFFFFF]'
+                        : 'bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)]'
                     }`}
                   >
                     {isScheduled ? (
@@ -921,23 +921,23 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
 
       {/* TAB 4: INLINE TRANSPARENCY PROOF PREVIEW + LIGHTBOX TRIGGER */}
       {activeTab === 'proof' && (
-        <div className="bg-[#151816] border border-[#C8A96A]/45 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-3">
-            <span className="text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold block">
+            <span className="text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold block">
               {c(
                 'familyUpdate.proofEyebrow',
                 'ممیزی فاکتور رسمی فروشگاه + پروتکل ضدعفونی و چیدمان یخچال',
                 'Side-by-Side Receipt & Refrigerator Organization Audit'
               )}
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB]">
+            <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)]">
               {c(
                 'familyUpdate.proofTitle',
                 'هر سفارش با تصویر فاکتور رسمی فروشگاه و عکس چیدمان در آشپزخانه والدین تحویل می‌شود',
                 'Inspect How Every Visit Is Documented with Store Receipts & Kitchen Placement'
               )}
             </h3>
-            <p className="text-xs sm:text-sm text-[#9E988E] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--asa-muted)] leading-relaxed">
               {c(
                 'familyUpdate.proofBody',
                 'همراهان آسا پس از خرید از فروشگاه‌های معتبر منطقه ۱ تا ۶ تهران، میوه‌ها و لبنیات را شست‌وشو و ضدعفونی کرده، ظروف دارای برچسب تاریخ «آسا خوراک» را در طبقات یخچال می‌چینند و فاکتور رسمی را بدون ۱ ریال اختلاف برای شما ارسال می‌کنند.',
@@ -947,7 +947,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
             <button
               type="button"
               onClick={() => setIsProofLightboxOpen(true)}
-              className="px-5 py-3 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-2 cursor-pointer"
+              className="px-5 py-3 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-2 cursor-pointer"
             >
               <Eye className="w-4 h-4" />
               <span>
@@ -961,7 +961,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <div className="lg:col-span-5 grid grid-cols-2 gap-3">
             <div
               onClick={() => setIsProofLightboxOpen(true)}
-              className="bg-[#0D0F0E] border border-[#C8A96A]/40 p-3 cursor-pointer hover:border-[#C8A96A]"
+              className="bg-[var(--asa-bg)] border border-[var(--asa-gold)]/40 p-3 cursor-pointer hover:border-[var(--asa-gold)]"
             >
               <img
                 src={BRAND_IMAGES.marketHarvest}
@@ -969,16 +969,16 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                 referrerPolicy="no-referrer"
                 className="w-full h-32 object-cover mb-2"
               />
-              <span className="text-[11px] text-[#C8A96A] font-semibold block">
+              <span className="text-[11px] text-[var(--asa-gold)] font-semibold block">
                 {isFa ? '۱. چیدمان منظم و ضدعفونی در یخچال' : '1. Sanitized Fridge Placement'}
               </span>
             </div>
             <div
               onClick={() => setIsProofLightboxOpen(true)}
-              className="bg-[#0D0F0E] border border-[#3E7B5E]/50 p-3 cursor-pointer hover:border-[#C8A96A] flex flex-col justify-between"
+              className="bg-[var(--asa-bg)] border border-[var(--asa-green-mid)]/50 p-3 cursor-pointer hover:border-[var(--asa-gold)] flex flex-col justify-between"
             >
-              <div className="font-mono text-[10px] text-[#F5F2EB] space-y-1 bg-[#151816] p-2.5 border border-white/10">
-                <div className="text-[#C8A96A] border-b border-white/10 pb-1">
+              <div className="font-mono text-[10px] text-[var(--asa-ink)] space-y-1 bg-[var(--asa-surface)] p-2.5 border border-white/10">
+                <div className="text-[var(--asa-gold)] border-b border-white/10 pb-1">
                   RECEIPT #88412 · ZAFARANIEH
                 </div>
                 <div className="flex justify-between">
@@ -989,12 +989,12 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                   <span>Damavand Fruit</span>
                   <span>$16.00</span>
                 </div>
-                <div className="flex justify-between text-[#3E7B5E] pt-1 border-t border-white/10">
+                <div className="flex justify-between text-[var(--asa-green-mid)] pt-1 border-t border-white/10">
                   <span>ASA Markup:</span>
                   <span>$0.00 (0%)</span>
                 </div>
               </div>
-              <span className="text-[11px] text-[#3E7B5E] font-semibold block mt-2">
+              <span className="text-[11px] text-[var(--asa-green-mid)] font-semibold block mt-2">
                 {isFa ? '۲. فاکتور رسمی فروشگاه (۰٪ سود)' : '2. Exact Store Receipt ($0 Markup)'}
               </span>
             </div>
@@ -1017,16 +1017,16 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#121614] border-2 border-[#C8A96A] max-w-4xl w-full p-5 sm:p-7 space-y-6 shadow-2xl"
+              className="bg-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)] max-w-4xl w-full p-5 sm:p-7 space-y-6 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
                 <div>
-                  <span className="text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold block">
+                  <span className="text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold block">
                     {isFa
                       ? 'نمایش تعاملی نمونه فاکتور رسمی و استاندارد چیدمان در منزل والدین'
                       : 'Interactive Transparency Proof · Store Receipt & Refrigerator Setup'}
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mt-1">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mt-1">
                     {isFa
                       ? 'تطبیق ۱۰۰٪ فاکتور خرید با چیدمان بهداشتی در آشپزخانه والدین'
                       : 'Side-by-Side Store Receipt Audit & Sanitized Kitchen Placement'}
@@ -1035,7 +1035,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsProofLightboxOpen(false)}
-                  className="w-9 h-9 bg-[#0D0F0E] border border-white/15 flex items-center justify-center text-[#9E988E] hover:text-[#F5F2EB] cursor-pointer"
+                  className="w-9 h-9 bg-[var(--asa-bg)] border border-white/15 flex items-center justify-center text-[var(--asa-muted)] hover:text-[var(--asa-ink)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1043,14 +1043,14 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Left: Itemized Official Store Receipt */}
-                <div className="bg-[#0D0F0E] border border-[#C8A96A]/45 p-5 font-mono text-xs space-y-3">
+                <div className="bg-[var(--asa-bg)] border border-[var(--asa-gold)]/45 p-5 font-mono text-xs space-y-3">
                   <div className="flex justify-between items-center border-b border-white/15 pb-2.5">
-                    <span className="text-[#C8A96A] font-bold">
+                    <span className="text-[var(--asa-gold)] font-bold">
                       {isFa ? 'فاکتور رسمی فروشگاه محلی زعفرانیه' : 'OFFICIAL TEHRAN STORE RECEIPT'}
                     </span>
-                    <span className="text-[#3E7B5E]">#THR-90421</span>
+                    <span className="text-[var(--asa-green-mid)]">#THR-90421</span>
                   </div>
-                  <div className="space-y-2 text-[#F5F2EB]/90">
+                  <div className="space-y-2 text-[var(--asa-ink)]/90">
                     <div className="flex justify-between">
                       <span>{isFa ? '۱. سیب و پرتقال دست‌چین دماوند (۳ کیلو)' : '1. Hand-picked Damavand Fruit (3kg)'}</span>
                       <span>$14.00</span>
@@ -1069,15 +1069,15 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                     </div>
                   </div>
                   <div className="border-t border-white/15 pt-3 space-y-1.5">
-                    <div className="flex justify-between text-[#F5F2EB]">
+                    <div className="flex justify-between text-[var(--asa-ink)]">
                       <span>{isFa ? 'جمع کل فاکتور فروشگاه:' : 'Store Receipt Subtotal:'}</span>
                       <span>$57.00</span>
                     </div>
-                    <div className="flex justify-between text-[#3E7B5E] font-bold">
+                    <div className="flex justify-between text-[var(--asa-green-mid)] font-bold">
                       <span>{isFa ? 'حاشیه سود آسا روی کالاها:' : 'Asa Grocery Markup:'}</span>
                       <span>$0.00 (0%)</span>
                     </div>
-                    <div className="flex justify-between text-[#C8A96A]">
+                    <div className="flex justify-between text-[var(--asa-gold)]">
                       <span>{isFa ? 'کارمزد ثابت آسا همراه (خرید و چیدمان):' : 'Flat Asa Hamrah Service Fee:'}</span>
                       <span>$18.00</span>
                     </div>
@@ -1085,22 +1085,22 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                 </div>
 
                 {/* Right: Visual Proof of Refrigerator & Kitchen Organization */}
-                <div className="bg-[#0D0F0E] border border-white/15 p-5 flex flex-col justify-between space-y-4">
+                <div className="bg-[var(--asa-bg)] border border-white/15 p-5 flex flex-col justify-between space-y-4">
                   <img
                     src={BRAND_IMAGES.marketHarvest}
                     alt="Sanitized Produce and Meal Trays"
                     referrerPolicy="no-referrer"
-                    className="w-full h-44 object-cover border border-[#C8A96A]/35"
+                    className="w-full h-44 object-cover border border-[var(--asa-gold)]/35"
                   />
                   <div className="space-y-2 text-xs">
-                    <h4 className="font-serif text-lg text-[#C8A96A]">
+                    <h4 className="font-serif text-lg text-[var(--asa-gold)]">
                       {isFa
                         ? 'چک‌لیست چیدمان در آشپزخانه والدین (با رضایت گیرنده):'
                         : 'In-Kitchen Sanitization & Placement Checklist:'}
                     </h4>
-                    <ul className="space-y-1.5 text-[#F5F2EB]/90">
+                    <ul className="space-y-1.5 text-[var(--asa-ink)]/90">
                       <li className="flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-[#3E7B5E] shrink-0" />
+                        <ShieldCheck className="w-4 h-4 text-[var(--asa-green-mid)] shrink-0" />
                         <span>
                           {isFa
                             ? 'شست‌وشو و خشک‌کردن میوه‌ها پیش از قرار دادن در طبقه میانی یخچال'
@@ -1108,7 +1108,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                         </span>
                       </li>
                       <li className="flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-[#3E7B5E] shrink-0" />
+                        <ShieldCheck className="w-4 h-4 text-[var(--asa-green-mid)] shrink-0" />
                         <span>
                           {isFa
                             ? 'چسباندن برچسب روز مصرف و نحوه گرم‌کردن با خط درشت روی ظروف آسا خوراک'
@@ -1116,7 +1116,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                         </span>
                       </li>
                       <li className="flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-[#3E7B5E] shrink-0" />
+                        <ShieldCheck className="w-4 h-4 text-[var(--asa-green-mid)] shrink-0" />
                         <span>
                           {isFa
                             ? 'بررسی تاریخ انقضای لبنیات قبلی یخچال و خارج کردن اقلام تاریخ‌گذشته'
