@@ -32,7 +32,7 @@ import {
   RefreshCw,
   Download,
 } from 'lucide-react';
-import heroImage from './assets/images/hero_family_tehran.jpg';
+import { HERO_FAMILY_TEHRAN_DATA_URI as heroImage } from './assets/heroFamilyTehranData';
 import asaBrandLogo from './assets/images/asa_luxury_brand_logo_1794678377299.jpg';
 import {
   ESTATE_SERVICES,
