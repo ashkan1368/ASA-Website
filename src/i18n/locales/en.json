@@ -395,7 +395,13 @@
   "checkout": {
     "signInRequired": "Please sign in or create your family account first — your basket stays exactly as it is and can be submitted right after sign-in.",
     "orderFailed": "We could not register your order. Please check your connection and try again — your basket is unchanged.",
-    "submitting": "Registering your order…"
+    "submitting": "Registering your order…",
+    "selectedPackage": "Selected Asa Hamrah Package",
+    "packageVisitsPerMonth": "{count} visits per month",
+    "packagePriceToman": "{amount} Toman"
+  },
+  "packages": {
+    "startWithPackage": "Start with this package"
   },
   "waitlist": {
     "badge": "Priority Neighborhood Expansion Waitlist · Tehran",
