@@ -305,20 +305,20 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-serif text-xl text-[#F5F2EB] flex items-center gap-2">
-            <ClipboardCheck className="w-5 h-5 text-[#C8A96A]" />
+          <h3 className="font-serif text-xl text-[var(--asa-ink)] flex items-center gap-2">
+            <ClipboardCheck className="w-5 h-5 text-[var(--asa-gold)]" />
             <span>{t('admin.reportsQa.title')}</span>
           </h3>
-          <p className="text-xs text-[#9E988E] mt-1 max-w-2xl">
+          <p className="text-xs text-[var(--asa-muted)] mt-1 max-w-2xl">
             {t('admin.reportsQa.subtitle')}
           </p>
         </div>
         <button
           type="button"
           onClick={loadReports}
-          className="px-3 py-2 text-xs bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
+          className="px-3 py-2 text-xs bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] text-[var(--asa-muted)] hover:text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
         >
-          <RefreshCw className="w-3.5 h-3.5 text-[#C8A96A]" />
+          <RefreshCw className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           <span>{t('admin.reportsQa.refresh')}</span>
         </button>
       </div>
@@ -327,36 +327,36 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
         <div
           className={`px-3 py-2 text-xs flex items-center gap-2 border ${
             notice.kind === 'success'
-              ? 'bg-[#2E5A44]/40 border-[#3E7B5E] text-[#F5F2EB]'
-              : 'bg-[#5A2E2E]/40 border-[#8a4444] text-[#F5F2EB]'
+              ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-ink)]'
+              : 'bg-[var(--asa-danger-bg)]/40 border-[#8a4444] text-[var(--asa-ink)]'
           }`}
         >
           {notice.kind === 'success' ? (
-            <Check className="w-3.5 h-3.5 text-[#C8A96A]" />
+            <Check className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           ) : (
-            <AlertTriangle className="w-3.5 h-3.5 text-[#C8A96A]" />
+            <AlertTriangle className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           )}
           <span>{notice.text}</span>
         </div>
       )}
 
       {myRole !== null && !canQa ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
           {t('admin.reportsQa.noAccess')}
         </div>
       ) : loading ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
           {t('admin.reportsQa.loading')}
         </div>
       ) : loadFailed ? (
-        <div className="bg-[#151816] border border-white/10 p-8 text-center space-y-3">
-          <p className="text-xs text-[#9E988E]">
+        <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center space-y-3">
+          <p className="text-xs text-[var(--asa-muted)]">
             {t('admin.reportsQa.loadError')}
           </p>
           <button
             type="button"
             onClick={loadReports}
-            className="px-3.5 py-1.5 bg-[#C8A96A] text-[#0D0F0E] text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-1.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs font-semibold cursor-pointer"
           >
             {t('admin.reportsQa.retry')}
           </button>
@@ -378,8 +378,8 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                   onClick={() => setFilter(f.id)}
                   className={`px-3 py-1.5 text-[11px] border cursor-pointer ${
                     active
-                      ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-semibold'
-                      : 'bg-[#151816] text-[#9E988E] border-white/15 hover:border-[#C8A96A] hover:text-[#F5F2EB]'
+                      ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] font-semibold'
+                      : 'bg-[var(--asa-surface)] text-[var(--asa-muted)] border-white/15 hover:border-[var(--asa-gold)] hover:text-[var(--asa-ink)]'
                   }`}
                 >
                   {t(`admin.reportsQa.filter.${f.key}`)} ({count})
@@ -387,14 +387,14 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
               );
             })}
             {pendingCount > 0 && filter !== 'submitted' && (
-              <span className="px-2 py-1.5 text-[11px] text-[#C8A96A]">
+              <span className="px-2 py-1.5 text-[11px] text-[var(--asa-gold)]">
                 {t('admin.reportsQa.pendingCount', { count: pendingCount })}
               </span>
             )}
           </div>
 
           {visible.length === 0 ? (
-            <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+            <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
               {t('admin.reportsQa.empty')}
             </div>
           ) : (
@@ -416,44 +416,44 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                 return (
                   <article
                     key={report.id}
-                    className="bg-[#151816] border border-white/10 p-4 space-y-3"
+                    className="bg-[var(--asa-surface)] border border-white/10 p-4 space-y-3"
                   >
                     {/* Header row */}
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px]">
                       <span
                         className={`px-2 py-0.5 border font-semibold ${
                           report.status === 'submitted'
-                            ? 'border-[#C8A96A] text-[#C8A96A]'
+                            ? 'border-[var(--asa-gold)] text-[var(--asa-gold)]'
                             : report.status === 'qa_approved'
-                              ? 'border-[#3E7B5E] text-[#7FC8A9]'
+                              ? 'border-[var(--asa-green-mid)] text-[var(--asa-green-bright)]'
                               : report.status === 'sent_back'
                                 ? 'border-[#8a4444] text-[#E08A8A]'
-                                : 'border-white/25 text-[#F5F2EB]'
+                                : 'border-white/25 text-[var(--asa-ink)]'
                         }`}
                       >
                         {t(`admin.reportsQa.status.${report.status}`)}
                       </span>
-                      <span className="text-[#9E988E]">
+                      <span className="text-[var(--asa-muted)]">
                         {t('admin.reportsQa.companion')}:{' '}
-                        <span className="text-[#F5F2EB]">
+                        <span className="text-[var(--asa-ink)]">
                           {report.visits?.companions?.full_name ?? '—'}
                         </span>
                       </span>
-                      <span className="text-[#9E988E]">
+                      <span className="text-[var(--asa-muted)]">
                         {t('admin.reportsQa.family')}:{' '}
-                        <span className="text-[#F5F2EB]">
+                        <span className="text-[var(--asa-ink)]">
                           {order?.profiles?.full_name ?? '—'}
                         </span>
                       </span>
-                      <span className="text-[#9E988E]">
+                      <span className="text-[var(--asa-muted)]">
                         {t('admin.reportsQa.recipient')}:{' '}
-                        <span className="text-[#F5F2EB]">
+                        <span className="text-[var(--asa-ink)]">
                           {order?.recipients?.full_name ?? '—'}
                         </span>
                       </span>
-                      <span className="text-[#9E988E]">
+                      <span className="text-[var(--asa-muted)]">
                         {t('admin.reportsQa.order')}:{' '}
-                        <span className="text-[#F5F2EB]">
+                        <span className="text-[var(--asa-ink)]">
                           {order?.reference_code ?? '—'}
                         </span>
                         {order?.services && (
@@ -465,16 +465,16 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                           </>
                         )}
                       </span>
-                      <span className="text-[#9E988E]">
+                      <span className="text-[var(--asa-muted)]">
                         {t('admin.reportsQa.submittedAt')}:{' '}
-                        <span className="text-[#F5F2EB]">
+                        <span className="text-[var(--asa-ink)]">
                           {fmtDateTime(report.created_at)}
                         </span>
                       </span>
                       {report.visits?.scheduled_at && (
-                        <span className="text-[#9E988E]">
+                        <span className="text-[var(--asa-muted)]">
                           {t('admin.reportsQa.visit')}:{' '}
-                          <span className="text-[#F5F2EB]">
+                          <span className="text-[var(--asa-ink)]">
                             {fmtDateTime(report.visits.scheduled_at)}
                           </span>
                         </span>
@@ -485,14 +485,14 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                     {(delivered || putAway) && (
                       <div className="flex flex-wrap gap-2">
                         {delivered && (
-                          <span className="px-2 py-1 text-[11px] bg-[#2E5A44]/40 border border-[#3E7B5E] text-[#F5F2EB] flex items-center gap-1.5">
-                            <Truck className="w-3.5 h-3.5 text-[#C8A96A]" />
+                          <span className="px-2 py-1 text-[11px] bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] text-[var(--asa-ink)] flex items-center gap-1.5">
+                            <Truck className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                             {t('admin.reportsQa.deliveredConfirm')}
                           </span>
                         )}
                         {putAway && (
-                          <span className="px-2 py-1 text-[11px] bg-[#2E5A44]/40 border border-[#3E7B5E] text-[#F5F2EB] flex items-center gap-1.5">
-                            <PackageCheck className="w-3.5 h-3.5 text-[#C8A96A]" />
+                          <span className="px-2 py-1 text-[11px] bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] text-[var(--asa-ink)] flex items-center gap-1.5">
+                            <PackageCheck className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                             {t('admin.reportsQa.putAwayConfirm')}
                           </span>
                         )}
@@ -501,24 +501,24 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
 
                     {/* Bodies */}
                     <div className="grid gap-3 md:grid-cols-2">
-                      <div className="bg-[#0D0F0E] border border-white/10 p-3">
-                        <p className="text-[11px] text-[#9E988E] mb-1.5">
+                      <div className="bg-[var(--asa-bg)] border border-white/10 p-3">
+                        <p className="text-[11px] text-[var(--asa-muted)] mb-1.5">
                           {t('admin.reportsQa.reportFa')}
                         </p>
                         <p
                           dir="rtl"
-                          className="text-xs leading-6 text-[#F5F2EB] whitespace-pre-wrap text-right"
+                          className="text-xs leading-6 text-[var(--asa-ink)] whitespace-pre-wrap text-right"
                         >
                           {fa.text || t('admin.reportsQa.noBody')}
                         </p>
                       </div>
-                      <div className="bg-[#0D0F0E] border border-white/10 p-3">
-                        <p className="text-[11px] text-[#9E988E] mb-1.5">
+                      <div className="bg-[var(--asa-bg)] border border-white/10 p-3">
+                        <p className="text-[11px] text-[var(--asa-muted)] mb-1.5">
                           {t('admin.reportsQa.reportEn')}
                         </p>
                         <p
                           dir="ltr"
-                          className="text-xs leading-6 text-[#F5F2EB] whitespace-pre-wrap text-left"
+                          className="text-xs leading-6 text-[var(--asa-ink)] whitespace-pre-wrap text-left"
                         >
                           {en.text || t('admin.reportsQa.noBody')}
                         </p>
@@ -532,19 +532,19 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                           type="button"
                           onClick={() => loadPhotos(report)}
                           disabled={photosLoadingId === report.id}
-                          className="px-3 py-1.5 text-[11px] bg-[#0D0F0E] border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] cursor-pointer disabled:opacity-50"
+                          className="px-3 py-1.5 text-[11px] bg-[var(--asa-bg)] border border-white/15 hover:border-[var(--asa-gold)] text-[var(--asa-muted)] hover:text-[var(--asa-ink)] cursor-pointer disabled:opacity-50"
                         >
                           {photosLoadingId === report.id
                             ? t('admin.reportsQa.photosLoading')
                             : t('admin.reportsQa.viewPhotos')}
                         </button>
                       ) : reportPhotos.length === 0 ? (
-                        <p className="text-[11px] text-[#9E988E]">
+                        <p className="text-[11px] text-[var(--asa-muted)]">
                           {t('admin.reportsQa.noPhotos')}
                         </p>
                       ) : (
                         <>
-                          <p className="text-[11px] text-[#9E988E] mb-2">
+                          <p className="text-[11px] text-[var(--asa-muted)] mb-2">
                             {t('admin.reportsQa.photos')}
                           </p>
                           <div className="flex flex-wrap gap-2">
@@ -559,13 +559,13 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                                   <img
                                     src={photo.url}
                                     alt={photo.path}
-                                    className="w-24 h-24 object-cover border border-white/15 hover:border-[#C8A96A]"
+                                    className="w-24 h-24 object-cover border border-white/15 hover:border-[var(--asa-gold)]"
                                   />
                                 </a>
                               ) : (
                                 <span
                                   key={photo.path}
-                                  className="w-24 h-24 flex items-center justify-center border border-white/10 text-[10px] text-[#9E988E] p-1 text-center"
+                                  className="w-24 h-24 flex items-center justify-center border border-white/10 text-[10px] text-[var(--asa-muted)] p-1 text-center"
                                 >
                                   {t('admin.reportsQa.photoError')}
                                 </span>
@@ -579,7 +579,7 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                     {/* QA actions */}
                     {canQa && report.status !== 'delivered' && (
                       <div className="space-y-2 border-t border-white/10 pt-3">
-                        <label className="text-[#9E988E] block text-[11px]">
+                        <label className="text-[var(--asa-muted)] block text-[11px]">
                           {t('admin.reportsQa.qaNote')}
                           <textarea
                             value={notes[report.id] ?? report.qa_note ?? ''}
@@ -593,7 +593,7 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                               'admin.reportsQa.qaNotePlaceholder'
                             )}
                             rows={2}
-                            className="mt-1 w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-2 py-1.5 text-[11px] text-[#F5F2EB] outline-none"
+                            className="mt-1 w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-2 py-1.5 text-[11px] text-[var(--asa-ink)] outline-none"
                           />
                         </label>
                         <div className="flex flex-wrap gap-2">
@@ -608,7 +608,7 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                                   'admin.reportsQa.approved'
                                 )
                               }
-                              className="px-3 py-1.5 text-[11px] bg-[#2E5A44] border border-[#3E7B5E] text-[#F5F2EB] hover:bg-[#356650] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                              className="px-3 py-1.5 text-[11px] bg-[var(--asa-green-deep)] border border-[var(--asa-green-mid)] text-[var(--asa-ink)] hover:bg-[var(--asa-green-deep)] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                             >
                               <Check className="w-3.5 h-3.5" />
                               {t('admin.reportsQa.approve')}
@@ -625,7 +625,7 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                                   'admin.reportsQa.deliveredMarked'
                                 )
                               }
-                              className="px-3 py-1.5 text-[11px] bg-[#2E5A44] border border-[#3E7B5E] text-[#F5F2EB] hover:bg-[#356650] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                              className="px-3 py-1.5 text-[11px] bg-[var(--asa-green-deep)] border border-[var(--asa-green-mid)] text-[var(--asa-ink)] hover:bg-[var(--asa-green-deep)] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                             >
                               <Check className="w-3.5 h-3.5" />
                               {t('admin.reportsQa.markDelivered')}
@@ -641,7 +641,7 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                                 'admin.reportsQa.sentBack'
                               )
                             }
-                            className="px-3 py-1.5 text-[11px] bg-[#0D0F0E] border border-[#8a4444] text-[#E08A8A] hover:text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                            className="px-3 py-1.5 text-[11px] bg-[var(--asa-bg)] border border-[#8a4444] text-[#E08A8A] hover:text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                           >
                             <Undo2 className="w-3.5 h-3.5" />
                             {t('admin.reportsQa.sendBack')}
@@ -658,7 +658,7 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                           type="button"
                           disabled={orderSavingId === report.id}
                           onClick={() => markOrderDelivered(report)}
-                          className="px-3 py-1.5 text-[11px] bg-[#0D0F0E] border border-[#C8A96A] text-[#C8A96A] hover:text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                          className="px-3 py-1.5 text-[11px] bg-[var(--asa-bg)] border border-[var(--asa-gold)] text-[var(--asa-gold)] hover:text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                         >
                           <Truck className="w-3.5 h-3.5" />
                           {t('admin.reportsQa.markOrderDelivered')}
@@ -669,16 +669,16 @@ export const AdminReportsQaSection: React.FC<{ lang: Language }> = ({
                     {/* Existing QA note on reviewed reports */}
                     {report.qa_note &&
                       (report.status === 'delivered' || !canQa) && (
-                        <p className="text-[11px] text-[#9E988E] border-t border-white/10 pt-2">
+                        <p className="text-[11px] text-[var(--asa-muted)] border-t border-white/10 pt-2">
                           {t('admin.reportsQa.qaNote')}: {report.qa_note}
                         </p>
                       )}
 
                     {/* Linked order state for Khoraak reports */}
                     {isKhoraak && order && (
-                      <p className="text-[11px] text-[#9E988E]">
+                      <p className="text-[11px] text-[var(--asa-muted)]">
                         {t('admin.reportsQa.orderStatus')}:{' '}
-                        <span className="text-[#F5F2EB]">
+                        <span className="text-[var(--asa-ink)]">
                           {t(`admin.orders.status.${order.status}`)}
                         </span>
                       </p>

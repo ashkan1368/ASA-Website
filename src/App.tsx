@@ -20,18 +20,19 @@ import {
   ShieldCheck,
   Quote,
   Coins,
-  Zap,
-  Compass,
   Layers,
   LayoutGrid,
-  Play,
   RotateCcw,
+  Sun,
+  Moon,
+  HeartHandshake,
+  Camera,
   Settings,
   User,
   RefreshCw,
   Download,
 } from 'lucide-react';
-import heroImage from './assets/images/hero_luxury_estate_market_1794671927456.jpg';
+import { HERO_FAMILY_TEHRAN_DATA_URI as heroImage } from './assets/heroFamilyTehranData';
 import asaBrandLogo from './assets/images/asa_luxury_brand_logo_1794678377299.jpg';
 import {
   ESTATE_SERVICES,
@@ -63,8 +64,7 @@ import {
   ActiveTrackedOrder,
   SubmittedSatisfactionReview,
 } from './components/OrderTrackingModal';
-import { LuxuryLogoArtworkTransition } from './components/LuxuryLogoArtworkTransition';
-import { WelcomeTour, WELCOME_TOUR_STEPS } from './components/WelcomeTour';
+import { useTheme } from './lib/useTheme';
 import {
   AdminDashboardModal,
   PaymentGatewayConfig,
@@ -137,14 +137,14 @@ const INITIAL_SITE_CONFIG: SiteContentConfig = {
   brandMottoEn: 'COMFORT · EASE · PEACE OF MIND',
   operationalCityNoteFa: 'در حال حاضر فعال در مناطق ۱ تا ۶ تهران · گسترش به‌زودی',
   operationalCityNoteEn: 'Currently Operating in Tehran (Districts 1–6)',
-  heroTitleFa: 'حتی از راه دور، برای خانواده‌تان مایه آسایش، سهولت و آرامش باشید.',
-  heroHighlightFa: 'همراه باشید.',
-  heroTitleEn: 'Bring Comfort, Ease, and Peace of Mind to Your Family,',
-  heroHighlightEn: 'even from afar.',
+  heroTitleFa: 'حتی از راه دور،',
+  heroHighlightFa: 'کنار خانواده‌تان باشید.',
+  heroTitleEn: 'Even from far away,',
+  heroHighlightEn: 'be there for your family.',
   heroSubtitleFa:
-    'آسا (آسایش، سهولت، آرامش): خرید هفتگی منزل با فاکتور رسمی، غذای خانگی کم‌نمک و همراهی والدین در نوبت پزشک — همراه با گزارش مستند خانواده (در حال حاضر فعال در تهران).',
+    'آسا، خدمات همراهی و حمایت انسانی از عزیزان شما؛ برای روزهایی که نمی‌توانید کنارشان باشید.',
   heroSubtitleEn:
-    'ASA (Comfort, Ease, Peace of Mind): Weekly home shopping at store receipt price, low-sodium Persian meals, and doctor visit accompaniment — currently operating across Tehran.',
+    'ASA is companionship and human support for your loved ones — for the days you cannot be by their side.',
 };
 
 const INITIAL_LAST_ORDER: LastOrderSnapshot = {
@@ -216,6 +216,36 @@ export default function App() {
   const c = (key: string, faValue: string, enValue: string) =>
     contentGet(key, isFa ? faValue : enValue);
   const ct = (key: string) => contentGet(key, t(key));
+
+  // Fix Package Phase 1: light/dark theme (colours only). Light is the
+  // default; the header sun/moon toggle flips the palette and the choice
+  // is saved for the next visit.
+  const { theme, toggleTheme } = useTheme();
+
+  // Fix Package Phase 1 (plan §3): the chat button no longer greets the
+  // visitor at entry — it appears quietly after 20 seconds or once the
+  // visitor has scrolled down to the services, whichever comes first.
+  const [isChatVisible, setIsChatVisible] = useState<boolean>(false);
+  useEffect(() => {
+    if (isChatVisible) return;
+    const timer = window.setTimeout(() => setIsChatVisible(true), 20000);
+    const onScroll = () => {
+      if (window.scrollY < 250) return; // entry position never reveals it
+      const services = document.getElementById('services');
+      if (
+        window.scrollY > 600 ||
+        (services && services.getBoundingClientRect().top < window.innerHeight)
+      ) {
+        setIsChatVisible(true);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [isChatVisible]);
 
   // Global Currency Toggle ('USD' | 'EUR' | 'IRR') for order estimation
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
@@ -398,20 +428,6 @@ export default function App() {
     },
   ]);
 
-  // Luxury Logo Motion Artwork state (initial intro + between-section transitions)
-  const [artworkTransition, setArtworkTransition] = useState<{
-    isVisible: boolean;
-    mode: 'intro' | 'transition';
-    destinationLabel?: string;
-  }>({
-    isVisible: true,
-    mode: 'intro',
-  });
-
-  // Interactive Welcome Tour state (Services -> Supermarket -> Order Drawer)
-  const [isTourOpen, setIsTourOpen] = useState<boolean>(false);
-  const [tourStepIndex, setTourStepIndex] = useState<number>(0);
-
   // Simplified Header Flyout Menu state
   const [isFlyoutOpen, setIsFlyoutOpen] = useState<boolean>(false);
   const flyoutRef = useRef<HTMLDivElement | null>(null);
@@ -434,23 +450,6 @@ export default function App() {
   );
   const [neighborhoodQuery, setNeighborhoodQuery] = useState<string>('');
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
-
-  const handleCompleteArtworkTransition = () => {
-    const wasIntro = artworkTransition.mode === 'intro';
-    setArtworkTransition((prev) => ({ ...prev, isVisible: false }));
-    if (wasIntro) {
-      try {
-        const seen = localStorage.getItem('asa_welcome_tour_seen_v1');
-        if (!seen) {
-          localStorage.setItem('asa_welcome_tour_seen_v1', 'true');
-          setTourStepIndex(0);
-          setIsTourOpen(true);
-        }
-      } catch {
-        // Ignore storage restrictions
-      }
-    }
-  };
 
   const handleDownloadStandaloneHtml = async () => {
     try {
@@ -485,16 +484,6 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
-  // Keep 'intro' Logo Motion persistent until user clicks to enter; only auto-dismiss short section 'transition' overlays
-  useEffect(() => {
-    if (!artworkTransition.isVisible) return;
-    if (artworkTransition.mode === 'intro') return;
-    const timer = window.setTimeout(() => {
-      setArtworkTransition((prev) => ({ ...prev, isVisible: false }));
-    }, 700);
-    return () => window.clearTimeout(timer);
-  }, [artworkTransition]);
-
   // Close flyout when clicking outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -505,22 +494,6 @@ export default function App() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
-
-  // Scroll to highlighted section when Welcome Tour step changes
-  useEffect(() => {
-    if (!isTourOpen) return;
-    const currentStep = WELCOME_TOUR_STEPS[tourStepIndex];
-    if (!currentStep) return;
-    if (currentStep.id === 'services') {
-      const el = document.getElementById('services');
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else if (currentStep.id === 'supermarket') {
-      const el = document.getElementById('supermarket');
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else if (currentStep.id === 'order-drawer') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, [isTourOpen, tourStepIndex]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -557,14 +530,12 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Pre-seed with 1 signature Asa service & 2 Asa Khoraak items so the user can test immediately
-  const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([
-    'asa-h-01',
-  ]);
-  const [cartQuantities, setCartQuantities] = useState<Record<string, number>>({
-    'prd-01': 1,
-    'prd-09': 2,
-  });
+  // Fix Package Phase 1: a first-time visitor starts with a completely
+  // empty basket — no pre-seeded demo services or products.
+  const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
+  const [cartQuantities, setCartQuantities] = useState<Record<string, number>>(
+    {}
+  );
   const [isOrderDrawerOpen, setIsOrderDrawerOpen] = useState(false);
 
   // Direct package start: a live Hamrah package chosen on its card
@@ -734,30 +705,14 @@ export default function App() {
     'Update Sent',
   ];
 
-  const scrollToSection = (
-    id: ActiveSectionId,
-    options?: { withLogoArtwork?: boolean; label?: string }
-  ) => {
+  const scrollToSection = (id: ActiveSectionId) => {
     setIsFlyoutOpen(false);
     setActiveSection(id);
 
-    if (options?.withLogoArtwork) {
-      setArtworkTransition({
-        isVisible: true,
-        mode: 'transition',
-        destinationLabel: options.label,
-      });
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
-
-    window.setTimeout(
-      () => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      },
-      options?.withLogoArtwork ? 180 : 0
-    );
   };
 
   // Breadcrumb Trail computation (No "Tehran" next to brand root!)
@@ -768,9 +723,7 @@ export default function App() {
       isActive?: boolean;
     }[] = [
       {
-        label: isFa
-          ? `${siteConfig.brandNameFa} (${siteConfig.brandMottoFa})`
-          : `${siteConfig.brandNameEn} (${siteConfig.brandMottoEn})`,
+        label: isFa ? siteConfig.brandNameFa : siteConfig.brandNameEn,
         onClick: () => scrollToSection('hero'),
         isActive: activeSection === 'hero',
       },
@@ -842,44 +795,14 @@ export default function App() {
   }, [neighborhoodQuery]);
 
   const currencies: CurrencyCode[] = ['USD', 'EUR', 'IRR'];
-  const activeTourTarget = isTourOpen
-    ? WELCOME_TOUR_STEPS[tourStepIndex]?.id
-    : null;
 
   return (
     <div
       dir={isFa ? 'rtl' : 'ltr'}
-      className={`min-h-screen overflow-x-hidden pb-16 sm:pb-0 bg-[#0D0F0E] text-[#F5F2EB] selection:bg-[#C8A96A] selection:text-[#0D0F0E] ${
+      className={`min-h-screen overflow-x-hidden pb-16 sm:pb-0 bg-[var(--asa-bg)] text-[var(--asa-ink)] selection:bg-[var(--asa-gold)] selection:text-[var(--asa-on-gold)] ${
         isFa ? 'font-farsi' : 'font-sans'
       }`}
     >
-      {/* Luxury Motion Graphic Logo Artwork (Initial Intro stays until click + Page/Section Transitions) */}
-      <LuxuryLogoArtworkTransition
-        isVisible={artworkTransition.isVisible}
-        mode={artworkTransition.mode}
-        lang={lang}
-        destinationLabel={artworkTransition.destinationLabel}
-        onSkipOrComplete={handleCompleteArtworkTransition}
-        onToggleLanguage={() => setLang(isFa ? 'en' : 'fa')}
-        onDownloadStandaloneHtml={handleDownloadStandaloneHtml}
-      />
-
-      {/* Interactive Lightweight Welcome Tour Overlay */}
-      <WelcomeTour
-        isOpen={isTourOpen}
-        currentStepIndex={tourStepIndex}
-        lang={lang}
-        onSelectStep={(idx) => setTourStepIndex(idx)}
-        onNext={() =>
-          setTourStepIndex((prev) =>
-            Math.min(WELCOME_TOUR_STEPS.length - 1, prev + 1)
-          )
-        }
-        onPrev={() => setTourStepIndex((prev) => Math.max(0, prev - 1))}
-        onClose={() => setIsTourOpen(false)}
-        onOpenOrderDrawerDemo={() => setIsOrderDrawerOpen(true)}
-      />
-
       {/* Companion Field View (Phase D) — rendered for companions;
           the view itself loads only the signed-in companion's work */}
       <CompanionFieldView
@@ -1026,35 +949,27 @@ export default function App() {
       {/* Slim Gold Viewport Scroll Progress Indicator */}
       <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-white/[0.06] pointer-events-none">
         <div
-          className="h-full bg-gradient-to-r from-[#A68446] via-[#E5C98B] to-[#C8A96A] shadow-[0_0_14px_rgba(200,169,106,0.9)] transition-all duration-150 ease-out"
+          className="h-full bg-gradient-to-r from-[var(--asa-gold)] via-[var(--asa-gold-bright)] to-[var(--asa-gold)] shadow-[0_0_14px_rgba(200,169,106,0.9)] transition-all duration-150 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
-      {/* Top Navigation Header — Responsive & Clean with ASA Motto (No Tehran beside Logo) */}
-      <header className="sticky top-0 z-40 h-20 bg-[#0D0F0E]/94 backdrop-blur-xl border-b border-[#C8A96A]/20 px-3 sm:px-8 lg:px-14">
+      {/* Top Navigation Header — brand name only; the slogan lives
+          in exactly one place on the site: the hero (Phase 1). */}
+      <header className="sticky top-0 z-40 h-20 bg-[var(--asa-bg)]/94 backdrop-blur-xl border-b border-[var(--asa-gold)]/20 px-3 sm:px-8 lg:px-14">
         <div className="max-w-[1440px] mx-auto h-full flex items-center justify-between gap-2 sm:gap-4">
-          {/* Zone 1: Generated Luxury 'Asa' Brand Logo + Motto (آسایش · سهولت · آرامش) */}
+          {/* Zone 1: 'Asa' Brand Logo + Name */}
           <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
             <a
               href="#hero"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToSection('hero', {
-                  withLogoArtwork: true,
-                  label: isFa
-                    ? `${siteConfig.brandNameFa} · ${siteConfig.brandMottoFa}`
-                    : `${siteConfig.brandNameEn} · ${siteConfig.brandMottoEn}`,
-                });
+                scrollToSection('hero');
               }}
-              aria-label={
-                isFa
-                  ? `${siteConfig.brandNameFa} — ${siteConfig.brandMottoFa}`
-                  : `${siteConfig.brandNameEn} — ${siteConfig.brandMottoEn}`
-              }
+              aria-label={isFa ? siteConfig.brandNameFa : siteConfig.brandNameEn}
               className="flex items-center gap-2.5 sm:gap-3.5 group"
             >
-              <div className="relative h-12 w-12 sm:h-15 sm:w-15 rounded-sm overflow-hidden border border-[#C8A96A]/55 bg-[#0D0F0E] shadow-[0_0_25px_rgba(200,169,106,0.22)] group-hover:border-[#C8A96A] transition-all duration-300 shrink-0">
+              <div className="relative h-12 w-12 sm:h-15 sm:w-15 rounded-sm overflow-hidden border border-[var(--asa-gold)]/55 bg-[var(--asa-bg)] shadow-[0_0_25px_rgba(200,169,106,0.22)] group-hover:border-[var(--asa-gold)] transition-all duration-300 shrink-0">
                 <img
                   src={asaBrandLogo}
                   alt="Asa Luxury Brand Crest Logo"
@@ -1063,11 +978,8 @@ export default function App() {
                 />
               </div>
               <div>
-                <span className="font-serif text-base sm:text-xl tracking-[0.14em] text-[#F5F2EB] block leading-none">
+                <span className="font-serif text-base sm:text-xl tracking-[0.14em] text-[var(--asa-ink)] block leading-none">
                   {isFa ? siteConfig.brandNameFa : siteConfig.brandNameEn}
-                </span>
-                <span className="text-[9px] sm:text-[11px] text-[#C8A96A] tracking-[0.12em] font-medium block mt-1">
-                  {isFa ? siteConfig.brandMottoFa : siteConfig.brandMottoEn}
                 </span>
               </div>
             </a>
@@ -1094,16 +1006,16 @@ export default function App() {
                   isFlyoutOpen ||
                   activeSection === 'services' ||
                   activeSection === 'supermarket'
-                    ? 'bg-[#151816] border-[#C8A96A] text-[#C8A96A] shadow-[0_0_20px_rgba(200,169,106,0.18)]'
-                    : 'bg-[#151816]/80 border-white/15 text-[#F5F2EB] hover:border-[#C8A96A]/60'
+                    ? 'bg-[var(--asa-surface)] border-[var(--asa-gold)] text-[var(--asa-gold)] shadow-[0_0_20px_rgba(200,169,106,0.18)]'
+                    : 'bg-[var(--asa-surface)]/80 border-white/15 text-[var(--asa-ink)] hover:border-[var(--asa-gold)]/60'
                 }`}
               >
-                <LayoutGrid className="w-3.5 h-3.5 text-[#C8A96A] shrink-0" />
+                <LayoutGrid className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0" />
                 <span className="font-medium whitespace-nowrap text-[11px] sm:text-xs">
                   {ct('header.servicesAndMarket')}
                 </span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#C8A96A] transition-transform duration-200 shrink-0 ${
+                  className={`w-3.5 h-3.5 text-[var(--asa-gold)] transition-transform duration-200 shrink-0 ${
                     isFlyoutOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -1117,17 +1029,17 @@ export default function App() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
                     transition={{ duration: 0.18, ease: 'easeOut' }}
-                    className="fixed sm:absolute top-20 sm:top-full left-3 right-3 sm:left-auto sm:right-0 sm:mt-2 sm:w-[640px] max-h-[80vh] overflow-y-auto bg-[#121614]/98 backdrop-blur-2xl border border-[#C8A96A]/55 shadow-[0_30px_80px_rgba(0,0,0,0.92)] p-4 sm:p-5 z-50"
+                    className="fixed sm:absolute top-20 sm:top-full left-3 right-3 sm:left-auto sm:right-0 sm:mt-2 sm:w-[640px] max-h-[80vh] overflow-y-auto bg-[var(--asa-surface-2)]/98 backdrop-blur-2xl border border-[var(--asa-gold)]/55 shadow-[0_30px_80px_rgba(0,0,0,0.92)] p-4 sm:p-5 z-50"
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       {/* Column 1: 3-Pillar Services */}
                       <div>
                         <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
-                          <span className="text-[11px] uppercase tracking-[0.16em] text-[#C8A96A] font-semibold flex items-center gap-1.5">
+                          <span className="text-[11px] uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold flex items-center gap-1.5">
                             <Layers className="w-3.5 h-3.5" />
                             <span>{ct('header.pillarServices')}</span>
                           </span>
-                          <span className="text-[10px] text-[#9E988E] font-mono">
+                          <span className="text-[10px] text-[var(--asa-muted)] font-mono">
                             {isFa
                               ? `${servicesCatalog.length.toLocaleString('fa-IR')} خدمت`
                               : `${servicesCatalog.length} Services`}
@@ -1145,21 +1057,18 @@ export default function App() {
                                 type="button"
                                 onClick={() => {
                                   setSelectedDept(dept);
-                                  scrollToSection('services', {
-                                    withLogoArtwork: true,
-                                    label,
-                                  });
+                                  scrollToSection('services');
                                 }}
                                 className={`w-full text-start px-3 py-2.5 border transition-all flex items-center justify-between gap-2 cursor-pointer ${
                                   active
-                                    ? 'bg-[#C8A96A]/15 border-[#C8A96A] text-[#F5F2EB]'
-                                    : 'bg-[#0D0F0E]/80 border-white/5 hover:border-[#C8A96A]/45 text-[#9E988E] hover:text-[#F5F2EB]'
+                                    ? 'bg-[var(--asa-gold)]/15 border-[var(--asa-gold)] text-[var(--asa-ink)]'
+                                    : 'bg-[var(--asa-bg)]/80 border-white/5 hover:border-[var(--asa-gold)]/45 text-[var(--asa-muted)] hover:text-[var(--asa-ink)]'
                                 }`}
                               >
                                 <span className="text-xs font-medium truncate">
                                   {label}
                                 </span>
-                                <ChevronSeparator className="w-3.5 h-3.5 text-[#C8A96A] shrink-0" />
+                                <ChevronSeparator className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0" />
                               </button>
                             );
                           })}
@@ -1169,7 +1078,7 @@ export default function App() {
                       {/* Column 2: Family Supermarket & Asa Khoraak Aisles */}
                       <div>
                         <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
-                          <span className="text-[11px] uppercase tracking-[0.16em] text-[#C8A96A] font-semibold flex items-center gap-1.5">
+                          <span className="text-[11px] uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold flex items-center gap-1.5">
                             <ShoppingBag className="w-3.5 h-3.5" />
                             <span>
                               {c(
@@ -1179,7 +1088,7 @@ export default function App() {
                               )}
                             </span>
                           </span>
-                          <span className="text-[10px] text-[#3E7B5E] font-mono">
+                          <span className="text-[10px] text-[var(--asa-green-mid)] font-mono">
                             {c('header.zeroMarkupBadge', '۰٪ سود کالا', '0% Markup')}
                           </span>
                         </div>
@@ -1195,19 +1104,16 @@ export default function App() {
                                 type="button"
                                 onClick={() => {
                                   setSelectedCategory(cat);
-                                  scrollToSection('supermarket', {
-                                    withLogoArtwork: true,
-                                    label,
-                                  });
+                                  scrollToSection('supermarket');
                                 }}
                                 className={`w-full text-start px-3 py-2 border transition-all flex items-center justify-between gap-2 cursor-pointer ${
                                   active
-                                    ? 'bg-[#C8A96A]/15 border-[#C8A96A] text-[#F5F2EB]'
-                                    : 'bg-[#0D0F0E]/80 border-white/5 hover:border-[#C8A96A]/45 text-[#9E988E] hover:text-[#F5F2EB]'
+                                    ? 'bg-[var(--asa-gold)]/15 border-[var(--asa-gold)] text-[var(--asa-ink)]'
+                                    : 'bg-[var(--asa-bg)]/80 border-white/5 hover:border-[var(--asa-gold)]/45 text-[var(--asa-muted)] hover:text-[var(--asa-ink)]'
                                 }`}
                               >
                                 <span className="text-xs truncate">{label}</span>
-                                <ChevronSeparator className="w-3.5 h-3.5 text-[#C8A96A] shrink-0" />
+                                <ChevronSeparator className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0" />
                               </button>
                             );
                           })}
@@ -1221,16 +1127,11 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() =>
-                            scrollToSection('team', {
-                              withLogoArtwork: true,
-                              label: isFa
-                                ? 'همراهان ما (معرفی ویدیویی)'
-                                : 'Meet Our Stewards',
-                            })
+                            scrollToSection('team')
                           }
-                          className="px-3 py-1.5 bg-[#0D0F0E] border border-white/10 hover:border-[#C8A96A] text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
+                          className="px-3 py-1.5 bg-[var(--asa-bg)] border border-white/10 hover:border-[var(--asa-gold)] text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Film className="w-3.5 h-3.5 text-[#C8A96A]" />
+                          <Film className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                           <span>
                             {c('header.teamVideos', 'ویدیوی همراهان ما', 'Meet Our Stewards')}
                           </span>
@@ -1239,16 +1140,11 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() =>
-                            scrollToSection('philosophy', {
-                              withLogoArtwork: true,
-                              label: isFa
-                                ? 'مناطق تحت پوشش و سوالات'
-                                : 'Coverage & FAQs',
-                            })
+                            scrollToSection('philosophy')
                           }
-                          className="px-3 py-1.5 bg-[#0D0F0E] border border-white/10 hover:border-[#C8A96A] text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
+                          className="px-3 py-1.5 bg-[var(--asa-bg)] border border-white/10 hover:border-[var(--asa-gold)] text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
                         >
-                          <MapPin className="w-3.5 h-3.5 text-[#C8A96A]" />
+                          <MapPin className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                           <span>
                             {c('header.coverageAndFaqs', 'مناطق پوشش و سوالات', 'Coverage & FAQs')}
                           </span>
@@ -1260,7 +1156,7 @@ export default function App() {
                             setIsFlyoutOpen(false);
                             setIsAdminOpen(true);
                           }}
-                          className="px-3 py-1.5 bg-[#0D0F0E] border border-[#C8A96A]/40 hover:border-[#C8A96A] text-[#C8A96A] flex items-center gap-1.5 cursor-pointer"
+                          className="px-3 py-1.5 bg-[var(--asa-bg)] border border-[var(--asa-gold)]/40 hover:border-[var(--asa-gold)] text-[var(--asa-gold)] flex items-center gap-1.5 cursor-pointer"
                         >
                           <Settings className="w-3.5 h-3.5" />
                           <span>
@@ -1269,20 +1165,6 @@ export default function App() {
                         </button>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsFlyoutOpen(false);
-                          setTourStepIndex(0);
-                          setIsTourOpen(true);
-                        }}
-                        className="px-3 py-1.5 bg-[#C8A96A]/15 border border-[#C8A96A]/50 hover:bg-[#C8A96A] hover:text-[#0D0F0E] text-[#C8A96A] font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        <Compass className="w-3.5 h-3.5" />
-                        <span>
-                          {c('header.welcomeTour', 'راهنمای ۳ مرحله‌ای سایت', 'Start Welcome Tour')}
-                        </span>
-                      </button>
                     </div>
                   </motion.div>
                 )}
@@ -1295,8 +1177,8 @@ export default function App() {
               onClick={() => handleReorderFromLast(true)}
               className={`hidden xl:flex px-3 py-2 border items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
                 reorderToast
-                  ? 'bg-[#3E7B5E] border-[#3E7B5E] text-[#F5F2EB]'
-                  : 'bg-[#151816] border-[#C8A96A]/40 hover:border-[#C8A96A] text-[#C8A96A]'
+                  ? 'bg-[var(--asa-green-mid)] border-[var(--asa-green-mid)] text-[#FFFFFF]'
+                  : 'bg-[var(--asa-surface)] border-[var(--asa-gold)]/40 hover:border-[var(--asa-gold)] text-[var(--asa-gold)]'
               }`}
             >
               {reorderToast ? (
@@ -1319,11 +1201,11 @@ export default function App() {
             {/* Real-Time Order Lifecycle Status Trigger */}
             <button
               onClick={() => setIsTrackingModalOpen(true)}
-              className="hidden md:flex px-3 py-2 bg-[#151816] border border-[#3E7B5E]/60 hover:border-[#C8A96A] text-[#F5F2EB] items-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+              className="hidden md:flex px-3 py-2 bg-[var(--asa-surface)] border border-[var(--asa-green-mid)]/60 hover:border-[var(--asa-gold)] text-[var(--asa-ink)] items-center gap-2 transition-all cursor-pointer whitespace-nowrap"
             >
-              <span className="w-2 h-2 rounded-full bg-[#3E7B5E] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[var(--asa-green-mid)] animate-pulse" />
               <span className="text-[11px]">{ct('header.liveTrackingPrefix')}</span>
-              <span className="text-[11px] text-[#C8A96A] font-semibold">
+              <span className="text-[11px] text-[var(--asa-gold)] font-semibold">
                 {isFa
                   ? stageBadgesFa[activeTrackedOrder.currentStageIndex]
                   : stageBadgesEn[activeTrackedOrder.currentStageIndex]}
@@ -1332,10 +1214,30 @@ export default function App() {
 
             <button
               onClick={() => setLang(isFa ? 'en' : 'fa')}
-              className="hidden sm:flex px-3 py-2 border border-[#C8A96A]/40 text-[#C8A96A] hover:bg-[#C8A96A] hover:text-[#0D0F0E] transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="hidden sm:flex px-3 py-2 border border-[var(--asa-gold)]/40 text-[var(--asa-gold)] hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <Globe className="w-3.5 h-3.5" />
               <span>{ct('header.switchLanguageLabel')}</span>
+            </button>
+
+            {/* Theme Toggle (Phase 1): colours only, saved per visitor */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={ct('header.themeToggleLabel')}
+              title={ct('header.themeToggleLabel')}
+              className="hidden sm:flex px-3 py-2 border border-[var(--asa-gold)]/40 text-[var(--asa-gold)] hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-3.5 h-3.5" />
+              ) : (
+                <Moon className="w-3.5 h-3.5" />
+              )}
+              <span>
+                {theme === 'dark'
+                  ? ct('header.themeLight')
+                  : ct('header.themeDark')}
+              </span>
             </button>
           </nav>
 
@@ -1344,38 +1246,47 @@ export default function App() {
             <button
               onClick={() => setIsTrackingModalOpen(true)}
               aria-label="Track live order"
-              className="md:hidden px-2 py-2 border border-[#3E7B5E]/60 bg-[#151816] text-[#C8A96A] text-xs flex items-center gap-1 cursor-pointer"
+              className="md:hidden px-2 py-2 border border-[var(--asa-green-mid)]/60 bg-[var(--asa-surface)] text-[var(--asa-gold)] text-xs flex items-center gap-1 cursor-pointer"
             >
-              <Activity className="w-3.5 h-3.5 text-[#3E7B5E]" />
+              <Activity className="w-3.5 h-3.5 text-[var(--asa-green-mid)]" />
             </button>
 
             <button
               onClick={() => setLang(isFa ? 'en' : 'fa')}
-              className="sm:hidden px-2 py-2 border border-[#C8A96A]/40 text-[#C8A96A] text-[11px] flex items-center gap-1 cursor-pointer"
+              className="sm:hidden px-2 py-2 border border-[var(--asa-gold)]/40 text-[var(--asa-gold)] text-[11px] flex items-center gap-1 cursor-pointer"
             >
               <Globe className="w-3 h-3" />
               <span>{isFa ? 'EN' : 'فا'}</span>
             </button>
 
             <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={ct('header.themeToggleLabel')}
+              className="sm:hidden px-2 py-2 border border-[var(--asa-gold)]/40 text-[var(--asa-gold)] text-[11px] flex items-center gap-1 cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-3 h-3" />
+              ) : (
+                <Moon className="w-3 h-3" />
+              )}
+            </button>
+
+            <button
               id="header-order-btn"
               onClick={() => setIsOrderDrawerOpen(true)}
-              className={`px-3 sm:px-5 py-2 sm:py-2.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-[11px] sm:text-xs uppercase tracking-[0.12em] font-semibold flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
-                activeTourTarget === 'order-drawer'
-                  ? 'relative z-[75] ring-4 ring-[#F5F2EB] shadow-[0_0_50px_rgba(200,169,106,0.95)] scale-105'
-                  : 'shadow-[0_0_25px_rgba(200,169,106,0.28)]'
-              }`}
+              className="px-3 sm:px-5 py-2 sm:py-2.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-[11px] sm:text-xs uppercase tracking-[0.12em] font-semibold flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer shadow-[0_0_25px_rgba(200,169,106,0.28)]"
             >
               <Mic className="w-3.5 h-3.5 hidden sm:inline" />
               <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span className="whitespace-nowrap">
                 {ct('header.orderDrawerButton')}
               </span>
-              <span className="font-mono bg-[#0D0F0E] text-[#C8A96A] px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px]">
+              <span className="font-mono bg-[var(--asa-bg)] text-[var(--asa-gold)] px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px]">
                 {isFa ? totalOrderCount.toLocaleString('fa-IR') : totalOrderCount}
               </span>
               {combinedTotalValue > 0 && (
-                <span className="hidden lg:inline font-mono text-[11px] text-[#0D0F0E]/85 border-s border-[#0D0F0E]/25 ps-2">
+                <span className="hidden lg:inline font-mono text-[11px] text-[var(--asa-on-gold)]/85 border-s border-[var(--asa-bg)]/25 ps-2">
                   {formatPrice(combinedTotalValue, lang, '', '', currency).amount}
                 </span>
               )}
@@ -1387,12 +1298,12 @@ export default function App() {
       {/* Discreet Breadcrumb Trail + Reorder + Admin Panel + Currency Switcher */}
       <div
         aria-label="Breadcrumb and Quick Controls Bar"
-        className="sticky top-20 z-30 bg-[#0D0F0E]/95 backdrop-blur-md border-b border-white/[0.08] px-3 sm:px-8 lg:px-14 py-2 transition-all"
+        className="sticky top-20 z-30 bg-[var(--asa-bg)]/95 backdrop-blur-md border-b border-white/[0.08] px-3 sm:px-8 lg:px-14 py-2 transition-all"
       >
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[11px]">
           {/* Breadcrumb Path */}
-          <ol className="flex items-center flex-wrap gap-1.5 text-[#9E988E]">
-            <li className="flex items-center gap-1.5 text-[#C8A96A]">
+          <ol className="flex items-center flex-wrap gap-1.5 text-[var(--asa-muted)]">
+            <li className="flex items-center gap-1.5 text-[var(--asa-gold)]">
               <Home className="w-3 h-3 shrink-0" />
             </li>
             {breadcrumbItems.map((crumb, idx) => (
@@ -1403,7 +1314,7 @@ export default function App() {
                 {crumb.onClick && !crumb.isActive ? (
                   <button
                     onClick={crumb.onClick}
-                    className="hover:text-[#C8A96A] transition-colors cursor-pointer"
+                    className="hover:text-[var(--asa-gold)] transition-colors cursor-pointer"
                   >
                     {crumb.label}
                   </button>
@@ -1411,8 +1322,8 @@ export default function App() {
                   <span
                     className={
                       crumb.isActive
-                        ? 'text-[#F5F2EB] font-medium border-b border-[#C8A96A]/60 pb-0.5'
-                        : 'text-[#9E988E]'
+                        ? 'text-[var(--asa-ink)] font-medium border-b border-[var(--asa-gold)]/60 pb-0.5'
+                        : 'text-[var(--asa-muted)]'
                     }
                   >
                     {crumb.label}
@@ -1428,7 +1339,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleReorderFromLast(true)}
-              className="xl:hidden px-2.5 py-1 bg-[#151816] border border-[#C8A96A]/45 hover:border-[#C8A96A] text-[#C8A96A] flex items-center gap-1 transition-colors cursor-pointer"
+              className="xl:hidden px-2.5 py-1 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 hover:border-[var(--asa-gold)] text-[var(--asa-gold)] flex items-center gap-1 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>{isFa ? 'تکرار سفارش قبلی' : 'Reorder Last'}</span>
@@ -1438,9 +1349,9 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsAuthModalOpen(true)}
-              className="px-2.5 py-1 bg-[#151816] border border-[#C8A96A]/55 hover:bg-[#C8A96A] hover:text-[#0D0F0E] text-[#F5F2EB] flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+              className="px-2.5 py-1 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/55 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] text-[var(--asa-ink)] flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
             >
-              <User className="w-3 h-3 text-[#C8A96A]" />
+              <User className="w-3 h-3 text-[var(--asa-gold)]" />
               <span>
                 {currentUser
                   ? `${ct('header.myAccountPrefix')} (${currentUser.fullName.split(' ')[0]})`
@@ -1453,7 +1364,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsFieldViewOpen(true)}
-                className="px-2.5 py-1 bg-[#0E5E46] border border-[#35B489]/60 hover:bg-[#35B489] hover:text-[#0D0F0E] text-[#F5F2EB] flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+                className="px-2.5 py-1 bg-[var(--asa-green)] border border-[var(--asa-green)]/60 hover:bg-[var(--asa-green)] hover:text-[var(--asa-on-gold)] text-[#FFFFFF] flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
               >
                 <ClipboardList className="w-3 h-3" />
                 <span>{ct('header.fieldView')}</span>
@@ -1464,7 +1375,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsAdminOpen(true)}
-              className="px-2.5 py-1 bg-[#151816] border border-[#C8A96A]/45 hover:bg-[#C8A96A] hover:text-[#0D0F0E] text-[#C8A96A] flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+              className="px-2.5 py-1 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] text-[var(--asa-gold)] flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
             >
               <Settings className="w-3 h-3" />
               <span>{ct('header.adminPanel')}</span>
@@ -1475,9 +1386,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsAdminOpen(true)}
-                className="hidden lg:inline-flex px-2.5 py-1 bg-[#151816] border border-[#3E7B5E]/60 hover:border-[#C8A96A] text-[#8FE3B8] items-center gap-1.5 transition-colors cursor-pointer"
+                className="hidden lg:inline-flex px-2.5 py-1 bg-[var(--asa-surface)] border border-[var(--asa-green-mid)]/60 hover:border-[var(--asa-gold)] text-[var(--asa-green-bright)] items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <RefreshCw className="w-3 h-3 text-[#C8A96A]" />
+                <RefreshCw className="w-3 h-3 text-[var(--asa-gold)]" />
                 <span>
                   {contentGet(
                     'header.livePricesConnected',
@@ -1494,41 +1405,15 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => {
-                setTourStepIndex(0);
-                setIsTourOpen(true);
-              }}
-              className="hidden sm:inline-flex px-2.5 py-1 bg-[#151816] border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <Compass className="w-3 h-3 text-[#C8A96A]" />
-              <span>{ct('header.welcomeTour')}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                setArtworkTransition({
-                  isVisible: true,
-                  mode: 'intro',
-                })
-              }
-              className="hidden md:inline-flex px-2.5 py-1 bg-[#151816] border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <Play className="w-3 h-3 text-[#C8A96A]" />
-              <span>{ct('header.logoMotion')}</span>
-            </button>
-
-            <button
-              type="button"
               onClick={handleDownloadStandaloneHtml}
-              className="px-2.5 py-1 bg-[#151816] border border-[#3E7B5E]/70 hover:bg-[#C8A96A] hover:text-[#0D0F0E] hover:border-[#C8A96A] text-[#8FE3B8] inline-flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+              className="px-2.5 py-1 bg-[var(--asa-surface)] border border-[var(--asa-green-mid)]/70 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] hover:border-[var(--asa-gold)] text-[var(--asa-green-bright)] inline-flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
             >
-              <Download className="w-3 h-3 text-[#C8A96A]" />
+              <Download className="w-3 h-3 text-[var(--asa-gold)]" />
               <span>{ct('header.standaloneHtml')}</span>
             </button>
 
             {/* Multi-Currency Toggle */}
-            <div className="inline-flex items-center bg-[#151816] border border-white/15 p-0.5">
+            <div className="inline-flex items-center bg-[var(--asa-surface)] border border-white/15 p-0.5">
               {currencies.map((code) => {
                 const active = currency === code;
                 const label =
@@ -1549,8 +1434,8 @@ export default function App() {
                     onClick={() => setCurrency(code)}
                     className={`px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-mono transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#C8A96A] text-[#0D0F0E] font-bold shadow-sm'
-                        : 'text-[#9E988E] hover:text-[#F5F2EB]'
+                        ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-bold shadow-sm'
+                        : 'text-[var(--asa-muted)] hover:text-[var(--asa-ink)]'
                     }`}
                   >
                     {label}
@@ -1562,69 +1447,41 @@ export default function App() {
         </div>
       </div>
 
-      {/* Hero Section — Responsive, High-Impact & Showcasing ASA Motto (آسایش · سهولت · آرامش) */}
+      {/* Hero — Fix Package Phase 1: family photo, brand name, ONE slogan,
+          the six service names, ONE consultation CTA and a trust strip.
+          Nothing else lives here: no express checkout, no extra CTAs,
+          no metrics strip, no pre-filled cart. */}
       <section
         id="hero"
-        className="relative min-h-[74vh] flex items-center overflow-hidden border-b border-white/10"
+        className="relative overflow-hidden border-b border-white/10"
       >
-        <div className="absolute inset-0 z-0">
-          <motion.img
-            initial={{ scale: 1.06, opacity: 0 }}
-            animate={{ scale: 1, opacity: 0.52 }}
-            transition={{ duration: 1.5, ease: 'easeOut' }}
-            src={heroImage}
-            alt="Asa Family Care and Fresh Provisions"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className={`absolute inset-0 ${
-              isFa
-                ? 'bg-gradient-to-l from-[#0D0F0E] via-[#0D0F0E]/85 to-[#0D0F0E]/40'
-                : 'bg-gradient-to-r from-[#0D0F0E] via-[#0D0F0E]/85 to-[#0D0F0E]/40'
-            }`}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F0E] via-transparent to-[#0D0F0E]/60" />
-        </div>
-
-        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-14 py-12 sm:py-16 lg:py-22">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Main Editorial Copy (7 Cols) */}
+        <div className="relative max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-14 py-12 sm:py-16 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Copy (7 Cols) */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="lg:col-span-7 space-y-5 sm:space-y-6"
+              className="lg:col-span-7 space-y-6 sm:space-y-7"
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-2 border border-[#C8A96A]/50 bg-[#151816]/90 backdrop-blur-md px-3.5 py-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#C8A96A]" />
-                  <span className="text-[11px] uppercase tracking-[0.16em] text-[#C8A96A] font-semibold">
-                    {isFa ? 'آسـا: ' : 'ASA: '}
-                    {c(
-                      'brand.motto',
-                      siteConfig.brandMottoFa,
-                      siteConfig.brandMottoEn
-                    )}
-                  </span>
-                </div>
-
-                {/* Operational Coverage Declaration (Declared clearly in body, not next to logo) */}
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#3E7B5E] bg-[#3E7B5E]/15 border border-[#3E7B5E]/35 px-3 py-1.5 font-medium">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>
-                    {c(
-                      'brand.coverageNote',
-                      siteConfig.operationalCityNoteFa,
-                      siteConfig.operationalCityNoteEn
-                    )}
-                  </span>
+              {/* Brand name + the site's single slogan */}
+              <div className="space-y-3">
+                <span className="font-serif text-lg sm:text-xl tracking-[0.14em] text-[var(--asa-ink)] block leading-none">
+                  {c('brand.name', siteConfig.brandNameFa, siteConfig.brandNameEn)}
+                </span>
+                <span className="inline-flex items-center gap-2 text-[var(--asa-gold)] font-semibold tracking-[0.08em] text-sm sm:text-base">
+                  <Sparkles className="w-4 h-4" />
+                  {c(
+                    'brand.motto',
+                    siteConfig.brandMottoFa,
+                    siteConfig.brandMottoEn
+                  )}
                 </span>
               </div>
 
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl leading-[1.15] tracking-tight text-[#F5F2EB]">
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl leading-[1.15] tracking-tight text-[var(--asa-ink)]">
                 {c('hero.title', siteConfig.heroTitleFa, siteConfig.heroTitleEn)}{' '}
-                <span className="italic font-normal text-[#C8A96A]">
+                <span className="italic font-normal text-[var(--asa-gold)]">
                   {c(
                     'hero.highlight',
                     siteConfig.heroHighlightFa,
@@ -1633,7 +1490,7 @@ export default function App() {
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-lg text-[#9E988E] max-w-xl leading-relaxed">
+              <p className="text-sm sm:text-lg text-[var(--asa-muted)] max-w-xl leading-relaxed">
                 {c(
                   'hero.subtitle',
                   siteConfig.heroSubtitleFa,
@@ -1641,186 +1498,110 @@ export default function App() {
                 )}
               </p>
 
-              {/* Direct Action Triggers + Reorder from Last */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="#services"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection('services');
-                  }}
-                  className="px-5 sm:px-6 py-3.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.15em] font-semibold flex items-center gap-2 transition-all shadow-[0_0_28px_rgba(200,169,106,0.35)]"
-                >
-                  <span>
-                    {c('hero.primaryCta', 'انتخاب سریع خدمات', 'Choose Services')}
-                  </span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <a
-                  href="#supermarket"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection('supermarket');
-                  }}
-                  className="px-5 sm:px-6 py-3.5 bg-[#151816]/90 hover:bg-white/[0.08] text-[#F5F2EB] border border-white/20 hover:border-[#C8A96A] text-xs uppercase tracking-[0.15em] font-semibold flex items-center gap-2 transition-all"
-                >
-                  <span>
-                    {c('hero.secondaryCta', 'سوپرمارکت و آسا خوراک', 'Shop Supermarket')}
-                  </span>
-                  <ChevronSeparator className="w-4 h-4 text-[#C8A96A]" />
-                </a>
+              {/* The six services — a readable row that is also the
+                  anchor path into the services section */}
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm sm:text-base font-medium text-[var(--asa-green)]">
+                {ct('hero.serviceNames')
+                  .split('·')
+                  .map((name) => name.trim())
+                  .filter(Boolean)
+                  .map((name, idx, arr) => (
+                    <span key={name} className="inline-flex items-center gap-2">
+                      <a
+                        href="#services"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToSection('services');
+                        }}
+                        className="hover:text-[var(--asa-gold)] transition-colors"
+                      >
+                        {name}
+                      </a>
+                      {idx < arr.length - 1 && (
+                        <span className="text-[var(--asa-gold)]">·</span>
+                      )}
+                    </span>
+                  ))}
+              </div>
+
+              {/* ONE call to action: request a consultation. It opens the
+                  existing request flow (the order drawer, whose submissions
+                  become 'request' orders for manual follow-up); the
+                  dedicated consultation form page arrives in Phase 4. */}
+              <div className="pt-1">
                 <button
                   type="button"
-                  onClick={() => handleReorderFromLast(true)}
-                  className="px-4 sm:px-5 py-3.5 bg-[#2E5A44]/50 hover:bg-[#2E5A44] text-[#F5F2EB] border border-[#3E7B5E] text-xs uppercase tracking-[0.13em] font-semibold flex items-center gap-2 transition-all cursor-pointer"
+                  onClick={() => setIsOrderDrawerOpen(true)}
+                  className="px-6 sm:px-8 py-4 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-sm uppercase tracking-[0.15em] font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_30px_-8px_rgba(193,154,61,0.55)] cursor-pointer"
                 >
-                  <RotateCcw className="w-4 h-4 text-[#C8A96A]" />
                   <span>
-                    {c('hero.reorderCta', 'تکرار آخرین سفارش', 'Reorder from Last')}
+                    {c('hero.consultCta', 'درخواست مشاوره', 'Request Consultation')}
                   </span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
-            </motion.div>
 
-            {/* Right/Left Focal Card: Fast 60-Second Wrap-Up Box (5 Cols) */}
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.15 }}
-              className="lg:col-span-5 bg-[#151816]/95 backdrop-blur-xl border border-[#C8A96A]/45 p-5 sm:p-7 space-y-5 shadow-2xl"
-            >
-              <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                <div>
-                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#C8A96A] flex items-center gap-1.5 font-semibold">
-                    <Zap className="w-3.5 h-3.5 fill-current" />
-                    {c('hero.expressEyebrow', 'آسایش · سهولت · آرامش', 'Express Order Summary')}
-                  </span>
-                  <h3 className="font-serif text-lg sm:text-xl text-[#F5F2EB] mt-0.5">
-                    {c(
-                      'hero.expressTitle',
-                      'ثبت فوری سفارش در کمتر از ۱ دقیقه',
-                      'Wrap Up & Dispatch in 60 Seconds'
-                    )}
-                  </h3>
-                </div>
-                <span className="font-mono text-[11px] text-[#3E7B5E] bg-[#3E7B5E]/15 px-2.5 py-1 border border-[#3E7B5E]/30">
-                  {c('hero.expressBadge', '۰٪ سود پنهان کالا', '0% Item Markup')}
+              {/* Trust strip */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs sm:text-sm text-[var(--asa-muted)]">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-[var(--asa-green)]" />
+                  {c(
+                    'hero.trustDistricts',
+                    'مناطق ۱ تا ۶ تهران',
+                    'Tehran districts 1–6'
+                  )}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <HeartHandshake className="w-4 h-4 text-[var(--asa-green)]" />
+                  {c(
+                    'hero.trustCompanion',
+                    'همراه انسانی',
+                    'Human companionship'
+                  )}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Camera className="w-4 h-4 text-[var(--asa-green)]" />
+                  {c(
+                    'hero.trustReport',
+                    'گزارش تصویری بعد از هر ملاقات',
+                    'Photo report after every visit'
+                  )}
                 </span>
               </div>
+            </motion.div>
 
-              <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                <div className="bg-[#0D0F0E] border border-white/10 p-2.5 sm:p-3">
-                  <span className="text-[#C8A96A] font-semibold block mb-0.5">
-                    {c('hero.step1Title', '۱. سهولت', '1. Ease')}
-                  </span>
-                  <span className="text-[11px] text-[#9E988E]">
-                    {c('hero.step1Sub', 'کلیکی یا صوتی', 'Click or Voice')}
-                  </span>
-                </div>
-                <div className="bg-[#0D0F0E] border border-white/10 p-2.5 sm:p-3">
-                  <span className="text-[#C8A96A] font-semibold block mb-0.5">
-                    {c('hero.step2Title', '۲. آسایش', '2. Comfort')}
-                  </span>
-                  <span className="text-[11px] text-[#9E988E]">
-                    {c('hero.step2Sub', 'با فاکتور رسمی', 'Store Receipt')}
-                  </span>
-                </div>
-                <div className="bg-[#0D0F0E] border border-white/10 p-2.5 sm:p-3">
-                  <span className="text-[#C8A96A] font-semibold block mb-0.5">
-                    {c('hero.step3Title', '۳. آرامش', '3. Peace')}
-                  </span>
-                  <span className="text-[11px] text-[#9E988E]">
-                    {c('hero.step3Sub', 'گزارش خانواده', 'Family Report')}
-                  </span>
-                </div>
+            {/* Family photo (5 Cols) — AI-generated for ASA (Phase 1):
+                an Iranian family at home in Tehran, mid-life parents and
+                their adult daughter with an ASA companion; warm daylight,
+                no elderly people, per the locked imagery rule. */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, ease: 'easeOut' }}
+              className="lg:col-span-5"
+            >
+              <div className="relative overflow-hidden rounded-md border border-[var(--asa-gold)]/35 shadow-[0_30px_60px_-20px_rgba(22,33,29,0.35)]">
+                <motion.img
+                  initial={{ scale: 1.08 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 8, ease: 'easeOut' }}
+                  src={heroImage}
+                  alt={
+                    isFa
+                      ? 'خانواده‌ای ایرانی در خانه‌ای روشن در تهران، در کنار همراه آسا'
+                      : 'An Iranian family at home in Tehran with their ASA companion'
+                  }
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center aspect-[4/3]"
+                />
               </div>
-
-              <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#9E988E] block">
-                    {isFa
-                      ? `مجموع فعلی (${totalOrderCount.toLocaleString('fa-IR')} مورد)`
-                      : `Current Total (${totalOrderCount} items)`}
-                  </span>
-                  <span className="font-mono text-lg sm:text-xl text-[#C8A96A] font-semibold">
-                    {formatPrice(combinedTotalValue, lang, '', '', currency).amount}
-                  </span>
-                </div>
-                <button
-                  onClick={() => setIsOrderDrawerOpen(true)}
-                  className="px-5 py-3 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.14em] font-semibold transition-all cursor-pointer shadow-[0_0_20px_rgba(200,169,106,0.3)]"
-                >
-                  {c('hero.checkoutCta', 'تکمیل و پرداخت ←', 'Checkout Now →')}
-                </button>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* 4 Quantitative Rigor Cards with Hover Lift & Glow */}
-          <div className="mt-10 sm:mt-12 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <motion.div
-              whileHover={{ y: -5, scale: 1.012 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-              className="luxury-metric-glow bg-[#151816]/80 border border-white/10 p-3.5 sm:p-4 cursor-default"
-            >
-              <span className="font-mono text-lg sm:text-2xl text-[#C8A96A] block mb-0.5">
-                {ct('hero.metricPillarsTitle')}
-              </span>
-              <span className="text-[11px] sm:text-xs text-[#9E988E]">
-                {ct('hero.metricPillarsSub')}
-              </span>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -5, scale: 1.012 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-              className="luxury-metric-glow bg-[#151816]/80 border border-white/10 p-3.5 sm:p-4 cursor-default"
-            >
-              <span className="font-mono text-lg sm:text-2xl text-[#C8A96A] block mb-0.5">
-                {ct('hero.metricReceiptTitle')}
-              </span>
-              <span className="text-[11px] sm:text-xs text-[#9E988E]">
-                {ct('hero.metricReceiptSub')}
-              </span>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -5, scale: 1.012 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-              className="luxury-metric-glow bg-[#151816]/80 border border-white/10 p-3.5 sm:p-4 cursor-default"
-            >
-              <span className="font-mono text-lg sm:text-2xl text-[#C8A96A] block mb-0.5">
-                {ct('hero.metricGatewaysTitle')}
-              </span>
-              <span className="text-[11px] sm:text-xs text-[#9E988E]">
-                {ct('hero.metricGatewaysSub')}
-              </span>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -5, scale: 1.012 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-              className="luxury-metric-glow bg-[#151816]/80 border border-white/10 p-3.5 sm:p-4 cursor-default"
-            >
-              <span className="font-mono text-lg sm:text-2xl text-[#C8A96A] block mb-0.5">
-                {ct('hero.metricReportTitle')}
-              </span>
-              <span className="text-[11px] sm:text-xs text-[#9E988E]">
-                {ct('hero.metricReportSub')}
-              </span>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Main Content Part 1: Redesigned, Streamlined Asa 3-Pillar Service Directory */}
-      <div
-        className={
-          activeTourTarget === 'services'
-            ? 'relative z-[72] bg-[#0D0F0E] ring-2 ring-[#C8A96A] shadow-[0_0_60px_rgba(200,169,106,0.45)] transition-all duration-300'
-            : 'transition-all duration-300'
-        }
-      >
+      <div>
         <ServicesSection
           lang={lang}
           currency={currency}
@@ -1834,13 +1615,7 @@ export default function App() {
       </div>
 
       {/* Main Content Part 2: Streamlined Asa Khoraak & Online Family Supermarket */}
-      <div
-        className={
-          activeTourTarget === 'supermarket'
-            ? 'relative z-[72] bg-[#0D0F0E] ring-2 ring-[#C8A96A] shadow-[0_0_60px_rgba(200,169,106,0.45)] transition-all duration-300'
-            : 'transition-all duration-300'
-        }
-      >
+      <div>
         <SupermarketSection
           lang={lang}
           currency={currency}
@@ -1887,9 +1662,9 @@ export default function App() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Operational Coverage Checker (6 Cols) */}
-          <div className="lg:col-span-6 bg-[#151816] border border-white/10 p-5 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-6 bg-[var(--asa-surface)] border border-white/10 p-5 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#C8A96A] mb-2">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--asa-gold)] mb-2">
                 <MapPin className="w-4 h-4" />
                 <span>
                   {c(
@@ -1899,7 +1674,7 @@ export default function App() {
                   )}
                 </span>
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mb-3">
+              <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-3">
                 {c(
                   'coverage.title',
                   'بررسی سریع محله خانواده (در حال حاضر فعال در تهران)',
@@ -1916,22 +1691,22 @@ export default function App() {
                   'جستجوی محله (مثلاً: زعفرانیه، نیاوران، سعادت‌آباد، ونک)...',
                   'Type a neighborhood (e.g., Zafaranieh, Niavaran, Vanak)...'
                 )}
-                className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder-[#9E988E]/60 outline-none mb-4"
+                className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-4 py-2.5 text-sm text-[var(--asa-ink)] placeholder-[var(--asa-muted)]/60 outline-none mb-4"
               />
 
               {neighborhoodQuery.trim() !== '' && (
-                <div className="mb-4 p-3.5 bg-[#0D0F0E] border border-[#C8A96A]/40 text-xs">
+                <div className="mb-4 p-3.5 bg-[var(--asa-bg)] border border-[var(--asa-gold)]/40 text-xs">
                   {matchedNeighborhoodZone ? (
-                    <div className="flex items-start gap-2 text-[#3E7B5E]">
+                    <div className="flex items-start gap-2 text-[var(--asa-green-mid)]">
                       <Check className="w-4 h-4 shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-[#F5F2EB] font-semibold">
+                        <p className="text-[var(--asa-ink)] font-semibold">
                           {c('coverage.activePrefix', 'تحت پوشش فعال: ', 'Active Coverage: ')}
                           {isFa
                             ? matchedNeighborhoodZone.nameFa
                             : matchedNeighborhoodZone.nameEn}
                         </p>
-                        <p className="text-[#9E988E]">
+                        <p className="text-[var(--asa-muted)]">
                           {isFa
                             ? matchedNeighborhoodZone.responseTimeFa
                             : matchedNeighborhoodZone.responseTimeEn}
@@ -1940,7 +1715,7 @@ export default function App() {
                     </div>
                   ) : (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                      <p className="text-[#C8A96A]">
+                      <p className="text-[var(--asa-gold)]">
                         {c('coverage.expansionPrefix', 'محله «', '"')}
                         {neighborhoodQuery}
                         {c(
@@ -1955,7 +1730,7 @@ export default function App() {
                           setWaitlistDistrictCode(undefined);
                           setIsWaitlistModalOpen(true);
                         }}
-                        className="px-3 py-1.5 bg-[#C8A96A] text-[#0D0F0E] font-bold text-xs whitespace-nowrap cursor-pointer shrink-0"
+                        className="px-3 py-1.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-bold text-xs whitespace-nowrap cursor-pointer shrink-0"
                       >
                         {c(
                           'coverage.waitlistCta',
@@ -1977,14 +1752,14 @@ export default function App() {
                       onClick={() => setSelectedZoneId(zone.id)}
                       className={`p-3 text-start border transition-all cursor-pointer ${
                         active
-                          ? 'bg-[#C8A96A]/15 border-[#C8A96A] text-[#F5F2EB]'
-                          : 'bg-[#0D0F0E] border-white/10 text-[#9E988E] hover:border-white/25'
+                          ? 'bg-[var(--asa-gold)]/15 border-[var(--asa-gold)] text-[var(--asa-ink)]'
+                          : 'bg-[var(--asa-bg)] border-white/10 text-[var(--asa-muted)] hover:border-white/25'
                       }`}
                     >
-                      <p className="text-xs font-semibold text-[#F5F2EB] truncate">
+                      <p className="text-xs font-semibold text-[var(--asa-ink)] truncate">
                         {isFa ? zone.nameFa : zone.nameEn}
                       </p>
-                      <p className="text-[11px] text-[#C8A96A]">
+                      <p className="text-[11px] text-[var(--asa-gold)]">
                         {isFa ? zone.districtFa : zone.districtEn}
                       </p>
                     </button>
@@ -1993,21 +1768,21 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-[#0D0F0E] border border-white/10 p-3.5 text-xs space-y-2.5">
+            <div className="bg-[var(--asa-bg)] border border-white/10 p-3.5 text-xs space-y-2.5">
               <div>
-                <p className="text-[#C8A96A] font-medium mb-1">
+                <p className="text-[var(--asa-gold)] font-medium mb-1">
                   {isFa
                     ? activeTehranZone.responseTimeFa
                     : activeTehranZone.responseTimeEn}
                 </p>
-                <p className="text-[#9E988E] truncate">
+                <p className="text-[var(--asa-muted)] truncate">
                   {isFa
                     ? activeTehranZone.partnerClinicsFa
                     : activeTehranZone.partnerClinicsEn}
                 </p>
               </div>
               <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-                <span className="text-[11px] text-[#9E988E]">
+                <span className="text-[11px] text-[var(--asa-muted)]">
                   {c(
                     'coverage.outsidePrompt',
                     'محله والدین شما خارج از مناطق ۱ تا ۶ است؟',
@@ -2020,7 +1795,7 @@ export default function App() {
                     setWaitlistDistrictCode(undefined);
                     setIsWaitlistModalOpen(true);
                   }}
-                  className="text-[#C8A96A] hover:underline font-semibold text-xs cursor-pointer"
+                  className="text-[var(--asa-gold)] hover:underline font-semibold text-xs cursor-pointer"
                 >
                   {c(
                     'coverage.waitlistCtaLong',
@@ -2033,10 +1808,10 @@ export default function App() {
           </div>
 
           {/* Sample Factual Family Update Showcase (6 Cols) */}
-          <div className="lg:col-span-6 bg-[#151816] border border-[#C8A96A]/35 p-5 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-6 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/35 p-5 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-xs uppercase tracking-[0.18em] text-[#C8A96A] flex items-center gap-1.5">
+                <span className="text-xs uppercase tracking-[0.18em] text-[var(--asa-gold)] flex items-center gap-1.5">
                   <FileCheck2 className="w-4 h-4" />
                   <span>
                     {c(
@@ -2046,12 +1821,12 @@ export default function App() {
                     )}
                   </span>
                 </span>
-                <span className="font-mono text-[11px] text-[#3E7B5E] bg-[#3E7B5E]/15 px-2.5 py-0.5 border border-[#3E7B5E]/30">
+                <span className="font-mono text-[11px] text-[var(--asa-green-mid)] bg-[var(--asa-green-mid)]/15 px-2.5 py-0.5 border border-[var(--asa-green-mid)]/30">
                   {c('familyUpdate.badge', 'پس از هر خدمت', 'After Every Visit')}
                 </span>
               </div>
 
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mb-4">
+              <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-4">
                 {c(
                   'familyUpdate.title',
                   'گزارش مستند به همراه تصویر فاکتور رسمی',
@@ -2059,9 +1834,9 @@ export default function App() {
                 )}
               </h3>
 
-              <div className="bg-[#0D0F0E] border border-white/15 p-4 space-y-3 text-xs">
+              <div className="bg-[var(--asa-bg)] border border-white/15 p-4 space-y-3 text-xs">
                 <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <span className="text-[#C8A96A] font-mono">
+                  <span className="text-[var(--asa-gold)] font-mono">
                     REF: ASA-849201 ·{' '}
                     {c(
                       'familyUpdate.sampleFamily',
@@ -2069,31 +1844,31 @@ export default function App() {
                       'Sample family (Zafaranieh)'
                     )}
                   </span>
-                  <span className="text-[11px] text-[#3E7B5E]">
+                  <span className="text-[11px] text-[var(--asa-green-mid)]">
                     {c('familyUpdate.verified', 'تاییدشده', 'Verified')}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 text-[11px]">
-                  <div className="bg-[#151816] p-2.5 border border-white/5">
-                    <span className="text-[#9E988E] block">
+                  <div className="bg-[var(--asa-surface)] p-2.5 border border-white/5">
+                    <span className="text-[var(--asa-muted)] block">
                       {c('familyUpdate.visitTimeLabel', 'ساعت حضور:', 'Visit Time:')}
                     </span>
-                    <span className="font-mono text-[#F5F2EB]">
+                    <span className="font-mono text-[var(--asa-ink)]">
                       14:10 – 16:05 IRST
                     </span>
                   </div>
-                  <div className="bg-[#151816] p-2.5 border border-white/5">
-                    <span className="text-[#9E988E] block">
+                  <div className="bg-[var(--asa-surface)] p-2.5 border border-white/5">
+                    <span className="text-[var(--asa-muted)] block">
                       {c('familyUpdate.receiptLabel', 'فاکتور رسمی فروشگاه:', 'Store Receipt:')}
                     </span>
-                    <span className="font-mono text-[#C8A96A]">
+                    <span className="font-mono text-[var(--asa-gold)]">
                       {c('familyUpdate.receiptValue', 'پیوست شده (۱۰۰٪ منطبق)', 'Attached (100% Match)')}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-[#F5F2EB]/85 leading-relaxed">
+                <p className="text-[var(--asa-ink)]/85 leading-relaxed">
                   {c(
                     'familyUpdate.body',
                     'تمامی اقلام میوه دست‌چین، لبنیات و بسته‌های کم‌نمک «آسا خوراک» در یخچال چیده شد و برگه نوبت کلینیک چشم‌پزشکی روز سه‌شنبه تحویل گردید.',
@@ -2104,7 +1879,7 @@ export default function App() {
             </div>
 
             <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-              <span className="text-[#9E988E]">
+              <span className="text-[var(--asa-muted)]">
                 {c(
                   'familyUpdate.channels',
                   'ارسال از طریق پنل، واتساپ و ایمیل',
@@ -2113,7 +1888,7 @@ export default function App() {
               </span>
               <button
                 onClick={() => setIsTrackingModalOpen(true)}
-                className="text-[#C8A96A] hover:underline font-medium cursor-pointer"
+                className="text-[var(--asa-gold)] hover:underline font-medium cursor-pointer"
               >
                 {c('familyUpdate.trackerCta', 'مشاهده رهگیری زنده ←', 'Open Live Tracker →')}
               </button>
@@ -2123,12 +1898,12 @@ export default function App() {
 
         {/* Social Proof: Verified Diaspora Testimonials */}
         <div className="border-t border-white/10 pt-14 sm:pt-16">
-          <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mb-8 flex items-center gap-2.5">
-            <Quote className="w-5 h-5 text-[#C8A96A]" />
+          <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-8 flex items-center gap-2.5">
+            <Quote className="w-5 h-5 text-[var(--asa-gold)]" />
             <span>
               {c(
                 'testimonials.title',
-                'تجربه خانواده‌ها با آسا (آسایش · سهولت · آرامش)',
+                'تجربه خانواده‌ها با آسا',
                 'What Families Say About ASA'
               )}
             </span>
@@ -2142,21 +1917,21 @@ export default function App() {
               return (
               <blockquote
                 key={idx}
-                className="bg-[#151816] border border-[#C8A96A]/30 p-5 sm:p-6 flex flex-col justify-between"
+                className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/30 p-5 sm:p-6 flex flex-col justify-between"
               >
-                <p className="font-serif text-sm sm:text-base text-[#F5F2EB]/90 leading-relaxed mb-4">
+                <p className="font-serif text-sm sm:text-base text-[var(--asa-ink)]/90 leading-relaxed mb-4">
                   {isFa ? quote : `“${quote}”`}
                 </p>
                 <footer className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
                   <div>
-                    <strong className="text-[#C8A96A] block">
+                    <strong className="text-[var(--asa-gold)] block">
                       {author}
                     </strong>
-                    <span className="text-[#9E988E]">
+                    <span className="text-[var(--asa-muted)]">
                       {role}
                     </span>
                   </div>
-                  <ShieldCheck className="w-4 h-4 text-[#3E7B5E]" />
+                  <ShieldCheck className="w-4 h-4 text-[var(--asa-green-mid)]" />
                 </footer>
               </blockquote>
               );
@@ -2166,8 +1941,8 @@ export default function App() {
 
         {/* Concise FAQs */}
         <div className="border-t border-white/10 pt-14 sm:pt-16">
-          <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mb-6 flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-[#C8A96A]" />
+          <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-6 flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-[var(--asa-gold)]" />
             <span>{c('faq.title', 'پرسش‌های متداول', 'Frequently Asked Questions')}</span>
           </h3>
 
@@ -2179,25 +1954,25 @@ export default function App() {
               return (
                 <div
                   key={idx}
-                  className={`bg-[#151816] border transition-colors ${
-                    isOpen ? 'border-[#C8A96A]/60' : 'border-white/10'
+                  className={`bg-[var(--asa-surface)] border transition-colors ${
+                    isOpen ? 'border-[var(--asa-gold)]/60' : 'border-white/10'
                   }`}
                 >
                   <button
                     onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
                     className="w-full p-4 text-start flex items-center justify-between gap-4 cursor-pointer"
                   >
-                    <span className="font-serif text-base sm:text-lg text-[#F5F2EB]">
+                    <span className="font-serif text-base sm:text-lg text-[var(--asa-ink)]">
                       {question}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#C8A96A] shrink-0 transition-transform ${
+                      className={`w-4 h-4 text-[var(--asa-gold)] shrink-0 transition-transform ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-4 pb-4 pt-1 text-xs text-[#9E988E] leading-relaxed border-t border-white/5">
+                    <div className="px-4 pb-4 pt-1 text-xs text-[var(--asa-muted)] leading-relaxed border-t border-white/5">
                       {answer}
                     </div>
                   )}
@@ -2209,31 +1984,27 @@ export default function App() {
       </section>
 
       {/* Footer — Brand Identity without Tehran beside Logo */}
-      <footer className="bg-[#090B0A] border-t border-white/10 py-12 px-4 sm:px-8 lg:px-14">
+      <footer className="bg-[var(--asa-bg-deep)] border-t border-white/10 py-12 px-4 sm:px-8 lg:px-14">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <img
               src={asaBrandLogo}
               alt="Asa Brand Crest"
               referrerPolicy="no-referrer"
-              className="w-12 h-12 object-cover border border-[#C8A96A]/45 shrink-0"
+              className="w-12 h-12 object-cover border border-[var(--asa-gold)]/45 shrink-0"
             />
             <div>
-              <span className="font-serif text-lg sm:text-xl tracking-[0.12em] text-[#F5F2EB] block">
-                {`${c('brand.name', siteConfig.brandNameFa, siteConfig.brandNameEn)} · ${c(
-                  'brand.motto',
-                  siteConfig.brandMottoFa,
-                  siteConfig.brandMottoEn
-                )}`}
+              <span className="font-serif text-lg sm:text-xl tracking-[0.12em] text-[var(--asa-ink)] block">
+                {c('brand.name', siteConfig.brandNameFa, siteConfig.brandNameEn)}
               </span>
-              <p className="text-xs text-[#9E988E]">
+              <p className="text-xs text-[var(--asa-muted)]">
                 {isFa
-                  ? `آسا همراه · آسا خوراک · آسا پزشک (${c(
+                  ? `آسا همراه · آسا غذا · آسا سلامت · آسا نشاط · آسا خانه · آسا گزارش (${c(
                       'brand.coverageNote',
                       siteConfig.operationalCityNoteFa,
                       siteConfig.operationalCityNoteEn
                     )})`
-                  : `Asa Hamrah · Asa Khoraak · Asa Pezeshk (${c(
+                  : `Asa Hamrah · Asa Ghaza · Asa Salamat · Asa Neshat · Asa Khaneh · Asa Gozaresh (${c(
                       'brand.coverageNote',
                       siteConfig.operationalCityNoteFa,
                       siteConfig.operationalCityNoteEn
@@ -2242,32 +2013,32 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-[#9E988E]">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--asa-muted)]">
             <button
               type="button"
               onClick={() => setIsAdminOpen(true)}
-              className="hover:text-[#C8A96A] transition-colors cursor-pointer flex items-center gap-1.5"
+              className="hover:text-[var(--asa-gold)] transition-colors cursor-pointer flex items-center gap-1.5"
             >
-              <Settings className="w-3.5 h-3.5 text-[#C8A96A]" />
+              <Settings className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
               <span>{isFa ? 'پنل مدیریت سایت' : 'Admin Dashboard'}</span>
             </button>
             <button
               type="button"
               onClick={() => handleReorderFromLast(true)}
-              className="hover:text-[#C8A96A] transition-colors cursor-pointer flex items-center gap-1.5"
+              className="hover:text-[var(--asa-gold)] transition-colors cursor-pointer flex items-center gap-1.5"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-[#C8A96A]" />
+              <RotateCcw className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
               <span>{isFa ? 'تکرار آخرین سفارش' : 'Reorder from Last'}</span>
             </button>
             <button
               onClick={() => setIsTrackingModalOpen(true)}
-              className="hover:text-[#C8A96A] transition-colors cursor-pointer"
+              className="hover:text-[var(--asa-gold)] transition-colors cursor-pointer"
             >
               {isFa ? 'رهگیری زنده سفارش' : 'Live Order Tracker'}
             </button>
             <button
               onClick={() => setIsOrderDrawerOpen(true)}
-              className="text-[#C8A96A] hover:underline cursor-pointer flex items-center gap-1.5 font-semibold"
+              className="text-[var(--asa-gold)] hover:underline cursor-pointer flex items-center gap-1.5 font-semibold"
             >
               <Mic className="w-3.5 h-3.5" />
               <span>
@@ -2287,11 +2058,11 @@ export default function App() {
       </footer>
 
       {/* Mobile Sticky Bottom Quick-Action Bar (For Phone Screens) */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0D0F0E]/96 backdrop-blur-xl border-t border-[#C8A96A]/35 px-3 py-2 flex items-center justify-between gap-2">
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--asa-bg)]/96 backdrop-blur-xl border-t border-[var(--asa-gold)]/35 px-3 py-2 flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => handleReorderFromLast(true)}
-          className="px-2.5 py-2 bg-[#151816] border border-[#C8A96A]/45 text-[#C8A96A] text-[11px] flex items-center gap-1 shrink-0"
+          className="px-2.5 py-2 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 text-[var(--asa-gold)] text-[11px] flex items-center gap-1 shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>{isFa ? 'تکرار سفارش' : 'Reorder'}</span>
@@ -2300,16 +2071,16 @@ export default function App() {
         <button
           type="button"
           onClick={() => setIsAdminOpen(true)}
-          className="px-2.5 py-2 bg-[#151816] border border-white/15 text-[#9E988E] text-[11px] flex items-center gap-1 shrink-0"
+          className="px-2.5 py-2 bg-[var(--asa-surface)] border border-white/15 text-[var(--asa-muted)] text-[11px] flex items-center gap-1 shrink-0"
         >
-          <Settings className="w-3.5 h-3.5 text-[#C8A96A]" />
+          <Settings className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           <span>{isFa ? 'مدیریت' : 'Admin'}</span>
         </button>
 
         <button
           type="button"
           onClick={() => setIsOrderDrawerOpen(true)}
-          className="flex-1 py-2 px-3 bg-[#C8A96A] text-[#0D0F0E] text-xs font-semibold flex items-center justify-center gap-1.5"
+          className="flex-1 py-2 px-3 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs font-semibold flex items-center justify-center gap-1.5"
         >
           <ShoppingBag className="w-3.5 h-3.5" />
           <span>
@@ -2431,8 +2202,10 @@ export default function App() {
         }
       />
 
-      {/* Floating Concierge Chat & Direct Tehran Coordinator Desk */}
-      <ConciergeChatWidget
+      {/* Floating Concierge Chat & Direct Tehran Coordinator Desk —
+          mounted only once revealed (20s or scroll to services, Phase 1) */}
+      {isChatVisible && (
+        <ConciergeChatWidget
         lang={lang}
         messages={conciergeMessages}
         onSendMessage={(msg) =>
@@ -2446,8 +2219,9 @@ export default function App() {
             },
           ])
         }
-        onOpenAdminInbox={() => setIsAdminOpen(true)}
-      />
+          onOpenAdminInbox={() => setIsAdminOpen(true)}
+        />
+      )}
     </div>
   );
 }

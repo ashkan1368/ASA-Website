@@ -116,15 +116,15 @@ export const CompanionFieldView: React.FC<CompanionFieldViewProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[92] bg-[#0D0F0E] text-[#F5F2EB] overflow-y-auto">
+    <div className="fixed inset-0 z-[92] bg-[var(--asa-bg)] text-[var(--asa-ink)] overflow-y-auto">
       <div className="mx-auto w-full max-w-xl px-3 pb-10 sm:px-4">
         {/* Header */}
-        <div className="sticky top-0 z-10 -mx-3 px-3 sm:-mx-4 sm:px-4 bg-[#0D0F0E]/95 backdrop-blur border-b border-[#C8A96A]/25 py-3 flex items-center justify-between gap-2">
+        <div className="sticky top-0 z-10 -mx-3 px-3 sm:-mx-4 sm:px-4 bg-[var(--asa-bg)]/95 backdrop-blur border-b border-[var(--asa-gold)]/25 py-3 flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-[#F5F2EB]">
+            <h2 className="text-base font-bold text-[var(--asa-ink)]">
               {t('field.title')}
             </h2>
-            <p className="text-[11px] text-[#9E988E]">
+            <p className="text-[11px] text-[var(--asa-muted)]">
               {t('field.subtitle')}
               {companion ? ` · ${companion.full_name}` : ''}
             </p>
@@ -133,7 +133,7 @@ export const CompanionFieldView: React.FC<CompanionFieldViewProps> = ({
             <button
               type="button"
               onClick={() => void load()}
-              className="p-2 border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] transition-colors cursor-pointer"
+              className="p-2 border border-white/15 hover:border-[var(--asa-gold)] text-[var(--asa-muted)] hover:text-[var(--asa-ink)] transition-colors cursor-pointer"
               aria-label={t('field.retry')}
             >
               <RefreshCw
@@ -143,7 +143,7 @@ export const CompanionFieldView: React.FC<CompanionFieldViewProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 border border-white/15 hover:border-[#C8A96A] text-[#9E988E] hover:text-[#F5F2EB] transition-colors cursor-pointer"
+              className="p-2 border border-white/15 hover:border-[var(--asa-gold)] text-[var(--asa-muted)] hover:text-[var(--asa-ink)] transition-colors cursor-pointer"
               aria-label={t('field.close')}
             >
               <X className="w-4 h-4" />
@@ -153,7 +153,7 @@ export const CompanionFieldView: React.FC<CompanionFieldViewProps> = ({
 
         {/* Body states */}
         {loading && visits.length === 0 ? (
-          <p className="py-10 text-center text-sm text-[#9E988E]">
+          <p className="py-10 text-center text-sm text-[var(--asa-muted)]">
             {t('field.loading')}
           </p>
         ) : loadError ? (
@@ -163,21 +163,21 @@ export const CompanionFieldView: React.FC<CompanionFieldViewProps> = ({
             <button
               type="button"
               onClick={() => void load()}
-              className="mt-3 px-4 py-2 bg-[#C8A96A] text-[#0D0F0E] text-sm font-semibold cursor-pointer"
+              className="mt-3 px-4 py-2 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-sm font-semibold cursor-pointer"
             >
               {t('field.retry')}
             </button>
           </div>
         ) : !signedIn ? (
-          <p className="py-10 text-center text-sm text-[#9E988E]">
+          <p className="py-10 text-center text-sm text-[var(--asa-muted)]">
             {t('field.signInRequired')}
           </p>
         ) : !companion ? (
-          <p className="py-10 text-center text-sm text-[#9E988E]">
+          <p className="py-10 text-center text-sm text-[var(--asa-muted)]">
             {t('field.noCompanionRow')}
           </p>
         ) : visits.length === 0 ? (
-          <p className="py-10 text-center text-sm text-[#9E988E]">
+          <p className="py-10 text-center text-sm text-[var(--asa-muted)]">
             {t('field.noVisitsToday')}
           </p>
         ) : (
@@ -247,14 +247,14 @@ const VisitCard: React.FC<{
     : [];
 
   return (
-    <article className="border border-[#C8A96A]/30 bg-[#151816] p-4 space-y-3">
+    <article className="border border-[var(--asa-gold)]/30 bg-[var(--asa-surface)] p-4 space-y-3">
       {/* Visit head */}
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="font-bold text-[#F5F2EB]">
+          <p className="font-bold text-[var(--asa-ink)]">
             {visit.recipient?.full_name ?? '—'}
           </p>
-          <p className="text-[11px] text-[#9E988E]">
+          <p className="text-[11px] text-[var(--asa-muted)]">
             {visit.order?.service_id
               ? t(SERVICE_KEY[visit.order.service_id] ?? 'field.title')
               : ''}
@@ -262,14 +262,14 @@ const VisitCard: React.FC<{
             {t('field.referenceLabel')}: {visit.order?.reference_code ?? '—'}
           </p>
         </div>
-        <span className="shrink-0 px-2 py-0.5 text-[11px] font-semibold border border-[#3E7B5E]/70 text-[#8FE3B8]">
+        <span className="shrink-0 px-2 py-0.5 text-[11px] font-semibold border border-[var(--asa-green-mid)]/70 text-[var(--asa-green-bright)]">
           {t(STATUS_KEY[visit.status])}
         </span>
       </div>
 
-      <div className="space-y-1 text-xs text-[#CFC9BC]">
+      <div className="space-y-1 text-xs text-[var(--asa-ink-soft)]">
         <p className="flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-[#C8A96A]" />
+          <Clock className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           <span>{timeLabel}</span>
           {visit.order?.delivery_window ? (
             <span>· {visit.order.delivery_window}</span>
@@ -277,7 +277,7 @@ const VisitCard: React.FC<{
         </p>
         {visit.recipient?.residence_address ? (
           <p className="flex items-start gap-1.5">
-            <MapPin className="w-3.5 h-3.5 mt-0.5 text-[#C8A96A]" />
+            <MapPin className="w-3.5 h-3.5 mt-0.5 text-[var(--asa-gold)]" />
             <span>
               {visit.recipient.residence_address}
               {visit.recipient.tehran_district
@@ -289,7 +289,7 @@ const VisitCard: React.FC<{
           </p>
         ) : null}
         {visit.order?.special_instructions ? (
-          <p className="border-s-2 border-[#C8A96A]/60 ps-2 text-[#9E988E]">
+          <p className="border-s-2 border-[var(--asa-gold)]/60 ps-2 text-[var(--asa-muted)]">
             {visit.order.special_instructions}
           </p>
         ) : null}
@@ -301,7 +301,7 @@ const VisitCard: React.FC<{
           type="button"
           disabled={busy}
           onClick={() => void changeStatus('in_progress')}
-          className="w-full py-2.5 bg-[#0E5E46] hover:bg-[#35B489] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+          className="w-full py-2.5 bg-[var(--asa-green)] hover:bg-[var(--asa-green)] text-[#FFFFFF] font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
         >
           <Play className="w-4 h-4" />
           {t('field.startVisit')}
@@ -312,7 +312,7 @@ const VisitCard: React.FC<{
           type="button"
           disabled={busy}
           onClick={() => void changeStatus('done')}
-          className="w-full py-2.5 bg-[#C8A96A] hover:bg-[#C19A3D] text-[#0D0F0E] font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+          className="w-full py-2.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
         >
           <CheckCircle2 className="w-4 h-4" />
           {t('field.finishVisit')}
@@ -324,28 +324,28 @@ const VisitCard: React.FC<{
 
       {/* Task / pick list */}
       <div>
-        <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#F5F2EB]">
-          <ClipboardList className="w-4 h-4 text-[#C8A96A]" />
+        <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[var(--asa-ink)]">
+          <ClipboardList className="w-4 h-4 text-[var(--asa-gold)]" />
           {t('field.tasksTitle')}
         </h3>
         {visit.items.length === 0 ? (
-          <p className="mt-1 text-xs text-[#9E988E]">{t('field.noItems')}</p>
+          <p className="mt-1 text-xs text-[var(--asa-muted)]">{t('field.noItems')}</p>
         ) : (
           <ul className="mt-2 space-y-1.5">
             {visit.items.map((item) => (
               <li
                 key={item.id}
-                className="border border-white/10 bg-[#0D0F0E] px-2.5 py-2 text-xs"
+                className="border border-white/10 bg-[var(--asa-bg)] px-2.5 py-2 text-xs"
               >
-                <span className="text-[#F5F2EB]">{item.item_name}</span>
-                <span className="text-[#9E988E]">
+                <span className="text-[var(--asa-ink)]">{item.item_name}</span>
+                <span className="text-[var(--asa-muted)]">
                   {' · '}
                   {t('field.qtyLabel', { qty: item.quantity })}
                   {' · '}
                   {t(SUB_KEY[item.substitution_rule])}
                 </span>
                 {item.item_note ? (
-                  <span className="block text-[#9E988E]">{item.item_note}</span>
+                  <span className="block text-[var(--asa-muted)]">{item.item_note}</span>
                 ) : null}
               </li>
             ))}
@@ -356,15 +356,15 @@ const VisitCard: React.FC<{
       {/* Care notes (read-only) */}
       {careRows.length > 0 && (
         <div>
-          <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#F5F2EB]">
-            <NotebookText className="w-4 h-4 text-[#C8A96A]" />
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[var(--asa-ink)]">
+            <NotebookText className="w-4 h-4 text-[var(--asa-gold)]" />
             {t('field.careNotesTitle')}
           </h3>
           <dl className="mt-2 space-y-1 text-xs">
             {careRows.map((row) => (
               <div key={row.label} className="flex gap-2">
-                <dt className="shrink-0 text-[#9E988E]">{row.label}:</dt>
-                <dd className="text-[#F5F2EB]">{row.value}</dd>
+                <dt className="shrink-0 text-[var(--asa-muted)]">{row.label}:</dt>
+                <dd className="text-[var(--asa-ink)]">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -382,7 +382,7 @@ const VisitCard: React.FC<{
 
       {/* Report */}
       {visit.hasReport ? (
-        <p className="flex items-center gap-1.5 text-xs text-[#8FE3B8]">
+        <p className="flex items-center gap-1.5 text-xs text-[var(--asa-green-bright)]">
           <FileText className="w-4 h-4" />
           {t('field.reportExisting')}
         </p>
@@ -440,14 +440,14 @@ const ReceiptUploader: React.FC<{
   };
 
   return (
-    <div className="border border-white/10 bg-[#0D0F0E] p-3 space-y-2">
-      <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#F5F2EB]">
-        <ReceiptText className="w-4 h-4 text-[#C8A96A]" />
+    <div className="border border-white/10 bg-[var(--asa-bg)] p-3 space-y-2">
+      <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[var(--asa-ink)]">
+        <ReceiptText className="w-4 h-4 text-[var(--asa-gold)]" />
         {t('field.receiptTitle')}
       </h3>
-      <p className="text-[11px] text-[#9E988E]">{t('field.receiptHint')}</p>
+      <p className="text-[11px] text-[var(--asa-muted)]">{t('field.receiptHint')}</p>
       {existingCount > 0 && (
-        <p className="text-[11px] text-[#8FE3B8]">
+        <p className="text-[11px] text-[var(--asa-green-bright)]">
           {t('field.receiptExisting', { count: existingCount })}
         </p>
       )}
@@ -462,30 +462,30 @@ const ReceiptUploader: React.FC<{
       <button
         type="button"
         onClick={() => fileRef.current?.click()}
-        className="w-full py-2 border border-[#C8A96A]/50 text-[#C8A96A] text-sm flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full py-2 border border-[var(--asa-gold)]/50 text-[var(--asa-gold)] text-sm flex items-center justify-center gap-2 cursor-pointer"
       >
         <Camera className="w-4 h-4" />
         {file ? t('field.photoSelected', { name: file.name }) : t('field.choosePhoto')}
       </button>
-      <label className="block text-[11px] text-[#9E988E]">
+      <label className="block text-[11px] text-[var(--asa-muted)]">
         {t('field.receiptTotalLabel')}
         <input
           type="text"
           inputMode="numeric"
           value={total}
           onChange={(e) => setTotal(e.target.value)}
-          className="mt-1 w-full bg-[#151816] border border-white/15 px-2 py-2 text-sm text-[#F5F2EB]"
+          className="mt-1 w-full bg-[var(--asa-surface)] border border-white/15 px-2 py-2 text-sm text-[var(--asa-ink)]"
         />
       </label>
       <button
         type="button"
         disabled={!file || busy}
         onClick={() => void upload()}
-        className="w-full py-2.5 bg-[#0E5E46] hover:bg-[#35B489] text-white text-sm font-semibold cursor-pointer disabled:opacity-40"
+        className="w-full py-2.5 bg-[var(--asa-green)] hover:bg-[var(--asa-green)] text-[#FFFFFF] text-sm font-semibold cursor-pointer disabled:opacity-40"
       >
         {t('field.receiptUpload')}
       </button>
-      {message && <p className="text-xs text-[#8FE3B8]">{message}</p>}
+      {message && <p className="text-xs text-[var(--asa-green-bright)]">{message}</p>}
       {error && <p className="text-xs text-red-300">{error}</p>}
     </div>
   );
@@ -537,12 +537,12 @@ const ReportForm: React.FC<{
   };
 
   return (
-    <div className="border border-white/10 bg-[#0D0F0E] p-3 space-y-2">
-      <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#F5F2EB]">
-        <FileText className="w-4 h-4 text-[#C8A96A]" />
+    <div className="border border-white/10 bg-[var(--asa-bg)] p-3 space-y-2">
+      <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[var(--asa-ink)]">
+        <FileText className="w-4 h-4 text-[var(--asa-gold)]" />
         {t('field.reportTitle')}
       </h3>
-      <p className="text-[11px] text-[#9E988E]">{t('field.reportHint')}</p>
+      <p className="text-[11px] text-[var(--asa-muted)]">{t('field.reportHint')}</p>
 
       {isKhoraak && (
         <div className="space-y-1.5 text-sm">
@@ -551,7 +551,7 @@ const ReportForm: React.FC<{
               type="checkbox"
               checked={delivered}
               onChange={(e) => setDelivered(e.target.checked)}
-              className="w-4 h-4 accent-[#0E5E46]"
+              className="w-4 h-4 accent-[var(--asa-green)]"
             />
             <span>{t('field.deliveredToggle')}</span>
           </label>
@@ -560,31 +560,31 @@ const ReportForm: React.FC<{
               type="checkbox"
               checked={putAway}
               onChange={(e) => setPutAway(e.target.checked)}
-              className="w-4 h-4 accent-[#0E5E46]"
+              className="w-4 h-4 accent-[var(--asa-green)]"
             />
             <span>{t('field.putAwayToggle')}</span>
           </label>
         </div>
       )}
 
-      <label className="block text-[11px] text-[#9E988E]">
+      <label className="block text-[11px] text-[var(--asa-muted)]">
         {t('field.reportBodyFaLabel')}
         <textarea
           dir="rtl"
           rows={3}
           value={bodyFa}
           onChange={(e) => setBodyFa(e.target.value)}
-          className="mt-1 w-full bg-[#151816] border border-white/15 px-2 py-2 text-sm text-[#F5F2EB]"
+          className="mt-1 w-full bg-[var(--asa-surface)] border border-white/15 px-2 py-2 text-sm text-[var(--asa-ink)]"
         />
       </label>
-      <label className="block text-[11px] text-[#9E988E]">
+      <label className="block text-[11px] text-[var(--asa-muted)]">
         {t('field.reportBodyEnLabel')}
         <textarea
           dir="ltr"
           rows={2}
           value={bodyEn}
           onChange={(e) => setBodyEn(e.target.value)}
-          className="mt-1 w-full bg-[#151816] border border-white/15 px-2 py-2 text-sm text-[#F5F2EB]"
+          className="mt-1 w-full bg-[var(--asa-surface)] border border-white/15 px-2 py-2 text-sm text-[var(--asa-ink)]"
         />
       </label>
 
@@ -599,7 +599,7 @@ const ReportForm: React.FC<{
       <button
         type="button"
         onClick={() => fileRef.current?.click()}
-        className="w-full py-2 border border-[#C8A96A]/50 text-[#C8A96A] text-sm flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full py-2 border border-[var(--asa-gold)]/50 text-[var(--asa-gold)] text-sm flex items-center justify-center gap-2 cursor-pointer"
       >
         <Camera className="w-4 h-4" />
         {photo
@@ -611,11 +611,11 @@ const ReportForm: React.FC<{
         type="button"
         disabled={busy}
         onClick={() => void submit()}
-        className="w-full py-2.5 bg-[#0E5E46] hover:bg-[#35B489] text-white text-sm font-semibold cursor-pointer disabled:opacity-40"
+        className="w-full py-2.5 bg-[var(--asa-green)] hover:bg-[var(--asa-green)] text-[#FFFFFF] text-sm font-semibold cursor-pointer disabled:opacity-40"
       >
         {t('field.reportSubmit')}
       </button>
-      {message && <p className="text-xs text-[#8FE3B8]">{message}</p>}
+      {message && <p className="text-xs text-[var(--asa-green-bright)]">{message}</p>}
       {error && <p className="text-xs text-red-300">{error}</p>}
     </div>
   );

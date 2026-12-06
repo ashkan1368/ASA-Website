@@ -285,7 +285,7 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
   }, [isActiveVideo, isPlaying, monologues.length]);
 
   return (
-    <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#0D0F0E] border-b border-white/10 select-none">
+    <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[var(--asa-bg)] border-b border-white/10 select-none">
       {!isActiveVideo ? (
         /* Stylized / Blurred Poster Placeholder State until Video Is Activated */
         <div className="relative w-full h-full group/poster">
@@ -299,18 +299,18 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
           />
 
           {/* Centered Framed Portrait Preview + Stylized Film Vignette */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F0E] via-[#0D0F0E]/55 to-black/50" />
-          <div className="absolute inset-3 border border-[#C8A96A]/25 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--asa-bg)] via-[var(--asa-bg)]/55 to-black/50" />
+          <div className="absolute inset-3 border border-[var(--asa-gold)]/25 pointer-events-none" />
 
           {/* Top Placeholder Status Strip */}
           <div className="absolute top-5 left-5 right-5 flex items-center justify-between z-10">
-            <span className="bg-[#0D0F0E]/90 backdrop-blur-md border border-[#C8A96A]/40 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[#C8A96A] flex items-center gap-1.5 font-medium">
+            <span className="bg-[var(--asa-bg)]/90 backdrop-blur-md border border-[var(--asa-gold)]/40 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[var(--asa-gold)] flex items-center gap-1.5 font-medium">
               <Video className="w-3 h-3" />
               <span>
                 {isFa ? 'پوستر ویدیوی معرفی همراه' : 'Video Intro Poster Placeholder'}
               </span>
             </span>
-            <span className="font-mono text-xs text-[#F5F2EB] bg-[#0D0F0E]/90 px-2.5 py-1 border border-white/15">
+            <span className="font-mono text-xs text-[var(--asa-ink)] bg-[var(--asa-bg)]/90 px-2.5 py-1 border border-white/15">
               {isFa ? member.videoDurationFa : member.videoDuration}
             </span>
           </div>
@@ -324,21 +324,21 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
                   ? `پخش ویدیوی معرفی ${member.nameFa}`
                   : `Play video introduction for ${member.name}`
               }
-              className="w-16 h-16 rounded-full bg-[#0D0F0E]/85 backdrop-blur-md border-2 border-[#C8A96A] text-[#C8A96A] flex items-center justify-center hover:scale-110 hover:bg-[#C8A96A] hover:text-[#0D0F0E] transition-all duration-300 shadow-[0_0_35px_rgba(200,169,106,0.45)] cursor-pointer mb-3"
+              className="w-16 h-16 rounded-full bg-[var(--asa-bg)]/85 backdrop-blur-md border-2 border-[var(--asa-gold)] text-[var(--asa-gold)] flex items-center justify-center hover:scale-110 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] transition-all duration-300 shadow-[0_0_35px_rgba(200,169,106,0.45)] cursor-pointer mb-3"
             >
               <Play className="w-6 h-6 fill-current" />
             </button>
-            <span className="text-xs uppercase tracking-[0.16em] text-[#F5F2EB] font-semibold bg-[#0D0F0E]/80 px-3.5 py-1 border border-white/10">
+            <span className="text-xs uppercase tracking-[0.16em] text-[var(--asa-ink)] font-semibold bg-[var(--asa-bg)]/80 px-3.5 py-1 border border-white/10">
               {isFa ? 'کلیک برای پخش ویدیوی معرفی شخصی' : 'Click to Load & Play Personal Video'}
             </span>
           </div>
 
           {/* Bottom Quote Preview on Poster */}
-          <div className="absolute bottom-4 left-5 right-5 z-10 flex items-center justify-between text-[11px] text-[#9E988E]">
-            <span className="truncate text-[#C8A96A]">
+          <div className="absolute bottom-4 left-5 right-5 z-10 flex items-center justify-between text-[11px] text-[var(--asa-muted)]">
+            <span className="truncate text-[var(--asa-gold)]">
               {isFa ? member.divisionFa : member.division}
             </span>
-            <span className="font-mono text-[#F5F2EB]/80 shrink-0 ms-2">
+            <span className="font-mono text-[var(--asa-ink)]/80 shrink-0 ms-2">
               {isFa ? 'کیفیت استودیویی HD' : 'HD Studio Stream'}
             </span>
           </div>
@@ -361,22 +361,22 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F0E] via-[#0D0F0E]/45 to-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--asa-bg)] via-[var(--asa-bg)]/45 to-black/40" />
 
           {/* Top Active Video Bar */}
           <div className="relative z-10 p-4 flex items-center justify-between">
-            <div className="flex items-center gap-2 bg-[#0D0F0E]/85 backdrop-blur-md border border-[#C8A96A]/40 px-3 py-1">
+            <div className="flex items-center gap-2 bg-[var(--asa-bg)]/85 backdrop-blur-md border border-[var(--asa-gold)]/40 px-3 py-1">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  isPlaying ? 'bg-[#3E7B5E] animate-ping' : 'bg-[#C8A96A]'
+                  isPlaying ? 'bg-[var(--asa-green-mid)] animate-ping' : 'bg-[var(--asa-gold)]'
                 }`}
               />
-              <span className="text-[10px] uppercase tracking-[0.15em] text-[#F5F2EB] font-medium">
+              <span className="text-[10px] uppercase tracking-[0.15em] text-[var(--asa-ink)] font-medium">
                 {isFa ? 'در حال پخش معرفی' : 'Playing Steward Intro'}
               </span>
             </div>
 
-            <div className="flex items-center gap-2 bg-[#0D0F0E]/85 backdrop-blur-md border border-white/15 px-2.5 py-1">
+            <div className="flex items-center gap-2 bg-[var(--asa-bg)]/85 backdrop-blur-md border border-white/15 px-2.5 py-1">
               {/* Animated Audio Bars */}
               <div className="flex items-end gap-0.5 h-3">
                 {[0, 1, 2, 3].map((bar) => (
@@ -393,17 +393,17 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
                       repeat: Infinity,
                       delay: bar * 0.12,
                     }}
-                    className="w-0.5 bg-[#C8A96A] block"
+                    className="w-0.5 bg-[var(--asa-gold)] block"
                   />
                 ))}
               </div>
               <button
                 onClick={() => setIsMuted(!isMuted)}
                 aria-label="Toggle mute"
-                className="text-[#C8A96A] hover:text-[#F5F2EB] cursor-pointer"
+                className="text-[var(--asa-gold)] hover:text-[var(--asa-ink)] cursor-pointer"
               >
                 {isMuted ? (
-                  <VolumeX className="w-3.5 h-3.5 text-[#9E988E]" />
+                  <VolumeX className="w-3.5 h-3.5 text-[var(--asa-muted)]" />
                 ) : (
                   <Volume2 className="w-3.5 h-3.5" />
                 )}
@@ -412,7 +412,7 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
           </div>
 
           {/* Live Spoken Monologue Subtitle Overlay */}
-          <div className="relative z-10 px-4 pb-3 pt-2 bg-gradient-to-t from-[#0D0F0E] via-[#0D0F0E]/90 to-transparent">
+          <div className="relative z-10 px-4 pb-3 pt-2 bg-gradient-to-t from-[var(--asa-bg)] via-[var(--asa-bg)]/90 to-transparent">
             <AnimatePresence mode="wait">
               <motion.div
                 key={subtitleIndex}
@@ -420,9 +420,9 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -5 }}
                 transition={{ duration: 0.25 }}
-                className="bg-[#151816]/95 border-s-2 border-[#C8A96A] p-2.5 mb-2.5"
+                className="bg-[var(--asa-surface)]/95 border-s-2 border-[var(--asa-gold)] p-2.5 mb-2.5"
               >
-                <p className="text-xs text-[#F5F2EB] font-serif leading-relaxed">
+                <p className="text-xs text-[var(--asa-ink)] font-serif leading-relaxed">
                   «{monologues[subtitleIndex]}»
                 </p>
               </motion.div>
@@ -431,26 +431,26 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
             {/* Progress Bar */}
             <div className="w-full h-1 bg-white/15 overflow-hidden mb-2">
               <div
-                className="h-full bg-gradient-to-r from-[#C8A96A] to-[#F3E3B8] transition-all duration-150"
+                className="h-full bg-gradient-to-r from-[var(--asa-gold)] to-[var(--asa-gold-bright)] transition-all duration-150"
                 style={{ width: `${progress}%` }}
               />
             </div>
 
             {/* Bottom Controls */}
-            <div className="flex items-center justify-between text-[11px] text-[#9E988E]">
+            <div className="flex items-center justify-between text-[11px] text-[var(--asa-muted)]">
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setIsPlaying(!isPlaying)}
-                  className="text-[#F5F2EB] hover:text-[#C8A96A] flex items-center gap-1 cursor-pointer"
+                  className="text-[var(--asa-ink)] hover:text-[var(--asa-gold)] flex items-center gap-1 cursor-pointer"
                 >
                   {isPlaying ? (
                     <>
-                      <Pause className="w-3 h-3 text-[#C8A96A]" />
+                      <Pause className="w-3 h-3 text-[var(--asa-gold)]" />
                       <span>{isFa ? 'توقف' : 'Pause'}</span>
                     </>
                   ) : (
                     <>
-                      <Play className="w-3 h-3 text-[#C8A96A]" />
+                      <Play className="w-3 h-3 text-[var(--asa-gold)]" />
                       <span>{isFa ? 'ادامه' : 'Resume'}</span>
                     </>
                   )}
@@ -461,7 +461,7 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
                     setSubtitleIndex(0);
                     setIsPlaying(true);
                   }}
-                  className="hover:text-[#F5F2EB] flex items-center gap-1 cursor-pointer"
+                  className="hover:text-[var(--asa-ink)] flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>{isFa ? 'از ابتدا' : 'Replay'}</span>
@@ -470,7 +470,7 @@ const StewardCardVideoPlayer: React.FC<StewardCardVideoPlayerProps> = ({
 
               <button
                 onClick={onDeactivateVideo}
-                className="text-[#C8A96A] hover:underline cursor-pointer"
+                className="text-[var(--asa-gold)] hover:underline cursor-pointer"
               >
                 {isFa ? 'بازگشت به پوستر' : 'Close Video'}
               </button>
@@ -506,7 +506,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
       {/* Section Header — "Meet Our Stewards" */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 border-b border-white/10 pb-10">
         <div className="lg:col-span-7">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#C8A96A] mb-3 font-medium flex items-center gap-2">
+          <p className="text-xs uppercase tracking-[0.22em] text-[var(--asa-gold)] mb-3 font-medium flex items-center gap-2">
             <Film className="w-3.5 h-3.5" />
             <span>
               {c(
@@ -516,16 +516,16 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
               )}
             </span>
           </p>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F5F2EB] leading-[1.08] tracking-tight">
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[var(--asa-ink)] leading-[1.08] tracking-tight">
             {c('team.titlePrefix', 'آشنایی با ', 'Meet Our ')}
-            <span className="italic font-normal text-[#C8A96A]">
+            <span className="italic font-normal text-[var(--asa-gold)]">
               {c('team.titleHighlight', 'همراهان و مدیران', 'Stewards')}
             </span>
             {c('team.titleSuffix', ' آسا', '')}
           </h2>
         </div>
         <div className="lg:col-span-5">
-          <p className="text-[#9E988E] text-sm sm:text-base leading-relaxed">
+          <p className="text-[var(--asa-muted)] text-sm sm:text-base leading-relaxed">
             {c(
               'team.intro',
               'هر یک از مدیران و سرپرستان بخش‌های «آسا همراه»، «آسا پزشک» و «آسا خوراک» در کارت اختصاصی زیر دارای بیوگرافی، سوابق اجرایی و پلیر ویدیویی معرفی شخصی (با پوستر استایلایزشده پیش‌فرض) هستند.',
@@ -552,10 +552,10 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                 transition: { type: 'spring', stiffness: 320, damping: 22, mass: 0.7 },
               }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
-              className={`bg-[#151816] border transition-colors duration-300 flex flex-col justify-between overflow-hidden shadow-[0_16px_40px_-12px_rgba(0,0,0,0.75)] hover:shadow-[0_28px_60px_-12px_rgba(0,0,0,0.95),0_0_32px_rgba(200,169,106,0.16)] ${
+              className={`bg-[var(--asa-surface)] border transition-colors duration-300 flex flex-col justify-between overflow-hidden shadow-[0_16px_40px_-12px_rgba(0,0,0,0.75)] hover:shadow-[0_28px_60px_-12px_rgba(0,0,0,0.95),0_0_32px_rgba(200,169,106,0.16)] ${
                 isVideoActive
-                  ? 'border-[#C8A96A] shadow-[0_0_38px_rgba(200,169,106,0.22)]'
-                  : 'border-white/10 hover:border-[#C8A96A]/55'
+                  ? 'border-[var(--asa-gold)] shadow-[0_0_38px_rgba(200,169,106,0.22)]'
+                  : 'border-white/10 hover:border-[var(--asa-gold)]/55'
               }`}
             >
               <div>
@@ -570,45 +570,45 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
 
                 {/* Steward Profile Card Content (Name, Role, Bio, Quote & Specialties) */}
                 <div className="p-6 sm:p-8">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#C8A96A] mb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--asa-gold)] mb-2">
                     <span className="uppercase tracking-[0.15em] font-semibold">
                       {isFa ? member.divisionFa : member.division}
                     </span>
-                    <span className="font-mono flex items-center gap-1.5 text-[#9E988E]">
-                      <Clock className="w-3.5 h-3.5 text-[#C8A96A]" />
+                    <span className="font-mono flex items-center gap-1.5 text-[var(--asa-muted)]">
+                      <Clock className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                       {isFa ? member.experienceYearsFa : member.experienceYears}
                     </span>
                   </div>
 
                   {/* Name & Role */}
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB] mb-1">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-1">
                     {isFa ? member.nameFa : member.name}
                   </h3>
-                  <p className="text-sm text-[#C8A96A] font-medium mb-4">
+                  <p className="text-sm text-[var(--asa-gold)] font-medium mb-4">
                     {isFa ? member.roleFa : member.role}
                   </p>
 
                   {/* Brief Bio */}
-                  <p className="text-xs sm:text-sm text-[#9E988E] leading-relaxed mb-5">
+                  <p className="text-xs sm:text-sm text-[var(--asa-muted)] leading-relaxed mb-5">
                     {isFa ? member.bioFa : member.bio}
                   </p>
 
                   {/* Personal Quote */}
-                  <blockquote className="font-serif text-sm text-[#F5F2EB]/90 italic border-s-2 border-[#C8A96A] ps-3.5 mb-5 leading-relaxed">
+                  <blockquote className="font-serif text-sm text-[var(--asa-ink)]/90 italic border-s-2 border-[var(--asa-gold)] ps-3.5 mb-5 leading-relaxed">
                     {isFa ? member.quoteFa : member.quote}
                   </blockquote>
 
                   {/* Credentials Strip */}
-                  <div className="bg-[#0D0F0E] border border-white/10 p-3 mb-5 flex items-center gap-2.5">
-                    <Award className="w-4 h-4 text-[#C8A96A] shrink-0" />
-                    <span className="text-xs text-[#F5F2EB]/85">
+                  <div className="bg-[var(--asa-bg)] border border-white/10 p-3 mb-5 flex items-center gap-2.5">
+                    <Award className="w-4 h-4 text-[var(--asa-gold)] shrink-0" />
+                    <span className="text-xs text-[var(--asa-ink)]/85">
                       {isFa ? member.credentialsFa : member.credentials}
                     </span>
                   </div>
 
                   {/* Key Specialties */}
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.15em] text-[#C8A96A] mb-2.5 flex items-center gap-1.5 font-semibold">
+                    <p className="text-[11px] uppercase tracking-[0.15em] text-[var(--asa-gold)] mb-2.5 flex items-center gap-1.5 font-semibold">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>
                         {isFa
@@ -620,9 +620,9 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                       {(isFa ? member.specialtiesFa : member.specialties).map((spec, idx) => (
                         <li
                           key={idx}
-                          className="text-xs text-[#F5F2EB]/85 flex items-center gap-2"
+                          className="text-xs text-[var(--asa-ink)]/85 flex items-center gap-2"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#3E7B5E] shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[var(--asa-green-mid)] shrink-0" />
                           <span>{spec}</span>
                         </li>
                       ))}
@@ -632,9 +632,9 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
               </div>
 
               {/* Card Footer with Action to Toggle Video */}
-              <div className="px-6 sm:px-8 py-4 bg-[#0D0F0E]/80 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-[#9E988E] flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#3E7B5E]" />
+              <div className="px-6 sm:px-8 py-4 bg-[var(--asa-bg)]/80 border-t border-white/10 flex items-center justify-between text-xs">
+                <span className="text-[var(--asa-muted)] flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[var(--asa-green-mid)]" />
                   <span>
                     {isFa ? 'احراز هویت و عدم سوءپیشینه تاییدشده' : 'Vetted & Safeguarding Certified'}
                   </span>
@@ -644,7 +644,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                   onClick={() =>
                     setActiveVideoCardId(isVideoActive ? null : member.id)
                   }
-                  className="text-[#C8A96A] hover:text-[#F5F2EB] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="text-[var(--asa-gold)] hover:text-[var(--asa-ink)] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>

@@ -674,16 +674,16 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#121614] border-2 border-[#C8A96A]/65 max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-[0_35px_100px_rgba(0,0,0,0.95)]"
+            className="bg-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)]/65 max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-[0_35px_100px_rgba(0,0,0,0.95)]"
           >
             {/* Header */}
-            <div className="p-5 sm:p-6 bg-[#161B18] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+            <div className="p-5 sm:p-6 bg-[var(--asa-surface)] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
               <div>
-                <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold mb-1">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold mb-1">
                   <ShieldCheck className="w-4 h-4" />
                   <span>{t('auth.portalBadge')}</span>
                 </div>
-                <h3 className="font-serif text-xl sm:text-3xl text-[#F5F2EB]">
+                <h3 className="font-serif text-xl sm:text-3xl text-[var(--asa-ink)]">
                   {currentUser
                     ? t('auth.activeMemberTitle', { name: currentUser.fullName })
                     : t('auth.guestTitle')}
@@ -698,7 +698,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                       await supabase.auth.signOut();
                       setActiveTab('login');
                     }}
-                    className="px-3 py-2 bg-[#0D0F0E] border border-white/15 hover:border-[#C85A5A] text-xs text-[#9E988E] hover:text-[#C85A5A] flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-2 bg-[var(--asa-bg)] border border-white/15 hover:border-[#C85A5A] text-xs text-[var(--asa-muted)] hover:text-[#C85A5A] flex items-center gap-1.5 cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>{t('auth.signOut')}</span>
@@ -707,7 +707,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-9 h-9 bg-[#0D0F0E] border border-white/15 flex items-center justify-center text-[#9E988E] hover:text-[#F5F2EB] cursor-pointer"
+                  className="w-9 h-9 bg-[var(--asa-bg)] border border-white/15 flex items-center justify-center text-[var(--asa-muted)] hover:text-[var(--asa-ink)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -715,14 +715,14 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
             </div>
 
             {/* Navigation Bar */}
-            <div className="bg-[#0D0F0E] border-b border-white/10 px-5 py-2.5 flex flex-wrap items-center gap-2 shrink-0">
+            <div className="bg-[var(--asa-bg)] border-b border-white/10 px-5 py-2.5 flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setActiveTab('family_dashboard')}
                 className={`px-3.5 py-2 text-xs font-semibold flex items-center gap-2 border cursor-pointer ${
                   activeTab === 'family_dashboard'
-                    ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A]'
-                    : 'bg-[#151816] text-[#9E988E] border-white/10 hover:text-[#F5F2EB]'
+                    ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)]'
+                    : 'bg-[var(--asa-surface)] text-[var(--asa-muted)] border-white/10 hover:text-[var(--asa-ink)]'
                 }`}
               >
                 <Navigation className="w-3.5 h-3.5" />
@@ -735,8 +735,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                   onClick={() => setActiveTab('past_orders')}
                   className={`px-3.5 py-2 text-xs font-semibold flex items-center gap-2 border cursor-pointer ${
                     activeTab === 'past_orders'
-                      ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A]'
-                      : 'bg-[#151816] text-[#9E988E] border-white/10 hover:text-[#F5F2EB]'
+                      ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)]'
+                      : 'bg-[var(--asa-surface)] text-[var(--asa-muted)] border-white/10 hover:text-[var(--asa-ink)]'
                   }`}
                 >
                   <History className="w-3.5 h-3.5" />
@@ -754,8 +754,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                   onClick={() => setActiveTab('profile')}
                   className={`px-3.5 py-2 text-xs font-semibold flex items-center gap-2 border cursor-pointer ${
                     activeTab === 'profile'
-                      ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A]'
-                      : 'bg-[#151816] text-[#9E988E] border-white/10 hover:text-[#F5F2EB]'
+                      ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)]'
+                      : 'bg-[var(--asa-surface)] text-[var(--asa-muted)] border-white/10 hover:text-[var(--asa-ink)]'
                   }`}
                 >
                   <User className="w-3.5 h-3.5" />
@@ -768,8 +768,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                 onClick={() => setActiveTab('login')}
                 className={`px-3.5 py-2 text-xs font-semibold flex items-center gap-2 border cursor-pointer ${
                   activeTab === 'login'
-                    ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A]'
-                    : 'bg-[#151816] text-[#9E988E] border-white/10 hover:text-[#F5F2EB]'
+                    ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)]'
+                    : 'bg-[var(--asa-surface)] text-[var(--asa-muted)] border-white/10 hover:text-[var(--asa-ink)]'
                 }`}
               >
                 <LogIn className="w-3.5 h-3.5" />
@@ -781,8 +781,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                 onClick={() => setActiveTab('signup')}
                 className={`px-3.5 py-2 text-xs font-semibold flex items-center gap-2 border cursor-pointer ${
                   activeTab === 'signup'
-                    ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A]'
-                    : 'bg-[#151816] text-[#9E988E] border-white/10 hover:text-[#F5F2EB]'
+                    ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)]'
+                    : 'bg-[var(--asa-surface)] text-[var(--asa-muted)] border-white/10 hover:text-[var(--asa-ink)]'
                 }`}
               >
                 <UserPlus className="w-3.5 h-3.5" />
@@ -790,8 +790,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
               </button>
 
               {authFeedback && (
-                <span className="ms-auto text-xs text-[#8FE3B8] bg-[#2E5A44]/35 border border-[#3E7B5E] px-3 py-1 flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#C8A96A]" />
+                <span className="ms-auto text-xs text-[var(--asa-green-bright)] bg-[var(--asa-green-deep)]/35 border border-[var(--asa-green-mid)] px-3 py-1 flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                   {authFeedback}
                 </span>
               )}
@@ -803,18 +803,18 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
               {activeTab === 'family_dashboard' && (
                 <div className="space-y-6">
                   {/* Section 1: Map-Based Live Steward Location View */}
-                  <div className="bg-[#151816] border border-[#C8A96A]/50 p-4 sm:p-6 space-y-5">
+                  <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/50 p-4 sm:p-6 space-y-5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                       <div>
-                        <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#C8A96A] font-semibold mb-1">
-                          <span className="w-2 h-2 rounded-full bg-[#3E7B5E] animate-ping" />
+                        <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold mb-1">
+                          <span className="w-2 h-2 rounded-full bg-[var(--asa-green-mid)] animate-ping" />
                           <span>
                             {isFa
                               ? 'موقعیت مکانی زنده همراه آسا روی نقشه تهران (ویژه والدین و اعضای خانواده)'
                               : 'Live Steward GPS Map in Tehran · Designed for Parents & Family Members'}
                           </span>
                         </div>
-                        <h4 className="font-serif text-lg sm:text-2xl text-[#F5F2EB]">
+                        <h4 className="font-serif text-lg sm:text-2xl text-[var(--asa-ink)]">
                           {isFa
                             ? `همراه اعزامی: سهراب فرهمند ← مقصد: ${
                                 currentUser?.parentProfile.residenceAddress ||
@@ -832,8 +832,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         onClick={() => setIsSimulatingMap((prev) => !prev)}
                         className={`px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 border transition-colors cursor-pointer self-start sm:self-center ${
                           isSimulatingMap
-                            ? 'bg-[#2E5A44]/40 border-[#3E7B5E] text-[#8FE3B8]'
-                            : 'bg-[#0D0F0E] border-[#C8A96A]/50 text-[#C8A96A]'
+                            ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-green-bright)]'
+                            : 'bg-[var(--asa-bg)] border-[var(--asa-gold)]/50 text-[var(--asa-gold)]'
                         }`}
                       >
                         {isSimulatingMap ? (
@@ -861,14 +861,14 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                     {/* Map & Steward Telemetry Grid */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                       {/* Interactive Dark/Gold Tehran District Vector Map (8 Cols) */}
-                      <div className="lg:col-span-8 bg-[#0A0D0C] border border-[#C8A96A]/35 relative overflow-hidden p-3 sm:p-4 flex flex-col justify-between min-h-[300px]">
+                      <div className="lg:col-span-8 bg-[var(--asa-bg-deep)] border border-[var(--asa-gold)]/35 relative overflow-hidden p-3 sm:p-4 flex flex-col justify-between min-h-[300px]">
                         {/* Top Map HUD Overlay */}
-                        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 text-[11px] bg-[#121614]/90 border border-white/10 px-3 py-2">
-                          <span className="text-[#C8A96A] font-mono flex items-center gap-1.5">
+                        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 text-[11px] bg-[var(--asa-surface-2)]/90 border border-white/10 px-3 py-2">
+                          <span className="text-[var(--asa-gold)] font-mono flex items-center gap-1.5">
                             <MapPin className="w-3.5 h-3.5" />
                             <span>GPS: {activeCheckpoint.coords}</span>
                           </span>
-                          <span className="text-[#8FE3B8] font-semibold">
+                          <span className="text-[var(--asa-green-bright)] font-semibold">
                             {isFa
                               ? activeCheckpoint.etaLabelFa
                               : activeCheckpoint.etaLabelEn}
@@ -902,9 +902,9 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                 x2="100%"
                                 y2="0%"
                               >
-                                <stop offset="0%" stopColor="#3E7B5E" />
-                                <stop offset="50%" stopColor="#C8A96A" />
-                                <stop offset="100%" stopColor="#E8D19A" />
+                                <stop offset="0%" stopColor="var(--asa-green-mid)" />
+                                <stop offset="50%" stopColor="var(--asa-gold)" />
+                                <stop offset="100%" stopColor="var(--asa-gold-bright)" />
                               </linearGradient>
                             </defs>
 
@@ -927,7 +927,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                               x="350"
                               y="18"
                               textAnchor="middle"
-                              fill="#9E988E"
+                              fill="var(--asa-muted)"
                               fontSize="9"
                               opacity="0.65"
                             >
@@ -949,7 +949,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                             <text
                               x="120"
                               y="65"
-                              fill="#9E988E"
+                              fill="var(--asa-muted)"
                               fontSize="10"
                               opacity="0.75"
                             >
@@ -958,7 +958,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                             <text
                               x="275"
                               y="215"
-                              fill="#9E988E"
+                              fill="var(--asa-muted)"
                               fontSize="10"
                               opacity="0.75"
                             >
@@ -967,7 +967,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                             <text
                               x="435"
                               y="72"
-                              fill="#9E988E"
+                              fill="var(--asa-muted)"
                               fontSize="10"
                               opacity="0.75"
                             >
@@ -976,7 +976,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                             <text
                               x="585"
                               y="150"
-                              fill="#9E988E"
+                              fill="var(--asa-muted)"
                               fontSize="10"
                               opacity="0.75"
                             >
@@ -1027,19 +1027,19 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                     r={isCurrent ? '10' : '7'}
                                     fill={
                                       isCurrent
-                                        ? '#C8A96A'
+                                        ? 'var(--asa-gold)'
                                         : isCompleted
-                                        ? '#3E7B5E'
-                                        : '#151816'
+                                        ? 'var(--asa-green-mid)'
+                                        : 'var(--asa-surface)'
                                     }
-                                    stroke="#F5F2EB"
+                                    stroke="var(--asa-ink)"
                                     strokeWidth="2"
                                   />
                                   <text
                                     x={cp.svgX}
                                     y={cp.svgY + 24}
                                     textAnchor="middle"
-                                    fill={isCurrent ? '#C8A96A' : '#D8D2C5'}
+                                    fill={isCurrent ? 'var(--asa-gold)' : 'var(--asa-ink-soft)'}
                                     fontSize="10"
                                     fontWeight={isCurrent ? 'bold' : 'normal'}
                                   >
@@ -1057,15 +1057,15 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                 cx="0"
                                 cy="-24"
                                 r="14"
-                                fill="#0D0F0E"
-                                stroke="#C8A96A"
+                                fill="var(--asa-bg)"
+                                stroke="var(--asa-gold)"
                                 strokeWidth="2"
                               />
                               <text
                                 x="0"
                                 y="-20"
                                 textAnchor="middle"
-                                fill="#C8A96A"
+                                fill="var(--asa-gold)"
                                 fontSize="10"
                                 fontWeight="bold"
                               >
@@ -1089,11 +1089,11 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                 }}
                                 className={`p-2 text-start border text-[11px] transition-all cursor-pointer ${
                                   active
-                                    ? 'bg-[#C8A96A]/20 border-[#C8A96A] text-[#F5F2EB]'
-                                    : 'bg-[#121614] border-white/10 text-[#9E988E] hover:border-white/25'
+                                    ? 'bg-[var(--asa-gold)]/20 border-[var(--asa-gold)] text-[var(--asa-ink)]'
+                                    : 'bg-[var(--asa-surface-2)] border-white/10 text-[var(--asa-muted)] hover:border-white/25'
                                 }`}
                               >
-                                <div className="flex items-center justify-between font-mono text-[10px] text-[#C8A96A]">
+                                <div className="flex items-center justify-between font-mono text-[10px] text-[var(--asa-gold)]">
                                   <span>
                                     {isFa ? `مرحله ${cp.stepNumber}` : `Step ${cp.stepNumber}`}
                                   </span>
@@ -1109,37 +1109,37 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                       </div>
 
                       {/* Steward Telemetry & Parent Reassurance Card (4 Cols) */}
-                      <div className="lg:col-span-4 bg-[#0D0F0E] border border-white/10 p-4 flex flex-col justify-between space-y-4 text-xs">
+                      <div className="lg:col-span-4 bg-[var(--asa-bg)] border border-white/10 p-4 flex flex-col justify-between space-y-4 text-xs">
                         <div className="space-y-3">
                           <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                            <span className="text-[#C8A96A] font-semibold">
+                            <span className="text-[var(--asa-gold)] font-semibold">
                               {isFa
                                 ? 'جزئیات لحظه‌ای مسیر همراه'
                                 : 'Live Steward Status'}
                             </span>
-                            <span className="px-2 py-0.5 bg-[#2E5A44]/40 border border-[#3E7B5E] text-[#8FE3B8] text-[10px] font-mono">
+                            <span className="px-2 py-0.5 bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] text-[var(--asa-green-bright)] text-[10px] font-mono">
                               {activeCheckpoint.timeLabel}
                             </span>
                           </div>
 
                           <div>
-                            <span className="text-[#9E988E] text-[11px] block">
+                            <span className="text-[var(--asa-muted)] text-[11px] block">
                               {isFa ? 'موقعیت فعلی:' : 'Current Location:'}
                             </span>
-                            <p className="text-[#F5F2EB] font-semibold mt-0.5">
+                            <p className="text-[var(--asa-ink)] font-semibold mt-0.5">
                               {isFa
                                 ? activeCheckpoint.locationFa
                                 : activeCheckpoint.locationEn}
                             </p>
                           </div>
 
-                          <div className="bg-[#151816] border border-[#C8A96A]/30 p-3 space-y-1">
-                            <span className="text-[11px] text-[#C8A96A] font-semibold block">
+                          <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/30 p-3 space-y-1">
+                            <span className="text-[11px] text-[var(--asa-gold)] font-semibold block">
                               {isFa
                                 ? 'گزارش اقدام در این ایستگاه:'
                                 : 'Action at Current Stop:'}
                             </span>
-                            <p className="text-[#D8D2C5] leading-relaxed">
+                            <p className="text-[var(--asa-ink-soft)] leading-relaxed">
                               {isFa
                                 ? activeCheckpoint.statusDetailFa
                                 : activeCheckpoint.statusDetailEn}
@@ -1147,19 +1147,19 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                           </div>
 
                           <div className="grid grid-cols-2 gap-2 text-[11px]">
-                            <div className="bg-[#151816] p-2.5 border border-white/5">
-                              <span className="text-[#9E988E] block">
+                            <div className="bg-[var(--asa-surface)] p-2.5 border border-white/5">
+                              <span className="text-[var(--asa-muted)] block">
                                 {isFa ? 'کد امنیتی ورود:' : 'Security PIN:'}
                               </span>
-                              <span className="font-mono text-[#C8A96A] font-bold">
+                              <span className="font-mono text-[var(--asa-gold)] font-bold">
                                 ASA-4829
                               </span>
                             </div>
-                            <div className="bg-[#151816] p-2.5 border border-white/5">
-                              <span className="text-[#9E988E] block">
+                            <div className="bg-[var(--asa-surface)] p-2.5 border border-white/5">
+                              <span className="text-[var(--asa-muted)] block">
                                 {isFa ? 'دمای باکس غذا:' : 'Thermal Box:'}
                               </span>
-                              <span className="font-mono text-[#8FE3B8]">
+                              <span className="font-mono text-[var(--asa-green-bright)]">
                                 65°C / 4°C
                               </span>
                             </div>
@@ -1168,13 +1168,13 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                         <div className="pt-3 border-t border-white/10 space-y-2">
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-[#9E988E] flex items-center gap-1">
-                              <PhoneCall className="w-3.5 h-3.5 text-[#C8A96A]" />
+                            <span className="text-[var(--asa-muted)] flex items-center gap-1">
+                              <PhoneCall className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                               <span>
                                 {isFa ? 'خط مستقیم همراه:' : 'Steward Direct:'}
                               </span>
                             </span>
-                            <span className="font-mono text-[#F5F2EB]">
+                            <span className="font-mono text-[var(--asa-ink)]">
                               +98 912 345 6789
                             </span>
                           </div>
@@ -1185,7 +1185,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                 onClose();
                                 onOpenOrderTracking(userOrders[0]);
                               }}
-                              className="w-full py-2 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] font-bold text-xs uppercase tracking-wider cursor-pointer"
+                              className="w-full py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] font-bold text-xs uppercase tracking-wider cursor-pointer"
                             >
                               {isFa
                                 ? 'مشاهده تایم‌لاین ۵ مرحله‌ای سفارش'
@@ -1198,10 +1198,10 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                   </div>
 
                   {/* Section 2: History of Previous Visit Reports for Parents & Family Members */}
-                  <div className="bg-[#151816] border border-white/10 p-4 sm:p-6 space-y-4">
+                  <div className="bg-[var(--asa-surface)] border border-white/10 p-4 sm:p-6 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                       <div>
-                        <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#C8A96A] font-semibold mb-1">
+                        <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold mb-1">
                           <FileCheck2 className="w-3.5 h-3.5" />
                           <span>
                             {isFa
@@ -1209,7 +1209,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                               : 'Documented History of Previous Steward Visits & Fridge Care'}
                           </span>
                         </div>
-                        <h4 className="font-serif text-lg sm:text-2xl text-[#F5F2EB]">
+                        <h4 className="font-serif text-lg sm:text-2xl text-[var(--asa-ink)]">
                           {isFa
                             ? 'گزارش‌های واقعی، ساعت حضور، چیدمان یخچال و فاکتور رسمی'
                             : 'Past Visit Logs, Arrival Times, Fridge Organization & Store Receipts'}
@@ -1232,8 +1232,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                             onClick={() => setVisitPillarFilter(f.id)}
                             className={`px-3 py-1.5 text-[11px] border cursor-pointer transition-colors ${
                               visitPillarFilter === f.id
-                                ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-bold'
-                                : 'bg-[#0D0F0E] text-[#9E988E] border-white/10 hover:text-[#F5F2EB]'
+                                ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] font-bold'
+                                : 'bg-[var(--asa-bg)] text-[var(--asa-muted)] border-white/10 hover:text-[var(--asa-ink)]'
                             }`}
                           >
                             {isFa ? f.fa : f.en}
@@ -1249,39 +1249,39 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         return (
                           <div
                             key={rep.id}
-                            className={`bg-[#0D0F0E] border transition-all p-4 sm:p-5 ${
+                            className={`bg-[var(--asa-bg)] border transition-all p-4 sm:p-5 ${
                               isExpanded
-                                ? 'border-[#C8A96A]/65 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
+                                ? 'border-[var(--asa-gold)]/65 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
                                 : 'border-white/10 hover:border-white/25'
                             }`}
                           >
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               <div className="space-y-1">
                                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                                  <span className="font-mono text-[#C8A96A] font-bold">
+                                  <span className="font-mono text-[var(--asa-gold)] font-bold">
                                     {rep.referenceCode}
                                   </span>
-                                  <span className="px-2 py-0.5 bg-[#151816] border border-[#C8A96A]/35 text-[#C8A96A] text-[10px]">
+                                  <span className="px-2 py-0.5 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/35 text-[var(--asa-gold)] text-[10px]">
                                     {rep.pillar}
                                   </span>
-                                  <span className="text-[#9E988E] flex items-center gap-1">
+                                  <span className="text-[var(--asa-muted)] flex items-center gap-1">
                                     <Calendar className="w-3 h-3" />
                                     <span>
                                       {isFa ? rep.visitDateFa : rep.visitDateEn}
                                     </span>
                                   </span>
-                                  <span className="text-[#8FE3B8] font-mono text-[11px] flex items-center gap-1">
+                                  <span className="text-[var(--asa-green-bright)] font-mono text-[11px] flex items-center gap-1">
                                     <Clock className="w-3 h-3" />
                                     <span>{rep.arrivalDepartureTime}</span>
                                   </span>
                                 </div>
 
-                                <p className="text-sm font-semibold text-[#F5F2EB]">
+                                <p className="text-sm font-semibold text-[var(--asa-ink)]">
                                   {isFa
                                     ? `${rep.parentRecipientFa} — ${rep.neighborhoodFa}`
                                     : `${rep.parentRecipientEn} — ${rep.neighborhoodEn}`}
                                 </p>
-                                <p className="text-xs text-[#9E988E]">
+                                <p className="text-xs text-[var(--asa-muted)]">
                                   {isFa
                                     ? `همراه اعزامی: ${rep.stewardNameFa}`
                                     : `Assigned Steward: ${rep.stewardNameEn}`}
@@ -1290,10 +1290,10 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                               <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
                                 <div className="text-end me-2">
-                                  <span className="text-[10px] text-[#9E988E] block">
+                                  <span className="text-[10px] text-[var(--asa-muted)] block">
                                     {isFa ? 'فاکتور رسمی + خدمت:' : 'Receipt + Service:'}
                                   </span>
-                                  <span className="font-mono text-xs text-[#C8A96A] font-bold">
+                                  <span className="font-mono text-xs text-[var(--asa-gold)] font-bold">
                                     {
                                       formatPrice(
                                         rep.storeReceiptTotalUsd + rep.asaServiceFeeUsd,
@@ -1311,7 +1311,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                   onClick={() =>
                                     setExpandedReportId(isExpanded ? '' : rep.id)
                                   }
-                                  className="px-3 py-2 bg-[#151816] border border-[#C8A96A]/45 hover:bg-[#C8A96A] hover:text-[#0D0F0E] text-[#C8A96A] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                                  className="px-3 py-2 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] text-[var(--asa-gold)] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                                 >
                                   <Eye className="w-3.5 h-3.5" />
                                   <span>
@@ -1334,26 +1334,26 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                 className="mt-4 pt-4 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs"
                               >
                                 <div className="lg:col-span-7 space-y-3">
-                                  <div className="bg-[#151816] border border-white/10 p-3.5 space-y-1.5">
-                                    <span className="text-[#C8A96A] font-semibold block">
+                                  <div className="bg-[var(--asa-surface)] border border-white/10 p-3.5 space-y-1.5">
+                                    <span className="text-[var(--asa-gold)] font-semibold block">
                                       {isFa
                                         ? 'گزارش وضعیت آسایش والدین و مشاهدات همراه:'
                                         : 'Parent Comfort & Steward Observation:'}
                                     </span>
-                                    <p className="text-[#F5F2EB]/90 leading-relaxed">
+                                    <p className="text-[var(--asa-ink)]/90 leading-relaxed">
                                       {isFa
                                         ? rep.parentComfortSummaryFa
                                         : rep.parentComfortSummaryEn}
                                     </p>
                                   </div>
 
-                                  <div className="bg-[#151816] border border-[#3E7B5E]/40 p-3.5 space-y-1.5">
-                                    <span className="text-[#8FE3B8] font-semibold block">
+                                  <div className="bg-[var(--asa-surface)] border border-[var(--asa-green-mid)]/40 p-3.5 space-y-1.5">
+                                    <span className="text-[var(--asa-green-bright)] font-semibold block">
                                       {isFa
                                         ? 'گزارش چیدمان یخچال و یادآورهای منزل:'
                                         : 'Refrigerator Organization & Home Care Note:'}
                                     </span>
-                                    <p className="text-[#D8D2C5] leading-relaxed">
+                                    <p className="text-[var(--asa-ink-soft)] leading-relaxed">
                                       {isFa
                                         ? rep.fridgeOrganizationNoteFa
                                         : rep.fridgeOrganizationNoteEn}
@@ -1361,9 +1361,9 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                   </div>
                                 </div>
 
-                                <div className="lg:col-span-5 bg-[#151816] border border-white/10 p-3.5 flex flex-col justify-between space-y-3">
+                                <div className="lg:col-span-5 bg-[var(--asa-surface)] border border-white/10 p-3.5 flex flex-col justify-between space-y-3">
                                   <div className="space-y-2">
-                                    <span className="text-[#C8A96A] font-semibold block">
+                                    <span className="text-[var(--asa-gold)] font-semibold block">
                                       {isFa
                                         ? 'چک‌لیست اقدامات انجام‌شده در این دیدار:'
                                         : 'Completed Visit Checklist:'}
@@ -1375,9 +1375,9 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                       ).map((item, idx) => (
                                         <li
                                           key={idx}
-                                          className="flex items-start gap-2 text-[#D8D2C5]"
+                                          className="flex items-start gap-2 text-[var(--asa-ink-soft)]"
                                         >
-                                          <CheckCircle2 className="w-3.5 h-3.5 text-[#3E7B5E] shrink-0 mt-0.5" />
+                                          <CheckCircle2 className="w-3.5 h-3.5 text-[var(--asa-green-mid)] shrink-0 mt-0.5" />
                                           <span>{item}</span>
                                         </li>
                                       ))}
@@ -1385,7 +1385,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                   </div>
 
                                   <div className="pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
-                                    <span className="text-[#9E988E]">
+                                    <span className="text-[var(--asa-muted)]">
                                       {isFa
                                         ? `فاکتور فروشگاه (۰٪ سود): ${
                                             formatPrice(
@@ -1406,7 +1406,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                             ).amount
                                           }`}
                                     </span>
-                                    <span className="text-[#C8A96A] font-mono">
+                                    <span className="text-[var(--asa-gold)] font-mono">
                                       {isFa
                                         ? `اجرت خدمت آسا: ${
                                             formatPrice(
@@ -1443,13 +1443,13 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
               {activeTab === 'past_orders' && currentUser && (
                 <div className="space-y-5">
                   {/* Header & Chronological Sort Control */}
-                  <div className="bg-[#151816] border border-[#C8A96A]/45 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold mb-1">
+                      <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold mb-1">
                         <History className="w-4 h-4" />
                         <span>{t('auth.pastOrders.title')}</span>
                       </div>
-                      <p className="text-xs text-[#9E988E]">
+                      <p className="text-xs text-[var(--asa-muted)]">
                         {t('auth.pastOrders.subtitle')}
                       </p>
                     </div>
@@ -1461,7 +1461,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                           prev === 'newest' ? 'oldest' : 'newest'
                         )
                       }
-                      className="px-3.5 py-2 bg-[#0D0F0E] border border-[#C8A96A]/50 hover:border-[#C8A96A] text-xs text-[#C8A96A] font-semibold flex items-center gap-2 cursor-pointer shrink-0 self-start sm:self-center"
+                      className="px-3.5 py-2 bg-[var(--asa-bg)] border border-[var(--asa-gold)]/50 hover:border-[var(--asa-gold)] text-xs text-[var(--asa-gold)] font-semibold flex items-center gap-2 cursor-pointer shrink-0 self-start sm:self-center"
                     >
                       <ArrowUpDown className="w-3.5 h-3.5" />
                       <span>
@@ -1474,21 +1474,21 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                   {/* Summary Metrics Row for Logged-in User's Historical Orders */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="bg-[#151816] border border-white/10 p-4">
-                      <span className="text-[11px] text-[#9E988E] block">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-4">
+                      <span className="text-[11px] text-[var(--asa-muted)] block">
                         {isFa ? 'تعداد کل سفارش‌های تاریخی:' : 'Total Historical Orders:'}
                       </span>
-                      <span className="font-mono text-2xl text-[#C8A96A] font-bold">
+                      <span className="font-mono text-2xl text-[var(--asa-gold)] font-bold">
                         {isFa
                           ? loggedInUserPastOrders.length.toLocaleString('fa-IR')
                           : loggedInUserPastOrders.length}
                       </span>
                     </div>
-                    <div className="bg-[#151816] border border-white/10 p-4">
-                      <span className="text-[11px] text-[#9E988E] block">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-4">
+                      <span className="text-[11px] text-[var(--asa-muted)] block">
                         {t('auth.pastOrders.passThroughGoods')}:
                       </span>
-                      <span className="font-mono text-2xl text-[#8FE3B8] font-bold">
+                      <span className="font-mono text-2xl text-[var(--asa-green-bright)] font-bold">
                         {
                           formatPrice(
                             loggedInUserPastOrders.reduce(
@@ -1503,11 +1503,11 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         }
                       </span>
                     </div>
-                    <div className="bg-[#151816] border border-white/10 p-4">
-                      <span className="text-[11px] text-[#9E988E] block">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-4">
+                      <span className="text-[11px] text-[var(--asa-muted)] block">
                         {isFa ? 'مجموع هزینه کل دوره‌ها:' : 'Cumulative Order Total:'}
                       </span>
-                      <span className="font-mono text-2xl text-[#F5F2EB] font-bold">
+                      <span className="font-mono text-2xl text-[var(--asa-ink)] font-bold">
                         {
                           formatPrice(
                             loggedInUserPastOrders.reduce(
@@ -1526,7 +1526,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                   {/* Chronological Orders List */}
                   {loggedInUserPastOrders.length === 0 ? (
-                    <div className="bg-[#151816] border border-white/10 p-8 text-center text-xs text-[#9E988E]">
+                    <div className="bg-[var(--asa-surface)] border border-white/10 p-8 text-center text-xs text-[var(--asa-muted)]">
                       {t('auth.pastOrders.emptyState')}
                     </div>
                   ) : (
@@ -1539,39 +1539,39 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         return (
                           <div
                             key={ord.id}
-                            className={`bg-[#151816] border transition-all ${
+                            className={`bg-[var(--asa-surface)] border transition-all ${
                               isExpanded
-                                ? 'border-[#C8A96A] shadow-[0_12px_32px_rgba(0,0,0,0.65)]'
-                                : 'border-white/10 hover:border-[#C8A96A]/45'
+                                ? 'border-[var(--asa-gold)] shadow-[0_12px_32px_rgba(0,0,0,0.65)]'
+                                : 'border-white/10 hover:border-[var(--asa-gold)]/45'
                             }`}
                           >
                             {/* Order Summary Header Row */}
                             <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                               <div className="space-y-1.5">
                                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                                  <span className="w-6 h-6 rounded-full bg-[#C8A96A]/20 border border-[#C8A96A] text-[#C8A96A] font-mono text-[11px] font-bold flex items-center justify-center">
+                                  <span className="w-6 h-6 rounded-full bg-[var(--asa-gold)]/20 border border-[var(--asa-gold)] text-[var(--asa-gold)] font-mono text-[11px] font-bold flex items-center justify-center">
                                     {isFa
                                       ? (idx + 1).toLocaleString('fa-IR')
                                       : idx + 1}
                                   </span>
-                                  <span className="font-mono text-sm text-[#C8A96A] font-bold">
+                                  <span className="font-mono text-sm text-[var(--asa-gold)] font-bold">
                                     {ord.referenceCode}
                                   </span>
-                                  <span className="px-2 py-0.5 bg-[#0D0F0E] border border-white/10 text-[#D8D2C5] text-[11px] flex items-center gap-1">
-                                    <Calendar className="w-3 h-3 text-[#C8A96A]" />
+                                  <span className="px-2 py-0.5 bg-[var(--asa-bg)] border border-white/10 text-[var(--asa-ink-soft)] text-[11px] flex items-center gap-1">
+                                    <Calendar className="w-3 h-3 text-[var(--asa-gold)]" />
                                     <span>{ord.createdAt}</span>
                                   </span>
-                                  <span className="px-2.5 py-0.5 bg-[#2E5A44]/40 border border-[#3E7B5E] text-[#8FE3B8] text-[11px]">
+                                  <span className="px-2.5 py-0.5 bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] text-[var(--asa-green-bright)] text-[11px]">
                                     {isFa
                                       ? stageBadgesFa[ord.currentStageIndex]
                                       : stageBadgesEn[ord.currentStageIndex]}
                                   </span>
                                 </div>
 
-                                <p className="text-sm font-semibold text-[#F5F2EB]">
+                                <p className="text-sm font-semibold text-[var(--asa-ink)]">
                                   {ord.recipientName} — {ord.residenceAddress}
                                 </p>
-                                <p className="text-xs text-[#9E988E]">
+                                <p className="text-xs text-[var(--asa-muted)]">
                                   {isFa
                                     ? `همراه مسئول: ${ord.assignedStewardNameFa} · ${allItemsCount.toLocaleString(
                                         'fa-IR'
@@ -1582,10 +1582,10 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                               <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-center">
                                 <div className="text-start sm:text-end me-1">
-                                  <span className="text-[10px] text-[#9E988E] block">
+                                  <span className="text-[10px] text-[var(--asa-muted)] block">
                                     {t('auth.pastOrders.totalCost')}:
                                   </span>
-                                  <span className="font-mono text-lg text-[#C8A96A] font-bold">
+                                  <span className="font-mono text-lg text-[var(--asa-gold)] font-bold">
                                     {
                                       formatPrice(
                                         ord.grandTotalUsd,
@@ -1603,12 +1603,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                   onClick={() =>
                                     setExpandedPastOrderId(isExpanded ? '' : ord.id)
                                   }
-                                  className="px-3 py-2 bg-[#0D0F0E] border border-white/20 hover:border-[#C8A96A] text-xs text-[#F5F2EB] flex items-center gap-1.5 cursor-pointer"
+                                  className="px-3 py-2 bg-[var(--asa-bg)] border border-white/20 hover:border-[var(--asa-gold)] text-xs text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
                                 >
                                   {isExpanded ? (
-                                    <ChevronUp className="w-3.5 h-3.5 text-[#C8A96A]" />
+                                    <ChevronUp className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                                   ) : (
-                                    <ChevronDown className="w-3.5 h-3.5 text-[#C8A96A]" />
+                                    <ChevronDown className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                                   )}
                                   <span>{t('auth.pastOrders.itemDetails')}</span>
                                 </button>
@@ -1619,7 +1619,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                     onClose();
                                     onOpenOrderTracking(ord);
                                   }}
-                                  className="px-3.5 py-2 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                                  className="px-3.5 py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                                 >
                                   <Receipt className="w-3.5 h-3.5" />
                                   <span>
@@ -1636,12 +1636,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                               <motion.div
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
-                                className="border-t border-white/10 bg-[#0D0F0E] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs"
+                                className="border-t border-white/10 bg-[var(--asa-bg)] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs"
                               >
                                 <div className="lg:col-span-7 space-y-3">
                                   {ord.serviceTitles.length > 0 && (
                                     <div>
-                                      <span className="text-[#C8A96A] font-semibold block mb-1.5">
+                                      <span className="text-[var(--asa-gold)] font-semibold block mb-1.5">
                                         {isFa
                                           ? 'خدمات آسا انجام‌شده در این سفارش:'
                                           : 'ASA Services Included:'}
@@ -1650,9 +1650,9 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                         {ord.serviceTitles.map((srv, sIdx) => (
                                           <li
                                             key={sIdx}
-                                            className="flex items-start gap-2 text-[#F5F2EB] bg-[#151816] px-3 py-2 border border-white/5"
+                                            className="flex items-start gap-2 text-[var(--asa-ink)] bg-[var(--asa-surface)] px-3 py-2 border border-white/5"
                                           >
-                                            <CheckCircle2 className="w-3.5 h-3.5 text-[#C8A96A] shrink-0 mt-0.5" />
+                                            <CheckCircle2 className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0 mt-0.5" />
                                             <span>{srv}</span>
                                           </li>
                                         ))}
@@ -1662,7 +1662,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                                   {ord.productSummaries.length > 0 && (
                                     <div>
-                                      <span className="text-[#8FE3B8] font-semibold block mb-1.5">
+                                      <span className="text-[var(--asa-green-bright)] font-semibold block mb-1.5">
                                         {isFa
                                           ? 'اقلام سوپرمارکتی و بسته‌های خوراک (طبق فاکتور رسمی):'
                                           : 'Grocery & Meal Items (Pass-Through Receipt):'}
@@ -1671,9 +1671,9 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                         {ord.productSummaries.map((prd, pIdx) => (
                                           <li
                                             key={pIdx}
-                                            className="flex items-start gap-2 text-[#D8D2C5] bg-[#151816] px-3 py-2 border border-white/5"
+                                            className="flex items-start gap-2 text-[var(--asa-ink-soft)] bg-[var(--asa-surface)] px-3 py-2 border border-white/5"
                                           >
-                                            <Package className="w-3.5 h-3.5 text-[#3E7B5E] shrink-0 mt-0.5" />
+                                            <Package className="w-3.5 h-3.5 text-[var(--asa-green-mid)] shrink-0 mt-0.5" />
                                             <span>{prd}</span>
                                           </li>
                                         ))}
@@ -1682,8 +1682,8 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                   )}
 
                                   {ord.specialInstructions && (
-                                    <div className="bg-[#151816] border border-white/10 p-3 text-[#9E988E]">
-                                      <strong className="text-[#C8A96A] block mb-0.5">
+                                    <div className="bg-[var(--asa-surface)] border border-white/10 p-3 text-[var(--asa-muted)]">
+                                      <strong className="text-[var(--asa-gold)] block mb-0.5">
                                         {isFa
                                           ? 'دستورات ویژه ثبت‌شده:'
                                           : 'Special Care Notes:'}
@@ -1694,19 +1694,19 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                 </div>
 
                                 {/* Financial Cost Breakdown */}
-                                <div className="lg:col-span-5 bg-[#151816] border border-[#C8A96A]/40 p-4 flex flex-col justify-between space-y-3">
+                                <div className="lg:col-span-5 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/40 p-4 flex flex-col justify-between space-y-3">
                                   <div className="space-y-2.5">
-                                    <span className="text-[#C8A96A] font-semibold block border-b border-white/10 pb-2">
+                                    <span className="text-[var(--asa-gold)] font-semibold block border-b border-white/10 pb-2">
                                       {isFa
                                         ? 'تفکیک مالی و شفافیت فاکتور (۰٪ سود کالا)'
                                         : 'Transparent Cost Breakdown (0% Markup)'}
                                     </span>
 
-                                    <div className="flex justify-between text-[#D8D2C5]">
+                                    <div className="flex justify-between text-[var(--asa-ink-soft)]">
                                       <span>
                                         {t('auth.pastOrders.passThroughGoods')}:
                                       </span>
-                                      <span className="font-mono font-semibold text-[#F5F2EB]">
+                                      <span className="font-mono font-semibold text-[var(--asa-ink)]">
                                         {
                                           formatPrice(
                                             ord.passThroughTotalUsd,
@@ -1719,9 +1719,9 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                       </span>
                                     </div>
 
-                                    <div className="flex justify-between text-[#D8D2C5]">
+                                    <div className="flex justify-between text-[var(--asa-ink-soft)]">
                                       <span>{t('auth.pastOrders.serviceFee')}:</span>
-                                      <span className="font-mono font-semibold text-[#C8A96A]">
+                                      <span className="font-mono font-semibold text-[var(--asa-gold)]">
                                         {
                                           formatPrice(
                                             ord.asaServiceFeeUsd,
@@ -1734,9 +1734,9 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                       </span>
                                     </div>
 
-                                    <div className="flex justify-between text-sm font-bold text-[#F5F2EB] pt-2.5 border-t border-[#C8A96A]/35">
+                                    <div className="flex justify-between text-sm font-bold text-[var(--asa-ink)] pt-2.5 border-t border-[var(--asa-gold)]/35">
                                       <span>{t('auth.pastOrders.totalCost')}:</span>
-                                      <span className="font-mono text-base text-[#C8A96A]">
+                                      <span className="font-mono text-base text-[var(--asa-gold)]">
                                         {
                                           formatPrice(
                                             ord.grandTotalUsd,
@@ -1750,16 +1750,16 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                     </div>
                                   </div>
 
-                                  <div className="pt-2 border-t border-white/10 text-[11px] text-[#9E988E] space-y-1">
+                                  <div className="pt-2 border-t border-white/10 text-[11px] text-[var(--asa-muted)] space-y-1">
                                     <div className="flex justify-between">
                                       <span>{isFa ? 'بازه تحویل:' : 'Window:'}</span>
-                                      <span className="text-[#F5F2EB]">
+                                      <span className="text-[var(--asa-ink)]">
                                         {ord.deliveryWindow}
                                       </span>
                                     </div>
                                     <div className="flex justify-between">
                                       <span>{isFa ? 'درگاه پرداخت:' : 'Gateway:'}</span>
-                                      <span className="font-mono text-[#8FE3B8]">
+                                      <span className="font-mono text-[var(--asa-green-bright)]">
                                         {ord.gatewayId}
                                       </span>
                                     </div>
@@ -1779,33 +1779,33 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
               {activeTab === 'profile' && currentUser && (
                 <div className="space-y-6">
                   {/* Account Summary Card */}
-                  <div className="bg-[#151816] border border-[#C8A96A]/45 p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                      <span className="text-[11px] text-[#9E988E] block">
+                      <span className="text-[11px] text-[var(--asa-muted)] block">
                         {isFa ? 'صاحب حساب (فرزند / سفارش‌دهنده):' : 'Account Holder:'}
                       </span>
-                      <p className="font-serif text-lg text-[#F5F2EB] font-semibold mt-0.5">
+                      <p className="font-serif text-lg text-[var(--asa-ink)] font-semibold mt-0.5">
                         {currentUser.fullName}
                       </p>
-                      <span className="text-xs text-[#C8A96A] font-mono block mt-0.5">
+                      <span className="text-xs text-[var(--asa-gold)] font-mono block mt-0.5">
                         {currentUser.email}
                       </span>
                     </div>
 
                     <div>
-                      <span className="text-[11px] text-[#9E988E] block">
+                      <span className="text-[11px] text-[var(--asa-muted)] block">
                         {isFa ? 'محل اقامت و شماره تماس:' : 'Location & WhatsApp:'}
                       </span>
-                      <p className="text-xs text-[#F5F2EB] font-medium mt-1">
+                      <p className="text-xs text-[var(--asa-ink)] font-medium mt-1">
                         {currentUser.countryOfResidence}
                       </p>
-                      <span className="text-xs text-[#9E988E] font-mono block mt-0.5">
+                      <span className="text-xs text-[var(--asa-muted)] font-mono block mt-0.5">
                         {currentUser.phoneOrWhatsapp}
                       </span>
                     </div>
 
                     <div className="flex flex-col justify-between items-start md:items-end">
-                      <span className="px-3 py-1 bg-[#C8A96A]/20 border border-[#C8A96A] text-[#C8A96A] text-xs font-semibold flex items-center gap-1.5">
+                      <span className="px-3 py-1 bg-[var(--asa-gold)]/20 border border-[var(--asa-gold)] text-[var(--asa-gold)] text-xs font-semibold flex items-center gap-1.5">
                         <Crown className="w-3.5 h-3.5" />
                         <span>
                           {isFa
@@ -1820,7 +1820,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                             onClose();
                             onOpenAdminDashboard();
                           }}
-                          className="mt-2 px-3 py-1.5 bg-[#2E5A44] text-[#F5F2EB] text-xs font-semibold cursor-pointer"
+                          className="mt-2 px-3 py-1.5 bg-[var(--asa-green-deep)] text-[var(--asa-ink)] text-xs font-semibold cursor-pointer"
                         >
                           {isFa
                             ? 'ورود به پنل مدیریت کل (Admin Panel) ←'
@@ -1833,10 +1833,10 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                   {/* Editable Parent Care Profile Inside Member Account */}
                   <form
                     onSubmit={handleSaveProfileEdits}
-                    className="bg-[#151816] border border-white/10 p-5 space-y-4"
+                    className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-4"
                   >
                     <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                      <h4 className="font-serif text-lg text-[#C8A96A] flex items-center gap-2">
+                      <h4 className="font-serif text-lg text-[var(--asa-gold)] flex items-center gap-2">
                         <HeartPulse className="w-4 h-4" />
                         <span>
                           {isFa
@@ -1846,7 +1846,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                       </h4>
                       <button
                         type="submit"
-                        className="px-4 py-1.5 bg-[#C8A96A] text-[#0D0F0E] text-xs font-semibold cursor-pointer"
+                        className="px-4 py-1.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs font-semibold cursor-pointer"
                       >
                         {isFa ? 'ذخیره تغییرات پروفایل' : 'Save Profile'}
                       </button>
@@ -1854,29 +1854,29 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                       <div>
-                        <label className="text-[#9E988E] block mb-1">
+                        <label className="text-[var(--asa-muted)] block mb-1">
                           {isFa ? 'نام والدین گرامی:' : 'Parents’ Names:'}
                         </label>
                         <input
                           type="text"
                           value={editParentNames}
                           onChange={(e) => setEditParentNames(e.target.value)}
-                          className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-[#F5F2EB] outline-none"
+                          className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-[var(--asa-ink)] outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[#9E988E] block mb-1">
+                        <label className="text-[var(--asa-muted)] block mb-1">
                           {isFa ? 'نشانی منزل در تهران:' : 'Tehran Residence Address:'}
                         </label>
                         <input
                           type="text"
                           value={editAddress}
                           onChange={(e) => setEditAddress(e.target.value)}
-                          className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-[#F5F2EB] outline-none"
+                          className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-[var(--asa-ink)] outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[#9E988E] block mb-1">
+                        <label className="text-[var(--asa-muted)] block mb-1">
                           {isFa
                             ? 'فروشگاه‌ها و نانوایی مورد علاقه والدین:'
                             : 'Preferred Neighborhood Grocers:'}
@@ -1885,11 +1885,11 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                           type="text"
                           value={editGrocers}
                           onChange={(e) => setEditGrocers(e.target.value)}
-                          className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-[#F5F2EB] outline-none"
+                          className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-[var(--asa-ink)] outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[#9E988E] block mb-1">
+                        <label className="text-[var(--asa-muted)] block mb-1">
                           {isFa
                             ? 'پزشکان و کلینیک‌های ثابت والدین:'
                             : 'Preferred Doctors & Clinics:'}
@@ -1898,16 +1898,16 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                           type="text"
                           value={editDoctors}
                           onChange={(e) => setEditDoctors(e.target.value)}
-                          className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2 text-[#F5F2EB] outline-none"
+                          className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2 text-[var(--asa-ink)] outline-none"
                         />
                       </div>
                     </div>
                   </form>
 
                   {/* User's Order History & Live Status */}
-                  <div className="bg-[#151816] border border-white/10 p-5 space-y-3">
-                    <h4 className="font-serif text-lg text-[#F5F2EB] flex items-center gap-2">
-                      <Package className="w-4 h-4 text-[#C8A96A]" />
+                  <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-3">
+                    <h4 className="font-serif text-lg text-[var(--asa-ink)] flex items-center gap-2">
+                      <Package className="w-4 h-4 text-[var(--asa-gold)]" />
                       <span>
                         {isFa
                           ? `سفارش‌های ثبت‌شده در حساب شما (${userOrders.length})`
@@ -1919,28 +1919,28 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                       {userOrders.map((ord) => (
                         <div
                           key={ord.id}
-                          className="bg-[#0D0F0E] border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                          className="bg-[var(--asa-bg)] border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                         >
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-[#C8A96A] font-bold">
+                              <span className="font-mono text-[var(--asa-gold)] font-bold">
                                 {ord.referenceCode}
                               </span>
-                              <span className="text-[#9E988E]">· {ord.createdAt}</span>
-                              <span className="px-2 py-0.5 bg-[#2E5A44]/40 border border-[#3E7B5E] text-[#8FE3B8] text-[10px]">
+                              <span className="text-[var(--asa-muted)]">· {ord.createdAt}</span>
+                              <span className="px-2 py-0.5 bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] text-[var(--asa-green-bright)] text-[10px]">
                                 {stageBadgesFa[ord.currentStageIndex]}
                               </span>
                             </div>
-                            <p className="text-[#F5F2EB] font-medium">
+                            <p className="text-[var(--asa-ink)] font-medium">
                               {ord.recipientName} — {ord.residenceAddress}
                             </p>
-                            <p className="text-[#9E988E]">
+                            <p className="text-[var(--asa-muted)]">
                               {[...ord.serviceTitles, ...ord.productSummaries].join(' · ')}
                             </p>
                           </div>
 
                           <div className="flex items-center gap-3 shrink-0">
-                            <span className="font-mono text-sm text-[#C8A96A] font-bold">
+                            <span className="font-mono text-sm text-[var(--asa-gold)] font-bold">
                               {formatPrice(ord.grandTotalUsd, lang, '', '', currency).amount}
                             </span>
                             <button
@@ -1949,7 +1949,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                 onClose();
                                 onOpenOrderTracking(ord);
                               }}
-                              className="px-3 py-2 bg-[#C8A96A] text-[#0D0F0E] font-semibold cursor-pointer"
+                              className="px-3 py-2 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-semibold cursor-pointer"
                             >
                               {isFa ? 'رهگیری زنده' : 'Track Live'}
                             </button>
@@ -1966,10 +1966,10 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   <form
                     onSubmit={handleLoginSubmit}
-                    className="lg:col-span-12 bg-[#151816] border border-[#C8A96A]/45 p-5 space-y-4"
+                    className="lg:col-span-12 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 space-y-4"
                   >
-                    <h4 className="font-serif text-xl text-[#F5F2EB] flex items-center gap-2">
-                      <KeyRound className="w-4 h-4 text-[#C8A96A]" />
+                    <h4 className="font-serif text-xl text-[var(--asa-ink)] flex items-center gap-2">
+                      <KeyRound className="w-4 h-4 text-[var(--asa-gold)]" />
                       <span>
                         {isFa ? 'ورود با ایمیل و رمز عبور' : 'Sign In with Email'}
                       </span>
@@ -1977,7 +1977,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                     <div className="space-y-3 text-xs">
                       <div>
-                        <label className="text-[#9E988E] block mb-1">
+                        <label className="text-[var(--asa-muted)] block mb-1">
                           {isFa ? 'ایمیل حساب کاربری:' : 'Email Address:'}
                         </label>
                         <input
@@ -1985,12 +1985,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                           required
                           value={loginEmail}
                           onChange={(e) => setLoginEmail(e.target.value)}
-                          className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3.5 py-2.5 text-[#F5F2EB] font-mono outline-none"
+                          className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3.5 py-2.5 text-[var(--asa-ink)] font-mono outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="text-[#9E988E] block mb-1">
+                        <label className="text-[var(--asa-muted)] block mb-1">
                           {isFa ? 'رمز عبور:' : 'Password:'}
                         </label>
                         <input
@@ -1998,13 +1998,13 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                           required
                           value={loginPassword}
                           onChange={(e) => setLoginPassword(e.target.value)}
-                          className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3.5 py-2.5 text-[#F5F2EB] outline-none"
+                          className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3.5 py-2.5 text-[var(--asa-ink)] outline-none"
                         />
                       </div>
 
                       <button
                         type="submit"
-                        className="w-full py-3 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] font-semibold uppercase tracking-wider cursor-pointer"
+                        className="w-full py-3 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] font-semibold uppercase tracking-wider cursor-pointer"
                       >
                         {isFa ? 'ورود به حساب خانواده' : 'Sign In to Account'}
                       </button>
@@ -2018,15 +2018,15 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
               {activeTab === 'signup' && (
                 <form
                   onSubmit={handleSignUpSubmit}
-                  className="bg-[#151816] border border-[#C8A96A]/45 p-5 sm:p-6 space-y-5"
+                  className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 sm:p-6 space-y-5"
                 >
                   <div className="border-b border-white/10 pb-3">
-                    <h4 className="font-serif text-xl text-[#F5F2EB]">
+                    <h4 className="font-serif text-xl text-[var(--asa-ink)]">
                       {isFa
                         ? 'ثبت‌نام حساب جدید خانواده + تشکیل پرونده اختصاصی والدین در تهران'
                         : 'Create Family Account & Tehran Parent Care Dossier'}
                     </h4>
-                    <p className="text-xs text-[#9E988E] mt-1">
+                    <p className="text-xs text-[var(--asa-muted)] mt-1">
                       {isFa
                         ? 'پس از ثبت‌نام، پروفایل شما بلافاصله در بخش «مدیریت کاربران و پروفایل‌ها» در پنل ادمین نیز ثبت و قابل بررسی است.'
                         : 'Once registered, your profile is immediately visible and manageable inside the Admin Dashboard.'}
@@ -2035,7 +2035,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
-                      <label className="text-[#C8A96A] font-semibold block mb-1">
+                      <label className="text-[var(--asa-gold)] font-semibold block mb-1">
                         {isFa ? '۱. نام و نام خانوادگی شما (فرزند):' : '1. Your Full Name:'}
                       </label>
                       <input
@@ -2044,12 +2044,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         value={signupName}
                         onChange={(e) => setSignupName(e.target.value)}
                         placeholder={isFa ? 'مثلاً: نیما فرهادی...' : 'e.g., Nima Farhadi'}
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[#C8A96A] font-semibold block mb-1">
+                      <label className="text-[var(--asa-gold)] font-semibold block mb-1">
                         {isFa ? '۲. آدرس ایمیل:' : '2. Email Address:'}
                       </label>
                       <input
@@ -2058,12 +2058,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         value={signupEmail}
                         onChange={(e) => setSignupEmail(e.target.value)}
                         placeholder="name@example.com"
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] font-mono outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] font-mono outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[#C8A96A] font-semibold block mb-1">
+                      <label className="text-[var(--asa-gold)] font-semibold block mb-1">
                         {isFa ? 'رمز عبور:' : 'Password:'}
                       </label>
                       <input
@@ -2072,12 +2072,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         minLength={6}
                         value={signupPassword}
                         onChange={(e) => setSignupPassword(e.target.value)}
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[#9E988E] block mb-1">
+                      <label className="text-[var(--asa-muted)] block mb-1">
                         {isFa ? '۳. شماره واتساپ / موبایل:' : '3. WhatsApp / Mobile:'}
                       </label>
                       <input
@@ -2085,12 +2085,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         value={signupPhone}
                         onChange={(e) => setSignupPhone(e.target.value)}
                         placeholder="+1 / +44 / +49 ..."
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] font-mono outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] font-mono outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[#9E988E] block mb-1">
+                      <label className="text-[var(--asa-muted)] block mb-1">
                         {isFa ? '۴. شهر و کشور محل سکونت شما:' : '4. Your City & Country:'}
                       </label>
                       <input
@@ -2098,12 +2098,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         value={signupCountry}
                         onChange={(e) => setSignupCountry(e.target.value)}
                         placeholder="Toronto, London, Los Angeles, Berlin..."
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[#C8A96A] font-semibold block mb-1">
+                      <label className="text-[var(--asa-gold)] font-semibold block mb-1">
                         {isFa ? '۵. نام والدین گرامی در تهران:' : '5. Parents’ Names in Tehran:'}
                       </label>
                       <input
@@ -2112,18 +2112,18 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         value={signupParentNames}
                         onChange={(e) => setSignupParentNames(e.target.value)}
                         placeholder={isFa ? 'مثلاً: خانم پروانه فرهادی...' : 'Parents’ names...'}
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[#C8A96A] font-semibold block mb-1">
+                      <label className="text-[var(--asa-gold)] font-semibold block mb-1">
                         {isFa ? '۶. منطقه محل سکونت والدین در تهران:' : '6. Tehran Service Zone:'}
                       </label>
                       <select
                         value={signupZoneId}
                         onChange={(e) => setSignupZoneId(e.target.value)}
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] outline-none"
                       >
                         {TEHRAN_SERVICE_ZONES.map((z) => (
                           <option key={z.id} value={z.id}>
@@ -2134,7 +2134,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label className="text-[#9E988E] block mb-1">
+                      <label className="text-[var(--asa-muted)] block mb-1">
                         {isFa ? '۷. نشانی دقیق منزل والدین در تهران:' : '7. Full Street Address in Tehran:'}
                       </label>
                       <input
@@ -2147,12 +2147,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                             ? 'محله، خیابان، کوچه، پلاک، طبقه و تلفن ثابت منزل...'
                             : 'Full street address, building number, unit & landline...'
                         }
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[#9E988E] block mb-1">
+                      <label className="text-[var(--asa-muted)] block mb-1">
                         {isFa
                           ? '۸. رژیم غذایی و ذائقه میوه/خرید والدین:'
                           : '8. Dietary Needs & Fruit Preferences:'}
@@ -2161,12 +2161,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                         type="text"
                         value={signupParentDiet}
                         onChange={(e) => setSignupParentDiet(e.target.value)}
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[#9E988E] block mb-1">
+                      <label className="text-[var(--asa-muted)] block mb-1">
                         {isFa
                           ? '۹. پزشکان و بیمارستان‌های مورد مراجعه والدین:'
                           : '9. Preferred Doctors & Clinics:'}
@@ -2180,14 +2180,14 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                             ? 'مثلاً: بیمارستان جم، بیمارستان دی، آزمایشگاه مسعود...'
                             : 'e.g., Jam Hospital, Day Hospital...'
                         }
-                        className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] px-3 py-2.5 text-[#F5F2EB] outline-none"
+                        className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-2.5 text-[var(--asa-ink)] outline-none"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.15em] font-bold cursor-pointer shadow-[0_0_25px_rgba(200,169,106,0.3)]"
+                    className="w-full py-3.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.15em] font-bold cursor-pointer shadow-[0_0_25px_rgba(200,169,106,0.3)]"
                   >
                     {isFa
                       ? 'ایجاد حساب کاربری و ثبت پرونده والدین'

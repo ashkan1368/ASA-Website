@@ -520,7 +520,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#121513] border border-[#C8A96A]/45 max-w-4xl w-full overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.92)] my-6 max-h-[92vh] flex flex-col"
+            className="bg-[var(--asa-surface-2)] border border-[var(--asa-gold)]/45 max-w-4xl w-full overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.92)] my-6 max-h-[92vh] flex flex-col"
           >
             {/* Top Gold Progress Bar inside Modal */}
             <div className="w-full h-1.5 bg-white/10 overflow-hidden shrink-0">
@@ -528,22 +528,22 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 initial={{ width: 0 }}
                 animate={{ width: `${completionPercentage}%` }}
                 transition={{ duration: 0.6, ease: 'easeOut' }}
-                className="h-full bg-gradient-to-r from-[#C8A96A] via-[#E5C98B] to-[#C8A96A]"
+                className="h-full bg-gradient-to-r from-[var(--asa-gold)] via-[var(--asa-gold-bright)] to-[var(--asa-gold)]"
               />
             </div>
 
             {/* Modal Header */}
-            <div className="p-5 sm:p-7 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#151816] shrink-0">
+            <div className="p-5 sm:p-7 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--asa-surface)] shrink-0">
               <div>
-                <div className="flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] text-[#C8A96A] mb-1">
-                  <span className="w-2 h-2 rounded-full bg-[#3E7B5E] animate-ping" />
+                <div className="flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] text-[var(--asa-gold)] mb-1">
+                  <span className="w-2 h-2 rounded-full bg-[var(--asa-green-mid)] animate-ping" />
                   <span>
                     {isFa
                       ? 'سامانه رهگیری زنده سفارش و تاریخچه زمانی آسا در تهران'
                       : 'Asa Tehran Live Order Lifecycle & Timestamped History'}
                   </span>
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#F5F2EB]">
+                <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)]">
                   {isFa
                     ? 'نوار پیشرفت تعاملی و گزارش زمان‌بندی‌شده مراحل خدمت'
                     : 'Interactive Step-Progress & Timestamped Fulfillment Audit'}
@@ -556,14 +556,14 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                   onClick={() => setShowReceiptPreview((prev) => !prev)}
                   className={`px-3 py-2 text-xs border flex items-center gap-1.5 transition-colors cursor-pointer ${
                     showReceiptPreview
-                      ? 'bg-[#C8A96A]/20 text-[#C8A96A] border-[#C8A96A] font-semibold'
-                      : 'bg-[#0D0F0E] text-[#F5F2EB] border-white/20 hover:border-[#C8A96A]'
+                      ? 'bg-[var(--asa-gold)]/20 text-[var(--asa-gold)] border-[var(--asa-gold)] font-semibold'
+                      : 'bg-[var(--asa-bg)] text-[var(--asa-ink)] border-white/20 hover:border-[var(--asa-gold)]'
                   }`}
                 >
                   {showReceiptPreview ? (
-                    <EyeOff className="w-3.5 h-3.5 text-[#C8A96A]" />
+                    <EyeOff className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                   ) : (
-                    <Eye className="w-3.5 h-3.5 text-[#C8A96A]" />
+                    <Eye className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                   )}
                   <span>
                     {showReceiptPreview
@@ -576,9 +576,9 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                   <button
                     type="button"
                     onClick={() => onAdvanceStage(LIFECYCLE_STAGES.length - 1)}
-                    className="px-3 py-2 text-xs bg-[#2E5A44]/40 hover:bg-[#2E5A44] text-[#F5F2EB] border border-[#3E7B5E] flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-2 text-xs bg-[var(--asa-green-deep)]/40 hover:bg-[var(--asa-green-deep)] text-[var(--asa-ink)] border border-[var(--asa-green-mid)] flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <Star className="w-3.5 h-3.5 text-[#C8A96A] fill-current" />
+                    <Star className="w-3.5 h-3.5 text-[var(--asa-gold)] fill-current" />
                     <span>
                       {isFa ? 'مرحله نهایی و نظرسنجی' : 'Final Stage & Survey'}
                     </span>
@@ -594,8 +594,8 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                   }}
                   className={`px-3.5 py-2 text-xs uppercase tracking-[0.14em] border flex items-center gap-1.5 transition-colors cursor-pointer ${
                     autoSimulate
-                      ? 'bg-[#C8A96A] text-[#0D0F0E] border-[#C8A96A] font-semibold'
-                      : 'bg-[#0D0F0E] text-[#C8A96A] border-[#C8A96A]/40 hover:border-[#C8A96A]'
+                      ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] border-[var(--asa-gold)] font-semibold'
+                      : 'bg-[var(--asa-bg)] text-[var(--asa-gold)] border-[var(--asa-gold)]/40 hover:border-[var(--asa-gold)]'
                   }`}
                 >
                   <Play className="w-3 h-3 fill-current" />
@@ -613,7 +613,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 <button
                   onClick={onClose}
                   aria-label="Close tracking modal"
-                  className="w-9 h-9 bg-[#0D0F0E] border border-white/15 flex items-center justify-center text-[#9E988E] hover:text-[#F5F2EB] hover:border-[#C8A96A] cursor-pointer"
+                  className="w-9 h-9 bg-[var(--asa-bg)] border border-white/15 flex items-center justify-center text-[var(--asa-muted)] hover:text-[var(--asa-ink)] hover:border-[var(--asa-gold)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -623,39 +623,39 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
             {/* Scrollable Body */}
             <div className="overflow-y-auto p-5 sm:p-7 space-y-7">
               {/* Order Metadata Summary Strip */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-[#0D0F0E] border border-white/10 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-[var(--asa-bg)] border border-white/10 text-xs">
                 <div>
-                  <span className="text-[#9E988E] block mb-1">
+                  <span className="text-[var(--asa-muted)] block mb-1">
                     {isFa ? 'کد مرجع سفارش آسا:' : 'Asa Order Reference:'}
                   </span>
-                  <span className="font-mono text-sm text-[#C8A96A] font-semibold">
+                  <span className="font-mono text-sm text-[var(--asa-gold)] font-semibold">
                     {activeOrder.referenceCode}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#9E988E] block mb-1">
+                  <span className="text-[var(--asa-muted)] block mb-1">
                     {isFa ? 'محله و نشانی خانواده در تهران:' : 'Tehran Family Location:'}
                   </span>
-                  <span className="text-[#F5F2EB] flex items-center gap-1.5 truncate">
-                    <MapPin className="w-3.5 h-3.5 text-[#C8A96A] shrink-0" />
+                  <span className="text-[var(--asa-ink)] flex items-center gap-1.5 truncate">
+                    <MapPin className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0" />
                     <span className="truncate">{activeOrder.residenceAddress}</span>
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#9E988E] block mb-1">
+                  <span className="text-[var(--asa-muted)] block mb-1">
                     {isFa ? 'بازه زمانی هماهنگ‌شده:' : 'Scheduled Tehran Slot:'}
                   </span>
-                  <span className="text-[#F5F2EB] flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#C8A96A] shrink-0" />
+                  <span className="text-[var(--asa-ink)] flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0" />
                     <span>{activeOrder.deliveryWindow}</span>
                   </span>
                 </div>
               </div>
 
               {/* Interactive Animated Horizontal Step-Progress Bar */}
-              <div className="bg-[#151816] border border-[#C8A96A]/35 p-5 sm:p-6">
-                <div className="flex items-center justify-between text-xs text-[#9E988E] mb-6">
-                  <span className="uppercase tracking-[0.16em] text-[#C8A96A] font-semibold flex items-center gap-2">
+              <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/35 p-5 sm:p-6">
+                <div className="flex items-center justify-between text-xs text-[var(--asa-muted)] mb-6">
+                  <span className="uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold flex items-center gap-2">
                     <History className="w-4 h-4" />
                     <span>
                       {isFa
@@ -663,7 +663,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                         : 'Interactive Horizontal Step-Progress Bar (Click Any Stage)'}
                     </span>
                   </span>
-                  <span className="font-mono text-[#F5F2EB]">
+                  <span className="font-mono text-[var(--asa-ink)]">
                     {isFa
                       ? `${Math.round(completionPercentage).toLocaleString('fa-IR')}٪ تکمیل شده`
                       : `${Math.round(completionPercentage)}% Complete`}
@@ -679,7 +679,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                       initial={false}
                       animate={{ width: `${horizontalLineFillPct}%` }}
                       transition={{ type: 'spring', stiffness: 220, damping: 26 }}
-                      className={`h-full bg-gradient-to-r from-[#3E7B5E] via-[#C8A96A] to-[#E5C98B] shadow-[0_0_14px_rgba(200,169,106,0.75)] ${
+                      className={`h-full bg-gradient-to-r from-[var(--asa-green-mid)] via-[var(--asa-gold)] to-[var(--asa-gold-bright)] shadow-[0_0_14px_rgba(200,169,106,0.75)] ${
                         isFa ? 'ml-auto' : 'mr-auto'
                       }`}
                     />
@@ -699,8 +699,8 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                           onClick={() => onAdvanceStage(idx)}
                           className={`group flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2.5 p-2.5 sm:p-2 border sm:border-transparent transition-all cursor-pointer ${
                             isCurrent
-                              ? 'bg-[#0D0F0E] sm:bg-transparent border-[#C8A96A]/50'
-                              : 'bg-[#0D0F0E]/50 sm:bg-transparent border-white/5'
+                              ? 'bg-[var(--asa-bg)] sm:bg-transparent border-[var(--asa-gold)]/50'
+                              : 'bg-[var(--asa-bg)]/50 sm:bg-transparent border-white/5'
                           }`}
                         >
                           {/* Step Circle Node */}
@@ -709,16 +709,16 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                               <motion.span
                                 animate={{ scale: [1, 1.38, 1], opacity: [0.65, 0, 0.65] }}
                                 transition={{ duration: 2, repeat: Infinity }}
-                                className="absolute w-11 h-11 rounded-full bg-[#C8A96A]/35 pointer-events-none"
+                                className="absolute w-11 h-11 rounded-full bg-[var(--asa-gold)]/35 pointer-events-none"
                               />
                             )}
                             <div
                               className={`w-10 h-10 rounded-full flex items-center justify-center font-mono text-xs transition-all border-2 ${
                                 isCompleted
-                                  ? 'bg-[#2E5A44] border-[#3E7B5E] text-[#F5F2EB] shadow-[0_0_16px_rgba(62,123,94,0.5)]'
+                                  ? 'bg-[var(--asa-green-deep)] border-[var(--asa-green-mid)] text-[var(--asa-ink)] shadow-[0_0_16px_rgba(62,123,94,0.5)]'
                                   : isCurrent
-                                  ? 'bg-[#C8A96A] border-[#F3E3B8] text-[#0D0F0E] font-bold shadow-[0_0_24px_rgba(200,169,106,0.7)] scale-110'
-                                  : 'bg-[#0D0F0E] border-white/20 text-[#9E988E] group-hover:border-[#C8A96A]/60'
+                                  ? 'bg-[var(--asa-gold)] border-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] font-bold shadow-[0_0_24px_rgba(200,169,106,0.7)] scale-110'
+                                  : 'bg-[var(--asa-bg)] border-white/20 text-[var(--asa-muted)] group-hover:border-[var(--asa-gold)]/60'
                               }`}
                             >
                               {isCompleted ? (
@@ -734,15 +734,15 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                             <span
                               className={`text-xs block font-medium transition-colors ${
                                 isCurrent
-                                  ? 'text-[#C8A96A] font-semibold'
+                                  ? 'text-[var(--asa-gold)] font-semibold'
                                   : isCompleted
-                                  ? 'text-[#F5F2EB]'
-                                  : 'text-[#9E988E]'
+                                  ? 'text-[var(--asa-ink)]'
+                                  : 'text-[var(--asa-muted)]'
                               }`}
                             >
                               {isFa ? stage.shortLabelFa : stage.shortLabel}
                             </span>
-                            <span className="font-mono text-[10px] text-[#9E988E] block mt-0.5">
+                            <span className="font-mono text-[10px] text-[var(--asa-muted)] block mt-0.5">
                               {isFa ? stage.timestampOffsetFa : stage.timestampOffset}
                             </span>
                           </div>
@@ -764,9 +764,9 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                   className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
                 >
                   {/* Left/Right: Stage Summary & Steward Note (5 Cols) */}
-                  <div className="lg:col-span-5 bg-[#151816] border border-[#C8A96A]/45 p-5 sm:p-6 flex flex-col justify-between">
+                  <div className="lg:col-span-5 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 sm:p-6 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between text-xs text-[#C8A96A]">
+                      <div className="flex items-center justify-between text-xs text-[var(--asa-gold)]">
                         <span className="flex items-center gap-1.5 uppercase tracking-[0.14em] font-semibold">
                           <Sparkles className="w-3.5 h-3.5" />
                           {isFa
@@ -775,22 +775,22 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                               )} از ۵`
                             : `Stage ${activeOrder.currentStageIndex + 1} of 5`}
                         </span>
-                        <span className="font-mono bg-[#0D0F0E] px-2.5 py-1 border border-[#C8A96A]/30">
+                        <span className="font-mono bg-[var(--asa-bg)] px-2.5 py-1 border border-[var(--asa-gold)]/30">
                           {isFa
                             ? currentStage.timestampOffsetFa
                             : currentStage.timestampOffset}
                         </span>
                       </div>
 
-                      <h4 className="font-serif text-2xl text-[#F5F2EB] leading-snug">
+                      <h4 className="font-serif text-2xl text-[var(--asa-ink)] leading-snug">
                         {isFa ? currentStage.titleFa : currentStage.title}
                       </h4>
 
-                      <p className="text-xs text-[#C8A96A]/90">
+                      <p className="text-xs text-[var(--asa-gold)]/90">
                         {isFa ? currentStage.subtitleFa : currentStage.subtitle}
                       </p>
 
-                      <p className="text-xs sm:text-sm text-[#9E988E] leading-relaxed pt-2 border-t border-white/10">
+                      <p className="text-xs sm:text-sm text-[var(--asa-muted)] leading-relaxed pt-2 border-t border-white/10">
                         {isFa ? currentStage.stewardNoteFa : currentStage.stewardNote}
                       </p>
                     </div>
@@ -799,21 +799,21 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                       {activeOrder.currentStageIndex < LIFECYCLE_STAGES.length - 1 ? (
                         <button
                           onClick={() => onAdvanceStage(activeOrder.currentStageIndex + 1)}
-                          className="px-4 py-2 bg-[#C8A96A] text-[#0D0F0E] text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[#DFC48D] transition-colors cursor-pointer"
+                          className="px-4 py-2 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[var(--asa-gold-bright)] transition-colors cursor-pointer"
                         >
                           {isFa ? 'مشاهده مرحله بعدی ←' : 'Next Lifecycle Stage →'}
                         </button>
                       ) : (
                         <button
                           onClick={() => onAdvanceStage(0)}
-                          className="text-xs text-[#9E988E] hover:text-[#C8A96A] flex items-center gap-1.5 cursor-pointer"
+                          className="text-xs text-[var(--asa-muted)] hover:text-[var(--asa-gold)] flex items-center gap-1.5 cursor-pointer"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                           <span>{isFa ? 'بازنشانی به مرحله اول' : 'Reset to Stage 1'}</span>
                         </button>
                       )}
 
-                      <span className="text-[11px] text-[#3E7B5E] flex items-center gap-1 font-medium">
+                      <span className="text-[11px] text-[var(--asa-green-mid)] flex items-center gap-1 font-medium">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         {isFa ? 'تاییدشده در تهران' : 'Tehran Verified'}
                       </span>
@@ -821,10 +821,10 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                   </div>
 
                   {/* Right/Left: Detailed Timestamped Micro-Event History for Selected Stage (7 Cols) */}
-                  <div className="lg:col-span-7 bg-[#151816] border border-white/10 p-5 sm:p-6 flex flex-col justify-between">
+                  <div className="lg:col-span-7 bg-[var(--asa-surface)] border border-white/10 p-5 sm:p-6 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
-                        <span className="text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold flex items-center gap-2">
+                        <span className="text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold flex items-center gap-2">
                           <Clock className="w-3.5 h-3.5" />
                           <span>
                             {isFa
@@ -832,7 +832,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                               : 'Detailed Timestamped Event History for This Stage'}
                           </span>
                         </span>
-                        <span className="font-mono text-[11px] text-[#9E988E]">
+                        <span className="font-mono text-[11px] text-[var(--asa-muted)]">
                           {isFa ? 'به وقت رسمی تهران (IRST)' : 'Tehran Local Time (IRST)'}
                         </span>
                       </div>
@@ -844,22 +844,22 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                             initial={{ opacity: 0, x: isFa ? 12 : -12 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.25, delay: index * 0.08 }}
-                            className="bg-[#0D0F0E] border border-white/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                            className="bg-[var(--asa-bg)] border border-white/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                           >
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-[#3E7B5E] shrink-0" />
-                                <span className="text-xs sm:text-sm text-[#F5F2EB] font-medium">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--asa-green-mid)] shrink-0" />
+                                <span className="text-xs sm:text-sm text-[var(--asa-ink)] font-medium">
                                   {isFa ? log.eventFa : log.event}
                                 </span>
                               </div>
-                              <div className="flex items-center gap-2 text-[11px] text-[#9E988E] ps-5">
-                                <UserCheck className="w-3 h-3 text-[#C8A96A]" />
+                              <div className="flex items-center gap-2 text-[11px] text-[var(--asa-muted)] ps-5">
+                                <UserCheck className="w-3 h-3 text-[var(--asa-gold)]" />
                                 <span>{isFa ? log.actorFa : log.actor}</span>
                               </div>
                             </div>
 
-                            <span className="font-mono text-[11px] text-[#C8A96A] bg-[#151816] border border-[#C8A96A]/30 px-2.5 py-1 shrink-0 self-start sm:self-center">
+                            <span className="font-mono text-[11px] text-[var(--asa-gold)] bg-[var(--asa-surface)] border border-[var(--asa-gold)]/30 px-2.5 py-1 shrink-0 self-start sm:self-center">
                               {isFa ? log.timeFa : log.time}
                             </span>
                           </motion.div>
@@ -867,9 +867,9 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-[#9E988E]">
+                    <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-[var(--asa-muted)]">
                       <span className="flex items-center gap-1.5">
-                        <Receipt className="w-3.5 h-3.5 text-[#C8A96A]" />
+                        <Receipt className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                         {isFa
                           ? 'تمامی ساعت‌ها و فاکتورهای خرید در گزارش نهایی خانواده ثبت می‌شوند.'
                           : 'All timestamps and pass-through store receipts are archived in your Family Update.'}
@@ -886,15 +886,15 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    className="bg-[#151816] border border-[#C8A96A]/55 p-5 sm:p-6 space-y-4"
+                    className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/55 p-5 sm:p-6 space-y-4"
                   >
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-4">
                       <div>
-                        <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold mb-1">
+                        <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold mb-1">
                           <Receipt className="w-4 h-4" />
                           <span>{t('tracking.receiptPreviewTitle')}</span>
                         </div>
-                        <p className="text-xs text-[#9E988E]">
+                        <p className="text-xs text-[var(--asa-muted)]">
                           {isFa
                             ? `پیش‌نمایش زنده فاکتور رسمی صادرشده برای سفارش ${activeOrder.referenceCode} — آماده دانلود با فرمت تصویر (PNG) یا PDF`
                             : `Generated Official Store Receipt preview for ${activeOrder.referenceCode} — ready to save as PNG image or PDF`}
@@ -905,7 +905,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                         <button
                           type="button"
                           onClick={handleDownloadReceiptPng}
-                          className="px-3.5 py-2 bg-[#0D0F0E] hover:bg-[#C8A96A]/15 text-[#C8A96A] border border-[#C8A96A] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="px-3.5 py-2 bg-[var(--asa-bg)] hover:bg-[var(--asa-gold)]/15 text-[var(--asa-gold)] border border-[var(--asa-gold)] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <ImageIcon className="w-3.5 h-3.5" />
                           <span>{t('tracking.downloadPngBtn')}</span>
@@ -914,7 +914,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                         <button
                           type="button"
                           onClick={handleDownloadReceiptPdf}
-                          className="px-3.5 py-2 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-[0_0_20px_rgba(200,169,106,0.28)]"
+                          className="px-3.5 py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-[0_0_20px_rgba(200,169,106,0.28)]"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>{t('tracking.downloadPdfBtn')}</span>
@@ -923,11 +923,11 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                     </div>
 
                     {receiptPreviewUrl && (
-                      <div className="bg-[#090B0A] border border-white/10 p-3 sm:p-5 flex justify-center overflow-x-auto">
+                      <div className="bg-[var(--asa-bg-deep)] border border-white/10 p-3 sm:p-5 flex justify-center overflow-x-auto">
                         <img
                           src={receiptPreviewUrl}
                           alt={`Official Store Receipt ${activeOrder.referenceCode}`}
-                          className="max-w-full sm:max-w-xl w-full h-auto border border-[#C8A96A]/45 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+                          className="max-w-full sm:max-w-xl w-full h-auto border border-[var(--asa-gold)]/45 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
                         />
                       </div>
                     )}
@@ -943,11 +943,11 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.35 }}
-                    className="bg-gradient-to-b from-[#171C19] to-[#121513] border-2 border-[#C8A96A] p-6 sm:p-7 shadow-[0_0_45px_rgba(200,169,106,0.18)]"
+                    className="bg-gradient-to-b from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)] p-6 sm:p-7 shadow-[0_0_45px_rgba(200,169,106,0.18)]"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
                       <div>
-                        <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#C8A96A] font-semibold mb-1">
+                        <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold mb-1">
                           <MessageSquareHeart className="w-4 h-4" />
                           <span>
                             {isFa
@@ -955,13 +955,13 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                               : 'Post-Delivery Family Satisfaction Survey'}
                           </span>
                         </div>
-                        <h4 className="font-serif text-xl sm:text-2xl text-[#F5F2EB]">
+                        <h4 className="font-serif text-xl sm:text-2xl text-[var(--asa-ink)]">
                           {isFa
                             ? 'کیفیت همراهی و آرامش خاطر خانواده‌تان در این خدمت چطور بود؟'
                             : 'How was our stewardship for your family in Tehran today?'}
                         </h4>
                       </div>
-                      <span className="font-mono text-[11px] text-[#3E7B5E] bg-[#3E7B5E]/15 border border-[#3E7B5E]/35 px-3 py-1 self-start sm:self-center">
+                      <span className="font-mono text-[11px] text-[var(--asa-green-mid)] bg-[var(--asa-green-mid)]/15 border border-[var(--asa-green-mid)]/35 px-3 py-1 self-start sm:self-center">
                         {isFa ? 'نظارت مستقیم کلارا رستمی' : 'Audited by Clara Rostami'}
                       </span>
                     </div>
@@ -970,20 +970,20 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                       <motion.div
                         initial={{ opacity: 0, scale: 0.98 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="bg-[#0D0F0E] border border-[#3E7B5E] p-5 space-y-4"
+                        className="bg-[var(--asa-bg)] border border-[var(--asa-green-mid)] p-5 space-y-4"
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-[#2E5A44]/40 border border-[#3E7B5E] flex items-center justify-center text-[#3E7B5E] shrink-0">
+                            <div className="w-10 h-10 rounded-full bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] flex items-center justify-center text-[var(--asa-green-mid)] shrink-0">
                               <CheckCircle2 className="w-5 h-5" />
                             </div>
                             <div>
-                              <h5 className="font-serif text-lg text-[#F5F2EB]">
+                              <h5 className="font-serif text-lg text-[var(--asa-ink)]">
                                 {isFa
                                   ? 'سپاسگزاریم! دیدگاه شما در پرونده تضمین کیفیت آسا ثبت شد.'
                                   : 'Thank you! Your Family Satisfaction feedback has been recorded.'}
                               </h5>
-                              <p className="text-xs text-[#9E988E]">
+                              <p className="text-xs text-[var(--asa-muted)]">
                                 {isFa
                                   ? `امتیاز ثبت‌شده: ${rating.toLocaleString('fa-IR')} از ۵ ستاره · کد مرجع: ${
                                       activeOrder.referenceCode
@@ -996,14 +996,14 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setIsSurveySubmitted(false)}
-                            className="text-xs text-[#C8A96A] hover:underline cursor-pointer shrink-0"
+                            className="text-xs text-[var(--asa-gold)] hover:underline cursor-pointer shrink-0"
                           >
                             {isFa ? 'ویرایش نظر' : 'Edit Feedback'}
                           </button>
                         </div>
 
                         {commentText.trim() !== '' && (
-                          <div className="p-3.5 bg-[#151816] border border-white/10 text-xs text-[#F5F2EB]/90 italic">
+                          <div className="p-3.5 bg-[var(--asa-surface)] border border-white/10 text-xs text-[var(--asa-ink)]/90 italic">
                             “{commentText.trim()}”
                           </div>
                         )}
@@ -1011,14 +1011,14 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                     ) : (
                       <form onSubmit={handleSurveySubmit} className="space-y-5">
                         {/* 1-5 Gold Star Selector */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#0D0F0E] border border-white/10 p-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--asa-bg)] border border-white/10 p-4">
                           <div>
-                            <span className="text-xs text-[#F5F2EB] font-medium block mb-1">
+                            <span className="text-xs text-[var(--asa-ink)] font-medium block mb-1">
                               {isFa
                                 ? '۱. امتیاز کلی شما به کیفیت انجام این سفارش:'
                                 : '1. Overall Service Quality Rating:'}
                             </span>
-                            <span className="text-xs text-[#C8A96A] font-medium">
+                            <span className="text-xs text-[var(--asa-gold)] font-medium">
                               {getRatingCaption(hoverRating || rating)}
                             </span>
                           </div>
@@ -1039,8 +1039,8 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                                   <Star
                                     className={`w-7 h-7 transition-colors ${
                                       active
-                                        ? 'text-[#C8A96A] fill-[#C8A96A] drop-shadow-[0_0_10px_rgba(200,169,106,0.55)]'
-                                        : 'text-white/20 hover:text-[#C8A96A]/60'
+                                        ? 'text-[var(--asa-gold)] fill-[var(--asa-gold)] drop-shadow-[0_0_10px_rgba(200,169,106,0.55)]'
+                                        : 'text-white/20 hover:text-[var(--asa-gold)]/60'
                                     }`}
                                   />
                                 </button>
@@ -1051,7 +1051,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
 
                         {/* Stewardship Quality Highlight Toggles */}
                         <div>
-                          <span className="text-xs text-[#9E988E] block mb-2.5">
+                          <span className="text-xs text-[var(--asa-muted)] block mb-2.5">
                             {isFa
                               ? '۲. کدام ویژگی‌های این خدمت برایتان رضایت‌بخش بود؟ (انتخاب چندگانه)'
                               : '2. Which aspects stood out during this visit?'}
@@ -1066,15 +1066,15 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                                   onClick={() => toggleHighlight(item.id)}
                                   className={`px-3 py-2.5 text-xs border text-start flex items-center justify-between gap-2 transition-all cursor-pointer ${
                                     selected
-                                      ? 'bg-[#C8A96A]/15 border-[#C8A96A] text-[#F5F2EB] font-medium'
-                                      : 'bg-[#0D0F0E] border-white/10 text-[#9E988E] hover:border-white/25'
+                                      ? 'bg-[var(--asa-gold)]/15 border-[var(--asa-gold)] text-[var(--asa-ink)] font-medium'
+                                      : 'bg-[var(--asa-bg)] border-white/10 text-[var(--asa-muted)] hover:border-white/25'
                                   }`}
                                 >
                                   <span className="truncate">
                                     {isFa ? item.labelFa : item.labelEn}
                                   </span>
                                   {selected && (
-                                    <Check className="w-3.5 h-3.5 text-[#C8A96A] shrink-0" />
+                                    <Check className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0" />
                                   )}
                                 </button>
                               );
@@ -1086,7 +1086,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                         <div>
                           <label
                             htmlFor="family-satisfaction-comment"
-                            className="text-xs text-[#9E988E] block mb-2"
+                            className="text-xs text-[var(--asa-muted)] block mb-2"
                           >
                             {isFa
                               ? '۳. یادداشت کوتاه یا پیام شما برای همراه اختصاصی آسا و تیم تهران (اختیاری):'
@@ -1102,19 +1102,19 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                                 ? 'مثلاً: مادرم از برخورد بسیار محترمانه همراه آسا و تازگی میوه‌ها و بسته‌های آسا خوراک خیلی راضی بودند...'
                                 : 'e.g., My mother was delighted with the steward’s kindness and the fresh Sangak and meals...'
                             }
-                            className="w-full bg-[#0D0F0E] border border-white/15 focus:border-[#C8A96A] p-3.5 text-xs sm:text-sm text-[#F5F2EB] placeholder-[#9E988E]/50 outline-none resize-none"
+                            className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] p-3.5 text-xs sm:text-sm text-[var(--asa-ink)] placeholder-[var(--asa-muted)]/50 outline-none resize-none"
                           />
                         </div>
 
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                          <span className="text-[11px] text-[#9E988E]">
+                          <span className="text-[11px] text-[var(--asa-muted)]">
                             {isFa
                               ? 'پاداش قدردانی شما مستقیماً به همراه انجام‌دهنده سفارش در تهران اختصاص می‌یابد.'
                               : 'Your feedback directly rewards the assigned Tehran steward.'}
                           </span>
                           <button
                             type="submit"
-                            className="px-6 py-2.5 bg-[#C8A96A] hover:bg-[#DFC48D] text-[#0D0F0E] text-xs uppercase tracking-[0.15em] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-[0_0_25px_rgba(200,169,106,0.3)]"
+                            className="px-6 py-2.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.15em] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-[0_0_25px_rgba(200,169,106,0.3)]"
                           >
                             <Send className="w-3.5 h-3.5" />
                             <span>
@@ -1130,9 +1130,9 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="p-5 sm:p-6 bg-[#151816] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
-              <div className="flex items-center gap-3 text-xs text-[#9E988E]">
-                <FileText className="w-4 h-4 text-[#C8A96A]" />
+            <div className="p-5 sm:p-6 bg-[var(--asa-surface)] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
+              <div className="flex items-center gap-3 text-xs text-[var(--asa-muted)]">
+                <FileText className="w-4 h-4 text-[var(--asa-gold)]" />
                 <span>
                   {isFa
                     ? 'مسئول هماهنگی تهران: رکسانا بختیاری · گزارش واقعی خانواده پس از رضایت والدین ارسال می‌شود'
@@ -1144,15 +1144,15 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 <button
                   type="button"
                   onClick={handleDownloadReceiptPng}
-                  className="px-3.5 py-2.5 bg-[#0D0F0E] hover:bg-[#C8A96A]/15 text-[#F5F2EB] border border-white/20 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="px-3.5 py-2.5 bg-[var(--asa-bg)] hover:bg-[var(--asa-gold)]/15 text-[var(--asa-ink)] border border-white/20 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <ImageIcon className="w-3.5 h-3.5 text-[#C8A96A]" />
+                  <ImageIcon className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                   <span>{isFa ? 'ذخیره تصویر (PNG)' : 'Save Image (PNG)'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadReceiptPdf}
-                  className="px-3.5 py-2.5 bg-[#0D0F0E] hover:bg-[#C8A96A]/15 text-[#C8A96A] border border-[#C8A96A]/55 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="px-3.5 py-2.5 bg-[var(--asa-bg)] hover:bg-[var(--asa-gold)]/15 text-[var(--asa-gold)] border border-[var(--asa-gold)]/55 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{isFa ? 'ذخیره فاکتور (PDF)' : 'Save Receipt (PDF)'}</span>
@@ -1160,14 +1160,14 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 <button
                   type="button"
                   onClick={handleDownloadDossier}
-                  className="px-3.5 py-2.5 bg-[#121614] hover:bg-white/10 text-[#9E988E] border border-white/15 text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="px-3.5 py-2.5 bg-[var(--asa-surface-2)] hover:bg-white/10 text-[var(--asa-muted)] border border-white/15 text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#C8A96A]" />
+                  <FileText className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                   <span>{isFa ? 'گزارش کامل چاپی' : 'Printable Dossier'}</span>
                 </button>
                 <button
                   onClick={onClose}
-                  className="px-6 py-2.5 bg-[#C8A96A] text-[#0D0F0E] text-xs uppercase tracking-[0.15em] font-semibold hover:bg-[#DFC48D] transition-colors cursor-pointer"
+                  className="px-6 py-2.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.15em] font-semibold hover:bg-[var(--asa-gold-bright)] transition-colors cursor-pointer"
                 >
                   {isFa ? 'بستن پنجره رهگیری' : 'Done'}
                 </button>

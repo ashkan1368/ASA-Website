@@ -97,6 +97,11 @@ function collectSrc(dir, acc = []) {
 const srcBlob = collectSrc(join(repoRoot, 'src')).join('\n');
 
 // ---- MANIFEST --------------------------------------------------------
+// Fix Package Phase 1 (2026-12-06): the manifest no longer carries the
+// removed hero elements (express box, old CTAs, steps, metric cards) —
+// their site_content rows were deleted live with this phase. New hero
+// keys (consultCta, serviceNames, trust strip) and the header theme keys
+// were added below.
 // source: { kind: 'locale', path } | { kind: 'siteConfig', field } |
 //         { kind: 'literal', fa, en }
 const L = (fa, en) => ({ kind: 'literal', fa, en });
@@ -110,27 +115,11 @@ const MANIFEST = [
   { key: 'hero.title', section: 'hero', labelFa: 'عنوان اصلی هیرو', labelEn: 'Hero headline', source: { kind: 'siteConfig', field: 'heroTitle' } },
   { key: 'hero.highlight', section: 'hero', labelFa: 'بخش برجسته عنوان (طلایی)', labelEn: 'Hero headline highlight (gold)', source: { kind: 'siteConfig', field: 'heroHighlight' } },
   { key: 'hero.subtitle', section: 'hero', labelFa: 'زیرعنوان هیرو', labelEn: 'Hero subtitle', multiline: true, source: { kind: 'siteConfig', field: 'heroSubtitle' } },
-  { key: 'hero.primaryCta', section: 'hero', labelFa: 'دکمه اصلی (خدمات)', labelEn: 'Primary button (services)', source: L('انتخاب سریع خدمات', 'Choose Services') },
-  { key: 'hero.secondaryCta', section: 'hero', labelFa: 'دکمه دوم (سوپرمارکت)', labelEn: 'Secondary button (supermarket)', source: L('سوپرمارکت و آسا خوراک', 'Shop Supermarket') },
-  { key: 'hero.reorderCta', section: 'hero', labelFa: 'دکمه تکرار آخرین سفارش', labelEn: 'Reorder button', source: L('تکرار آخرین سفارش', 'Reorder from Last') },
-  { key: 'hero.checkoutCta', section: 'hero', labelFa: 'دکمه پرداخت در باکس سفارش فوری', labelEn: 'Checkout button (express box)', source: L('تکمیل و پرداخت ←', 'Checkout Now →') },
-  { key: 'hero.expressEyebrow', section: 'hero', labelFa: 'برچسب باکس سفارش فوری', labelEn: 'Express box eyebrow', source: L('آسایش · سهولت · آرامش', 'Express Order Summary') },
-  { key: 'hero.expressTitle', section: 'hero', labelFa: 'عنوان باکس سفارش فوری', labelEn: 'Express box title', source: L('ثبت فوری سفارش در کمتر از ۱ دقیقه', 'Wrap Up & Dispatch in 60 Seconds') },
-  { key: 'hero.expressBadge', section: 'hero', labelFa: 'نشان ۰٪ سود کالا', labelEn: 'Zero-markup badge (express box)', source: L('۰٪ سود پنهان کالا', '0% Item Markup') },
-  { key: 'hero.step1Title', section: 'hero', labelFa: 'گام ۱ — عنوان', labelEn: 'Step 1 — title', source: L('۱. سهولت', '1. Ease') },
-  { key: 'hero.step1Sub', section: 'hero', labelFa: 'گام ۱ — توضیح', labelEn: 'Step 1 — caption', source: L('کلیکی یا صوتی', 'Click or Voice') },
-  { key: 'hero.step2Title', section: 'hero', labelFa: 'گام ۲ — عنوان', labelEn: 'Step 2 — title', source: L('۲. آسایش', '2. Comfort') },
-  { key: 'hero.step2Sub', section: 'hero', labelFa: 'گام ۲ — توضیح', labelEn: 'Step 2 — caption', source: L('با فاکتور رسمی', 'Store Receipt') },
-  { key: 'hero.step3Title', section: 'hero', labelFa: 'گام ۳ — عنوان', labelEn: 'Step 3 — title', source: L('۳. آرامش', '3. Peace') },
-  { key: 'hero.step3Sub', section: 'hero', labelFa: 'گام ۳ — توضیح', labelEn: 'Step 3 — caption', source: L('گزارش خانواده', 'Family Report') },
-  { key: 'hero.metricPillarsTitle', section: 'hero', labelFa: 'کارت شاخص ۱ — عنوان (ستون‌ها)', labelEn: 'Metric card 1 — title (pillars)', source: { kind: 'locale', path: 'hero.metricPillarsTitle' } },
-  { key: 'hero.metricPillarsSub', section: 'hero', labelFa: 'کارت شاخص ۱ — توضیح', labelEn: 'Metric card 1 — caption', source: { kind: 'locale', path: 'hero.metricPillarsSub' } },
-  { key: 'hero.metricReceiptTitle', section: 'hero', labelFa: 'کارت شاخص ۲ — عنوان (فاکتور)', labelEn: 'Metric card 2 — title (receipt)', source: { kind: 'locale', path: 'hero.metricReceiptTitle' } },
-  { key: 'hero.metricReceiptSub', section: 'hero', labelFa: 'کارت شاخص ۲ — توضیح', labelEn: 'Metric card 2 — caption', source: { kind: 'locale', path: 'hero.metricReceiptSub' } },
-  { key: 'hero.metricGatewaysTitle', section: 'hero', labelFa: 'کارت شاخص ۳ — عنوان (درگاه‌ها)', labelEn: 'Metric card 3 — title (gateways)', source: { kind: 'locale', path: 'hero.metricGatewaysTitle' } },
-  { key: 'hero.metricGatewaysSub', section: 'hero', labelFa: 'کارت شاخص ۳ — توضیح', labelEn: 'Metric card 3 — caption', source: { kind: 'locale', path: 'hero.metricGatewaysSub' } },
-  { key: 'hero.metricReportTitle', section: 'hero', labelFa: 'کارت شاخص ۴ — عنوان (گزارش)', labelEn: 'Metric card 4 — title (family update)', source: { kind: 'locale', path: 'hero.metricReportTitle' } },
-  { key: 'hero.metricReportSub', section: 'hero', labelFa: 'کارت شاخص ۴ — توضیح', labelEn: 'Metric card 4 — caption', source: { kind: 'locale', path: 'hero.metricReportSub' } },
+  { key: 'hero.consultCta', section: 'hero', labelFa: 'دکمه درخواست مشاوره (هیرو)', labelEn: 'Consultation request button (hero)', source: L('درخواست مشاوره', 'Request Consultation') },
+  { key: 'hero.serviceNames', section: 'hero', labelFa: 'نام شش خدمت در هیرو (با «·» جدا شود)', labelEn: 'Six service names in the hero (separate with ·)', source: { kind: 'locale', path: 'hero.serviceNames' } },
+  { key: 'hero.trustDistricts', section: 'hero', labelFa: 'نوار اعتماد — مناطق تحت پوشش', labelEn: 'Trust strip — coverage districts', source: { kind: 'locale', path: 'hero.trustDistricts' } },
+  { key: 'hero.trustCompanion', section: 'hero', labelFa: 'نوار اعتماد — همراه انسانی', labelEn: 'Trust strip — human companionship', source: { kind: 'locale', path: 'hero.trustCompanion' } },
+  { key: 'hero.trustReport', section: 'hero', labelFa: 'نوار اعتماد — گزارش تصویری', labelEn: 'Trust strip — photo report', source: { kind: 'locale', path: 'hero.trustReport' } },
 
   // ------------------------------------------------------- services
   { key: 'services.eyebrow', section: 'services', labelFa: 'برچسب بالای عنوان خدمات', labelEn: 'Services section eyebrow', source: L('انتخاب آسان در ۳ ستون اصلی', '3 Simple Pillars · Choose & Go') },
@@ -144,7 +133,7 @@ const MANIFEST = [
   { key: 'supermarket.titleHighlight', section: 'supermarket', labelFa: 'عنوان سوپرمارکت — بخش برجسته (طلایی)', labelEn: 'Supermarket title — highlight (gold)', source: L('آسا خوراک', 'Family Market') },
 
   // ------------------------------------------------------- packages
-  { key: 'packages.eyebrow', section: 'packages', labelFa: 'برچسب بالای عنوان بسته‌ها', labelEn: 'Packages section eyebrow', source: L('ابزارهای هوشمند برنامه‌ریزی و شفافیت مالی آسا (آسایش · سهولت · آرامش)', 'ASA Smart Family Planning & Financial Transparency Suite') },
+  { key: 'packages.eyebrow', section: 'packages', labelFa: 'برچسب بالای عنوان بسته‌ها', labelEn: 'Packages section eyebrow', source: L('ابزارهای هوشمند برنامه‌ریزی و شفافیت مالی آسا', 'ASA Smart Family Planning & Financial Transparency Suite') },
   { key: 'packages.title', section: 'packages', labelFa: 'عنوان بسته‌ها — بخش اول', labelEn: 'Packages title — first part', source: L('اشتراک ماهانه، تقویم مناسبت‌ها و', 'Monthly Plans, Occasion Calendar &') },
   { key: 'packages.titleHighlight', section: 'packages', labelFa: 'عنوان بسته‌ها — بخش برجسته (طلایی)', labelEn: 'Packages title — highlight (gold)', source: L('شفافیت ۱۰۰٪ فاکتور', 'Zero-Markup Proof') },
 
@@ -158,7 +147,7 @@ const MANIFEST = [
   { key: 'familyUpdate.title', section: 'familyUpdate', labelFa: 'عنوان نمونه گزارش خانواده', labelEn: 'Sample family update title', source: L('گزارش مستند به همراه تصویر فاکتور رسمی', 'Documented Summary & Official Store Receipt') },
 
   // --------------------------------------------------- testimonials
-  { key: 'testimonials.title', section: 'testimonials', labelFa: 'عنوان بخش تجربه خانواده‌ها', labelEn: 'Testimonials section title', source: L('تجربه خانواده‌ها با آسا (آسایش · سهولت · آرامش)', 'What Families Say About ASA') },
+  { key: 'testimonials.title', section: 'testimonials', labelFa: 'عنوان بخش تجربه خانواده‌ها', labelEn: 'Testimonials section title', source: L('تجربه خانواده‌ها با آسا', 'What Families Say About ASA') },
 
   // ------------------------------------------------------------ faq
   { key: 'faq.title', section: 'faq', labelFa: 'عنوان بخش پرسش‌های متداول', labelEn: 'FAQ section title', source: L('پرسش‌های متداول', 'Frequently Asked Questions') },
@@ -200,6 +189,9 @@ const MANIFEST_STEP2 = [
   { key: 'header.logoMotion', section: 'header', labelFa: 'دکمه لوگوموشن', labelEn: 'Logo Motion button', source: { kind: 'locale', path: 'header.logoMotion' } },
   { key: 'header.standaloneHtml', section: 'header', labelFa: 'دکمه دانلود فایل HTML مستقل', labelEn: 'Standalone HTML button', source: { kind: 'locale', path: 'header.standaloneHtml' } },
   { key: 'header.livePricesConnected', section: 'header', labelFa: 'پیام اتصال قیمت روز ({count} = تعداد فروشگاه)', labelEn: 'Live prices message ({count} = store count)', source: { kind: 'locale', path: 'header.livePricesConnected' } },
+  { key: 'header.themeToggleLabel', section: 'header', labelFa: 'برچسب دکمه تغییر تم', labelEn: 'Theme toggle label', source: { kind: 'locale', path: 'header.themeToggleLabel' } },
+  { key: 'header.themeLight', section: 'header', labelFa: 'دکمه تم روشن', labelEn: 'Light theme button', source: { kind: 'locale', path: 'header.themeLight' } },
+  { key: 'header.themeDark', section: 'header', labelFa: 'دکمه تم تیره', labelEn: 'Dark theme button', source: { kind: 'locale', path: 'header.themeDark' } },
   { key: 'breadcrumbs.services', section: 'header', labelFa: 'مسیر راهنما — خدمات', labelEn: 'Breadcrumb — services', source: { kind: 'locale', path: 'breadcrumbs.services' } },
   { key: 'breadcrumbs.supermarket', section: 'header', labelFa: 'مسیر راهنما — سوپرمارکت', labelEn: 'Breadcrumb — supermarket', source: { kind: 'locale', path: 'breadcrumbs.supermarket' } },
   { key: 'breadcrumbs.team', section: 'header', labelFa: 'مسیر راهنما — همراهان ما', labelEn: 'Breadcrumb — team', source: { kind: 'locale', path: 'breadcrumbs.team' } },
