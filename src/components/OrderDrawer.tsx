@@ -39,7 +39,11 @@ import { downloadOfficialAsaDossier } from '../utils/pdfDossierGenerator';
 import { ParentCareProfile } from './ParentCareProfileModal';
 import { EXPANSION_TEHRAN_DISTRICTS } from './WaitlistJoinModal';
 import { useLocalization } from '../i18n/LocalizationContext';
-import { SIGN_IN_REQUIRED_ERROR } from '../lib/createOrder';
+import {
+  SIGN_IN_REQUIRED_ERROR,
+  tomanToUsdDisplayBase,
+} from '../lib/createOrder';
+import type { LivePackage } from './FamilyPeaceSuite';
 
 export interface LastOrderSnapshot {
   referenceCode: string;
@@ -65,6 +69,8 @@ export interface OrderDispatchDetails {
   hasVoiceNote: boolean;
   passThroughTotalUsd: number;
   asaServiceFeeUsd: number;
+  /** public.packages.id when the basket was started from a package card. */
+  packageId?: string | null;
 }
 
 interface OrderDrawerProps {
@@ -78,6 +84,13 @@ interface OrderDrawerProps {
   selectedServices: EstateService[];
   onAddService?: (service: EstateService) => void;
   onRemoveService: (serviceId: string) => void;
+  /**
+   * Live Hamrah package pre-filled via "Start with this package".
+   * On submit it becomes its own real order (stored in exact IRR —
+   * see the currency decision in src/lib/createOrder.ts).
+   */
+  selectedPackage?: LivePackage | null;
+  onRemovePackage?: () => void;
   cartProducts: { product: GroceryProduct; quantity: number }[];
   onUpdateProductQuantity: (product: GroceryProduct, delta: number) => void;
   onClearAll: () => void;
@@ -143,6 +156,8 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   selectedServices,
   onAddService,
   onRemoveService,
+  selectedPackage = null,
+  onRemovePackage,
   cartProducts,
   onUpdateProductQuantity,
   onClearAll,
@@ -541,11 +556,26 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
     0
   );
 
-  const asaGroceryCoordinationFee =
-    cartProducts.length > 0 && selectedServices.length === 0 ? 12 : 0;
+  // A selected package joins the drawer's USD display-base totals via
+  // the exact inverse of the IRR display rate; the stored package
+  // order itself is exact IRR (price_toman × 10) — see createOrder.ts.
+  const hasPackage = !!selectedPackage;
+  const packageUsd =
+    selectedPackage?.price_toman != null
+      ? tomanToUsdDisplayBase(selectedPackage.price_toman)
+      : 0;
 
-  const totalAsaServiceFee = servicesTotal + asaGroceryCoordinationFee;
+  const asaGroceryCoordinationFee =
+    cartProducts.length > 0 && selectedServices.length === 0 && !hasPackage
+      ? 12
+      : 0;
+
+  const totalAsaServiceFee =
+    servicesTotal + packageUsd + asaGroceryCoordinationFee;
   const grandTotal = groceriesPassThroughTotal + totalAsaServiceFee;
+
+  const basketEmpty =
+    selectedServices.length === 0 && cartProducts.length === 0 && !hasPackage;
 
   const activeGatewayObj =
     paymentGateways.find((g) => g.id === selectedGatewayId) || paymentGateways[0];
@@ -553,7 +583,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   const handleConfirmOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
-    if (selectedServices.length === 0 && cartProducts.length === 0) {
+    if (basketEmpty) {
       setOrderError(t('errors.emptyBasket'));
       return;
     }
@@ -582,6 +612,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
       hasVoiceNote: hasParentVoiceNote,
       passThroughTotalUsd: groceriesPassThroughTotal,
       asaServiceFeeUsd: totalAsaServiceFee,
+      packageId: selectedPackage?.id ?? null,
     };
 
     // Phase C: the order only "exists" once Supabase has created it —
@@ -623,6 +654,22 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
       : selectedZone?.nameEn || 'Tehran, Zafaranieh';
 
     const summaryRows = [
+      ...(selectedPackage
+        ? [
+            {
+              title: isFa ? selectedPackage.name_fa : selectedPackage.name_en,
+              qtyOrType: t('checkout.selectedPackage'),
+              priceFormatted:
+                selectedPackage.price_toman != null
+                  ? t('checkout.packagePriceToman', {
+                      amount: selectedPackage.price_toman.toLocaleString(
+                        isFa ? 'fa-IR' : 'en-US'
+                      ),
+                    })
+                  : '',
+            },
+          ]
+        : []),
       ...selectedServices.map((s) => ({
         title: isFa ? s.titleFa : s.title,
         qtyOrType: isFa ? 'خدمت تخصصی آسا' : 'Asa Service',
@@ -1000,7 +1047,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     </div>
                   </div>
                 </motion.div>
-              ) : selectedServices.length === 0 && cartProducts.length === 0 ? (
+              ) : basketEmpty ? (
                 <div className="py-10 text-center space-y-4">
                   <Sparkles className="w-7 h-7 text-[#C8A96A] mx-auto opacity-75" />
                   <h4 className="font-serif text-xl text-[#F5F2EB]">
@@ -1028,6 +1075,49 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 </div>
               ) : (
                 <>
+                  {/* 0. Selected Live Hamrah Package (direct package start) */}
+                  {selectedPackage && (
+                    <div>
+                      <div className="flex items-center justify-between mb-2.5">
+                        <h4 className="text-xs uppercase tracking-[0.14em] text-[#C8A96A] font-semibold">
+                          {t('checkout.selectedPackage')}
+                        </h4>
+                      </div>
+                      <div className="bg-[#151816] border border-[#C8A96A]/50 p-3 flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-serif text-sm sm:text-base text-[#F5F2EB] truncate">
+                            {isFa ? selectedPackage.name_fa : selectedPackage.name_en}
+                          </p>
+                          {selectedPackage.visits_included != null && (
+                            <p className="text-[11px] text-[#9E988E]">
+                              {t('checkout.packageVisitsPerMonth', {
+                                count: selectedPackage.visits_included,
+                              })}
+                            </p>
+                          )}
+                          {selectedPackage.price_toman != null && (
+                            <p className="text-[11px] text-[#C8A96A] font-mono">
+                              {t('checkout.packagePriceToman', {
+                                amount: selectedPackage.price_toman.toLocaleString(
+                                  isFa ? 'fa-IR' : 'en-US'
+                                ),
+                              })}
+                            </p>
+                          )}
+                        </div>
+                        {onRemovePackage && (
+                          <button
+                            onClick={onRemovePackage}
+                            aria-label="Remove package"
+                            className="text-[#9E988E] hover:text-[#C85A5A] p-1.5 transition-colors cursor-pointer shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
                   {/* 1. Reserved Asa Services */}
                   {selectedServices.length > 0 && (
                     <div>
@@ -1473,7 +1563,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
             </div>
 
             {/* Drawer Footer Summary with Multi-Currency Breakdown */}
-            {!orderSubmitted && (selectedServices.length > 0 || cartProducts.length > 0) && (
+            {!orderSubmitted && !basketEmpty && (
               <div className="p-4 sm:p-6 bg-[#151816] border-t border-white/10 space-y-3.5">
                 <div className="space-y-1 text-xs">
                   <div className="flex justify-between text-[#9E988E]">

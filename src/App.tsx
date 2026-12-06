@@ -83,6 +83,7 @@ import {
   FamilyPeaceSuite,
   PeaceSubscriptionTier,
   SavedFamilyOccasion,
+  type LivePackage,
 } from './components/FamilyPeaceSuite';
 import {
   AuthProfileModal,
@@ -93,6 +94,7 @@ import { supabase, type Profile, type AppRole } from './lib/supabase';
 import {
   createCheckoutOrders,
   SIGN_IN_REQUIRED_ERROR,
+  tomanToUsdDisplayBase,
 } from './lib/createOrder';
 import { useSiteContent } from './lib/useSiteContent';
 import { useLiveProducts } from './lib/useLiveProducts';
@@ -565,6 +567,18 @@ export default function App() {
   });
   const [isOrderDrawerOpen, setIsOrderDrawerOpen] = useState(false);
 
+  // Direct package start: a live Hamrah package chosen on its card
+  // ("Start with this package") pre-fills the drawer and, on submit,
+  // becomes its own real order (see createOrder.ts, shape 3).
+  const [selectedPackage, setSelectedPackage] = useState<LivePackage | null>(
+    null
+  );
+
+  const handleStartWithPackage = (pkg: LivePackage) => {
+    setSelectedPackage(pkg);
+    setIsOrderDrawerOpen(true);
+  };
+
   // Real-time Order Tracking Modal state
   const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
   const [activeTrackedOrder, setActiveTrackedOrder] =
@@ -634,6 +648,7 @@ export default function App() {
   const handleClearAll = () => {
     setSelectedServiceIds([]);
     setCartQuantities({});
+    setSelectedPackage(null);
   };
 
   // Phase C: submitting the drawer creates REAL orders in Supabase
@@ -654,6 +669,15 @@ export default function App() {
       currency,
       services: selectedServices,
       products: cartProducts,
+      pkg: selectedPackage
+        ? {
+            id: selectedPackage.id,
+            nameFa: selectedPackage.name_fa,
+            nameEn: selectedPackage.name_en,
+            priceToman: selectedPackage.price_toman,
+            visitsIncluded: selectedPackage.visits_included,
+          }
+        : null,
       recipientName: details.recipientName,
       residenceAddress: details.residenceAddress,
       deliveryWindow: details.deliveryWindow,
@@ -682,14 +706,18 @@ export default function App() {
 
   const totalOrderCount =
     selectedServices.length +
-    cartProducts.reduce((acc, item) => acc + item.quantity, 0);
+    cartProducts.reduce((acc, item) => acc + item.quantity, 0) +
+    (selectedPackage ? 1 : 0);
 
   const combinedTotalValue =
     selectedServices.reduce((acc, s) => acc + s.price, 0) +
     cartProducts.reduce(
       (acc, item) => acc + item.product.price * item.quantity,
       0
-    );
+    ) +
+    (selectedPackage?.price_toman != null
+      ? tomanToUsdDisplayBase(selectedPackage.price_toman)
+      : 0);
 
   const stageBadgesFa = [
     'هماهنگی تلفنی',
@@ -1829,6 +1857,7 @@ export default function App() {
       <FamilyPeaceSuite
         lang={lang}
         currency={currency}
+        onStartWithPackage={handleStartWithPackage}
         onEnrollSubscription={(tier: PeaceSubscriptionTier) => {
           setSelectedServiceIds(tier.serviceIdsToEnroll);
           setCartQuantities(tier.productIdsToEnroll);
@@ -2307,6 +2336,8 @@ export default function App() {
         selectedServices={selectedServices}
         onAddService={handleAddServiceOnly}
         onRemoveService={handleRemoveService}
+        selectedPackage={selectedPackage}
+        onRemovePackage={() => setSelectedPackage(null)}
         cartProducts={cartProducts}
         onUpdateProductQuantity={handleUpdateQuantity}
         onClearAll={handleClearAll}

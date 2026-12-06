@@ -15,13 +15,34 @@
  *      cart item, and a payments row (method 'manual_transfer',
  *      status 'awaiting_confirmation') for the manual-confirmation
  *      workflow — ASA has no online gateway yet.
+ *   3. Direct package start ("Start with this package" on a live
+ *      Hamrah package card): its own consultation-first order with
+ *      service_id='hamrah', status 'request', NO payments row, and
+ *      exactly one order_items row — the bilingual package name with
+ *      item_note = the packages.id, so the coordinator board can trace
+ *      the request back to the exact package. No subscription or
+ *      visit credits are issued here; those follow the coordinator's
+ *      manual payment confirmation, exactly like a service request.
  *
- * A basket holding both creates both orders. Amounts are stored in the
- * currency the UI presents (the drawer's selected display currency):
- * the drawer's internal math is a USD display base, converted here at
- * the same rates formatPrice uses (EUR ×0.92, IRR ×600,000).
- * store_receipt_total stays null on the Khoraak order until the real
- * market receipt exists; its grand_total is the on-screen estimate.
+ * A basket holding several shapes creates one order per shape.
+ * Amounts are stored in the currency the UI presents (the drawer's
+ * selected display currency): the drawer's internal math is a USD
+ * display base, converted here at the same rates formatPrice uses
+ * (EUR ×0.92, IRR ×600,000). store_receipt_total stays null on the
+ * Khoraak order until the real market receipt exists; its grand_total
+ * is the on-screen estimate.
+ *
+ * CURRENCY DECISION (package orders only): a package's canonical
+ * price lives in public.packages.price_toman (Toman). The package
+ * order is therefore ALWAYS stored with currency 'IRR' and
+ * grand_total = price_toman × 10 — an exact integer with no FX
+ * rounding — regardless of the drawer's display currency. Routing it
+ * through the USD display base instead would store a rounded,
+ * rate-dependent figure the coordinator could not reconcile back to
+ * the package's Toman price when quoting. The drawer still shows the
+ * package inside its multi-currency totals via the USD display base
+ * (price_toman ÷ 60,000, the exact inverse of the IRR rate), but the
+ * stored order — the number the quote is built from — is exact IRR.
  *
  * RLS (Phase 1 policies): the signed-in family account inserts orders
  * only for itself and only at status 'request', items only into its
@@ -39,6 +60,20 @@ import type {
 /** Sentinel error message: the caller must prompt sign-in first. */
 export const SIGN_IN_REQUIRED_ERROR = 'asa-sign-in-required';
 
+/**
+ * A live Hamrah package chosen via "Start with this package"
+ * (public.packages row, as mapped by the caller from LivePackage).
+ */
+export interface PackageSelection {
+  /** public.packages.id — stored as the order item's item_note. */
+  id: string;
+  nameFa: string;
+  nameEn: string;
+  /** Canonical package price in Toman (packages.price_toman). */
+  priceToman: number | null;
+  visitsIncluded: number | null;
+}
+
 export interface CreateOrderInput {
   /** Supabase Auth user id (=== public.profiles.id === orders.account_id). */
   accountId: string;
@@ -46,6 +81,8 @@ export interface CreateOrderInput {
   currency: CurrencyCode;
   services: EstateService[];
   products: { product: GroceryProduct; quantity: number }[];
+  /** Optional live package started directly from its package card. */
+  pkg?: PackageSelection | null;
   recipientName: string;
   residenceAddress: string;
   deliveryWindow: string;
@@ -92,6 +129,18 @@ export function convertFromUsdBase(
   if (currency === 'EUR') return Math.round(usdAmount * 0.92 * 100) / 100;
   if (currency === 'IRR') return Math.round(usdAmount * 600000);
   return Math.round(usdAmount * 100) / 100;
+}
+
+/**
+ * Toman per one USD of display base — the exact inverse of the IRR
+ * display rate above (IRR 600,000 per USD ÷ 10 IRR per Toman). Used
+ * ONLY for drawer display math; package orders themselves are stored
+ * in exact IRR (see the currency decision in the file header).
+ */
+export const TOMAN_PER_USD_DISPLAY_BASE = 60000;
+
+export function tomanToUsdDisplayBase(toman: number): number {
+  return toman / TOMAN_PER_USD_DISPLAY_BASE;
 }
 
 function bilingualName(nameFa: string, nameEn: string): string {
@@ -196,6 +245,7 @@ export async function createCheckoutOrders(
     currency,
     services,
     products,
+    pkg,
     recipientName,
     residenceAddress,
     deliveryWindow,
@@ -265,8 +315,9 @@ export async function createCheckoutOrders(
       0
     );
     // Same rule as the drawer: the grocery coordination fee applies
-    // only when no ASA service is part of the same basket.
-    const coordinationFeeUsd = services.length === 0 ? 12 : 0;
+    // only when no ASA service (catalogue service or package) is part
+    // of the same basket.
+    const coordinationFeeUsd = services.length === 0 && !pkg ? 12 : 0;
     const grandTotal = convertFromUsdBase(
       passThroughUsd + coordinationFeeUsd,
       currency
@@ -311,8 +362,44 @@ export async function createCheckoutOrders(
     if (paymentError) throw paymentError;
   }
 
+  // 3) Direct package start — consultation-first, like a service
+  // request: NO payments row (no quote exists yet) and no subscription
+  // or visit credits are issued in this slice. Stored in exact IRR
+  // (price_toman × 10) per the currency decision in the file header,
+  // NOT in the drawer's display currency.
+  let packageReference: string | null = null;
+  if (pkg) {
+    const packageTotalIrr =
+      pkg.priceToman != null ? Math.round(pkg.priceToman * 10) : null;
+
+    const created = await insertOrder(
+      {
+        ...shared,
+        currency: 'IRR',
+        service_id: 'hamrah',
+        store_receipt_total: null,
+        asa_service_fee: packageTotalIrr,
+        grand_total: packageTotalIrr,
+      },
+      [
+        {
+          item_name: bilingualName(pkg.nameFa, pkg.nameEn),
+          quantity: 1,
+          substitution_rule: 'ask_me' as SubstitutionRule,
+          // packages.id keeps the item traceable to the exact live
+          // package the family started with.
+          item_note: pkg.id,
+          store_price: null,
+        },
+      ]
+    );
+    orderIds.push(created.id);
+    referenceCodes.push(created.reference_code);
+    packageReference = created.reference_code;
+  }
+
   return {
-    referenceCode: servicesReference ?? referenceCodes[0],
+    referenceCode: packageReference ?? servicesReference ?? referenceCodes[0],
     referenceCodes,
     orderIds,
   };

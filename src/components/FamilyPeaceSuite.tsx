@@ -22,6 +22,7 @@ import {
 } from '../data/catalogData';
 import { supabase } from '../lib/supabase';
 import { useSiteContent } from '../lib/useSiteContent';
+import { useLocalization } from '../i18n/LocalizationContext';
 
 /** Live row from public.packages — prices are managed in the admin panel. */
 export interface LivePackage {
@@ -177,6 +178,12 @@ interface FamilyPeaceSuiteProps {
   onEnrollSubscription: (tier: PeaceSubscriptionTier) => void;
   onScheduleOccasionGift: (occasion: SavedFamilyOccasion) => void;
   onOpenParentProfile: () => void;
+  /**
+   * Direct package start: pre-fills the order drawer with this live
+   * package; submitting the drawer creates a real consultation-first
+   * order for it (see src/lib/createOrder.ts, shape 3).
+   */
+  onStartWithPackage?: (pkg: LivePackage) => void;
 }
 
 type SuiteTab = 'subscription' | 'calculator' | 'occasions' | 'proof';
@@ -187,8 +194,10 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
   onEnrollSubscription,
   onScheduleOccasionGift,
   onOpenParentProfile,
+  onStartWithPackage,
 }) => {
   const isFa = lang === 'fa';
+  const { t } = useLocalization();
 
   // CMS step 1: admin-editable section copy (Admin → Content), falling
   // back to the built-in strings below. See src/lib/useSiteContent.ts.
@@ -565,6 +574,15 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                       {isFa ? 'تومان' : 'Toman'}
                     </span>
                   </span>
+                )}
+                {onStartWithPackage && (
+                  <button
+                    type="button"
+                    onClick={() => onStartWithPackage(pkg)}
+                    className="w-full mt-2 py-2 border border-[#C8A96A] text-[#C8A96A] hover:bg-[#C8A96A] hover:text-[#0D0F0E] text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    {t('packages.startWithPackage')}
+                  </button>
                 )}
               </div>
             ))}
