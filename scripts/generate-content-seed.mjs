@@ -122,10 +122,12 @@ const MANIFEST = [
   { key: 'hero.trustReport', section: 'hero', labelFa: 'نوار اعتماد — گزارش تصویری', labelEn: 'Trust strip — photo report', source: { kind: 'locale', path: 'hero.trustReport' } },
 
   // ------------------------------------------------------- services
-  { key: 'services.eyebrow', section: 'services', labelFa: 'برچسب بالای عنوان خدمات', labelEn: 'Services section eyebrow', source: L('انتخاب آسان در ۳ ستون اصلی', '3 Simple Pillars · Choose & Go') },
-  { key: 'services.title', section: 'services', labelFa: 'عنوان خدمات — بخش اول', labelEn: 'Services title — first part', source: L('خدمات', 'Asa') },
-  { key: 'services.titleHighlight', section: 'services', labelFa: 'عنوان خدمات — بخش برجسته (طلایی)', labelEn: 'Services title — highlight (gold)', source: L('آسا', 'Tehran') },
-  { key: 'services.titleSuffix', section: 'services', labelFa: 'عنوان خدمات — بخش پایانی', labelEn: 'Services title — final part', source: L(' در تهران', ' Services') },
+  // Fix Package Phase 2 (2026-12-06): the old 3-pillar services
+  // section was replaced by the six-services selector, so its heading
+  // keys (services.eyebrow/title/titleHighlight/titleSuffix) left the
+  // manifest — their site_content rows were deleted live with this
+  // phase. The six services' copy lives in the step-3 manifest below
+  // (section "sixServices", keys six.*).
 
   // ---------------------------------------------------- supermarket
   { key: 'supermarket.eyebrow', section: 'supermarket', labelFa: 'برچسب بالای عنوان سوپرمارکت', labelEn: 'Supermarket section eyebrow', source: L('آسا خوراک و سوپرمارکت خانواده · قیمت خالص فاکتور فروشگاه', 'Asa Khoraak & Family Supermarket · Exact Store Receipt Pricing') },
@@ -212,7 +214,9 @@ const MANIFEST_STEP2 = [
   { key: 'supermarket.bundlesNote', section: 'supermarket', labelFa: 'یادداشت بدون سود پنهان (کنار عنوان پکیج‌ها)', labelEn: 'Bundles zero-markup note', source: L('بدون حاشیه سود پنهان روی کالاها', '0% Hidden Markup on Groceries') },
 
   // --------------------------------------------------------- services
-  { key: 'services.searchPlaceholder', section: 'services', labelFa: 'متن راهنمای جستجوی خدمات', labelEn: 'Services search placeholder', source: L('جستجوی سریع خدمت (خرید، پزشک، غذا)...', 'Quick search (shopping, doctor, meal)...') },
+  // Fix Package Phase 2: services.searchPlaceholder left the manifest
+  // with the old services section (see the step-1 note above); its
+  // site_content row was deleted live with this phase.
 
   // ----------------------------------------------------- familyUpdate
   { key: 'familyUpdate.sampleFamily', section: 'familyUpdate', labelFa: 'نام خانواده نمونه در کارت گزارش', labelEn: 'Sample family name (report card)', source: L('خانواده نمونه (زعفرانیه)', 'Sample family (Zafaranieh)') },
@@ -377,3 +381,192 @@ on conflict (key) do nothing;
 
 writeFileSync(outPathStep2, sqlStep2, 'utf8');
 console.log(`Wrote ${rowsStep2.length} rows to ${outPathStep2}`);
+
+// ---- MANIFEST step 3 (Fix Package Phase 2: the six services) ----------
+// The six display services' content lives in src/data/sixServices.ts as
+// plain literals (SIX_SECTION_CONTENT + SIX_SERVICES_CONTENT); parse it
+// the same way as catalogData.ts above so the seeded values are the
+// rendered copy by construction. List fields (includes / excludes /
+// capabilities) are stored newline-joined — the public section splits
+// on '\n'. Per-service control keys (six.<slug>.active / .sort) are
+// 'raw' values, not copy: active=false hides a service, sort reorders.
+const sixTs = readFileSync(
+  join(repoRoot, 'src/data/sixServices.ts'),
+  'utf8'
+);
+function parseSix(name, open, close) {
+  const match = sixTs.match(
+    new RegExp(`export const ${name}(?:: [^=]+)? = (\\${open}[\\s\\S]*?\\n\\${close});`)
+  );
+  if (!match) throw new Error(`${name} not found in src/data/sixServices.ts`);
+  return new Function(`return (${match[1]});`)();
+}
+const SIX_SECTION = parseSix('SIX_SECTION_CONTENT', '{', '}');
+const SIX_SERVICES = parseSix('SIX_SERVICES_CONTENT', '[', ']');
+
+const sixSectionRow = (key, field, labelFa, labelEn, multiline = false) => ({
+  key,
+  section: 'sixServices',
+  labelFa,
+  labelEn,
+  multiline,
+  source: { kind: 'sixSection', field },
+});
+const sixSectionListRow = (key, field, labelFa, labelEn) => ({
+  key,
+  section: 'sixServices',
+  labelFa,
+  labelEn,
+  multiline: true,
+  source: { kind: 'sixSectionList', field },
+});
+const sixServiceRow = (svc, suffix, field, labelFa, labelEn, multiline = false) => ({
+  key: `six.${svc.slug}.${suffix}`,
+  section: 'sixServices',
+  labelFa: `${svc.nameFa} — ${labelFa}`,
+  labelEn: `${svc.nameEn} — ${labelEn}`,
+  multiline,
+  source: { kind: 'sixService', slug: svc.slug, field },
+});
+const sixServiceListRow = (svc, suffix, field, labelFa, labelEn) => ({
+  key: `six.${svc.slug}.${suffix}`,
+  section: 'sixServices',
+  labelFa: `${svc.nameFa} — ${labelFa}`,
+  labelEn: `${svc.nameEn} — ${labelEn}`,
+  multiline: true,
+  source: { kind: 'sixServiceList', slug: svc.slug, field },
+});
+
+const MANIFEST_STEP3 = [
+  sixSectionRow('six.eyebrow', 'eyebrow', 'برچسب بالای عنوان شش خدمت', 'Six services — eyebrow'),
+  sixSectionRow('six.title', 'title', 'عنوان بخش شش خدمت', 'Six services — title'),
+  sixSectionRow('six.positioning', 'positioning', 'متن جایگاه اسا (معرفی بخش)', 'ASA positioning (section intro)', true),
+  sixSectionRow('six.definition', 'definition', 'جمله تعریف اسا', 'ASA definition line'),
+  sixSectionRow('six.capabilitiesTitle', 'capabilitiesTitle', 'عنوان فهرست توانمندی‌ها', 'Capabilities list — title'),
+  sixSectionListRow('six.capabilities', 'capabilities', 'فهرست هشت‌گانه توانمندی‌ها (هر مورد یک خط)', 'Eight capabilities (one per line)'),
+  sixSectionRow('six.selectHint', 'selectHint', 'راهنمای انتخاب خدمت', 'Service selector hint'),
+  sixSectionRow('six.includesTitle', 'includesTitle', 'عنوان «شامل چه چیزهایی می‌شود»', '"What\'s included" heading'),
+  sixSectionRow('six.excludesTitle', 'excludesTitle', 'عنوان «شامل چه چیزهایی نمی‌شود»', '"What\'s not included" heading'),
+  sixSectionRow('six.priceBasisTitle', 'priceBasisTitle', 'عنوان «مبنای قیمت»', '"How it is priced" heading'),
+  sixSectionRow('six.consultCta', 'consultCta', 'دکمه درخواست مشاوره (داخل هر خدمت)', 'Consultation button (inside each service)'),
+  ...SIX_SERVICES.flatMap((svc, i) => [
+    sixServiceRow(svc, 'name', 'name', 'نام خدمت', 'Service name'),
+    sixServiceRow(svc, 'tagline', 'tagline', 'توضیح یک‌خطی (کارت انتخاب)', 'Tagline (selector card)'),
+    sixServiceRow(svc, 'description', 'description', 'توضیح کامل (متن همکار)', 'Full description (colleague text)', true),
+    sixServiceListRow(svc, 'includes', 'includes', 'شامل می‌شود (هر مورد یک خط)', 'Included (one item per line)'),
+    sixServiceListRow(svc, 'excludes', 'excludes', 'شامل نمی‌شود (هر مورد یک خط)', 'Not included (one item per line)'),
+    sixServiceRow(svc, 'priceBasis', 'priceBasis', 'مبنای قیمت', 'Price basis'),
+    sixServiceRow(svc, 'note', 'note', 'یادداشت مرزی (فقط سلامت: مرز غیردرمانی)', 'Boundary note (Salamat only: non-medical note)', true),
+    {
+      key: `six.${svc.slug}.active`,
+      section: 'sixServices',
+      labelFa: `${svc.nameFa} — نمایش در سایت (true یا false)`,
+      labelEn: `${svc.nameEn} — visible on the site (true or false)`,
+      source: { kind: 'raw', fa: 'true', en: 'true' },
+    },
+    {
+      key: `six.${svc.slug}.sort`,
+      section: 'sixServices',
+      labelFa: `${svc.nameFa} — ترتیب نمایش (عدد)`,
+      labelEn: `${svc.nameEn} — display order (number)`,
+      source: { kind: 'raw', fa: `${i + 1}`, en: `${i + 1}` },
+    },
+  ]),
+];
+
+const resolveStep3 = (manifest) =>
+  manifest.map((entry) => {
+    const s = entry.source;
+    let fa;
+    let en;
+    const checkLines = (value, langLabel) => {
+      for (const line of value.split('\n')) {
+        if (line.trim() && !srcBlob.includes(line)) {
+          failures.push(`${entry.key}: ${langLabel} line not found verbatim in src: ${line}`);
+        }
+      }
+    };
+    if (s.kind === 'sixSection' || s.kind === 'sixSectionList') {
+      fa = SIX_SECTION[`${s.field}Fa`];
+      en = SIX_SECTION[`${s.field}En`];
+      if (s.kind === 'sixSectionList') {
+        if (!Array.isArray(fa) || !Array.isArray(en)) {
+          failures.push(`${entry.key}: SIX_SECTION_CONTENT.${s.field} is not a list`);
+          fa = en = '';
+        } else {
+          fa = fa.join('\n');
+          en = en.join('\n');
+          checkLines(fa, 'fa');
+          checkLines(en, 'en');
+        }
+      } else if (typeof fa !== 'string' || typeof en !== 'string') {
+        failures.push(`${entry.key}: SIX_SECTION_CONTENT.${s.field}Fa/En not found`);
+      } else {
+        if (!srcBlob.includes(fa)) failures.push(`${entry.key}: fa value not found verbatim in src`);
+        if (!srcBlob.includes(en)) failures.push(`${entry.key}: en value not found verbatim in src`);
+      }
+    } else if (s.kind === 'sixService' || s.kind === 'sixServiceList') {
+      const svc = SIX_SERVICES.find((x) => x.slug === s.slug);
+      fa = svc[`${s.field}Fa`];
+      en = svc[`${s.field}En`];
+      if (s.kind === 'sixServiceList') {
+        if (!Array.isArray(fa) || !Array.isArray(en)) {
+          failures.push(`${entry.key}: SIX_SERVICES_CONTENT.${s.slug}.${s.field} is not a list`);
+          fa = en = '';
+        } else {
+          fa = fa.join('\n');
+          en = en.join('\n');
+          checkLines(fa, 'fa');
+          checkLines(en, 'en');
+        }
+      } else if (typeof fa !== 'string' || typeof en !== 'string') {
+        failures.push(`${entry.key}: SIX_SERVICES_CONTENT.${s.slug}.${s.field}Fa/En not found`);
+      } else if (fa !== '') {
+        if (!srcBlob.includes(fa)) failures.push(`${entry.key}: fa value not found verbatim in src`);
+        if (!srcBlob.includes(en)) failures.push(`${entry.key}: en value not found verbatim in src`);
+      }
+    } else {
+      // 'raw' control values (active / sort) — not copy, no src check.
+      fa = s.fa;
+      en = s.en;
+    }
+    return { ...entry, fa, en };
+  });
+
+const rowsStep3 = resolveStep3(MANIFEST_STEP3);
+if (failures.length) {
+  console.error('Seed generator self-check FAILED (step 3):');
+  failures.forEach((f) => console.error('  - ' + f));
+  process.exit(1);
+}
+
+// ---- emit SQL (step 3: ONLY the new rows) ------------------------------
+const outPathStep3 = resolve(scriptDir, '..', '..', 'ASA-cms-step3-seed.sql');
+const sqlStep3 = `-- =====================================================================
+-- ASA — CMS step 3 seed: public.site_content (Fix Package Phase 2)
+-- GENERATED by scripts/generate-content-seed.mjs — do not hand-edit;
+-- change src/data/sixServices.ts (or the step-3 manifest) and re-run
+-- the generator instead.
+--
+-- STATUS: see the PR — run into ASA-Website-EU via the Management API.
+-- Idempotent: ON CONFLICT (key) DO NOTHING — re-running never
+-- overwrites an admin's later edits.
+-- Contains ONLY the rows added in Fix Package Phase 2: the six
+-- display services (section "sixServices", keys six.*) — names,
+-- taglines, the colleague's descriptions, includes/excludes, price
+-- basis, the Salamat non-medical note, ASA positioning/definition,
+-- the eight capabilities, plus per-service visibility (active) and
+-- order (sort) controls. Values are the site's rendered copy, so
+-- seeding changes nothing visible; it makes the six services
+-- editable in Admin → Content.
+-- Rows: ${rowsStep3.length}
+-- =====================================================================
+
+insert into public.site_content (key, section, label_fa, label_en, value_fa, value_en, multiline)
+values
+${buildValuesSql(rowsStep3)}
+on conflict (key) do nothing;
+`;
+
+writeFileSync(outPathStep3, sqlStep3, 'utf8');
+console.log(`Wrote ${rowsStep3.length} rows to ${outPathStep3}`);
