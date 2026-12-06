@@ -26,6 +26,8 @@ import {
   Users,
   Clock,
   ArrowRightLeft,
+  ClipboardCheck,
+  HeartHandshake,
   Globe,
   Download,
   Search,
@@ -76,6 +78,8 @@ import { AdminProductsSection } from './AdminProductsSection';
 import { AdminContentSection } from './AdminContentSection';
 import { AdminOrdersSection } from './AdminOrdersSection';
 import { AdminCrmSection } from './AdminCrmSection';
+import { AdminReportsQaSection } from './AdminReportsQaSection';
+import { AdminCompanionsSection } from './AdminCompanionsSection';
 
 export interface PaymentGatewayConfig {
   id: 'gateway-intl-card' | 'gateway-shetab-irr' | 'gateway-crypto-transfer';
@@ -174,6 +178,8 @@ type AdminTab =
   | 'analytics'
   | 'live-ops'
   | 'crm'
+  | 'reports-qa'
+  | 'companions'
   | 'users'
   | 'market-sync'
   | 'services'
@@ -436,6 +442,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       id: 'crm',
       label: t('admin.tabs.crm'),
       icon: <TrendingUp className="w-4 h-4" />,
+    },
+    {
+      id: 'reports-qa',
+      label: t('admin.tabs.reportsQa'),
+      icon: <ClipboardCheck className="w-4 h-4" />,
+    },
+    {
+      id: 'companions',
+      label: t('admin.tabs.companions'),
+      icon: <HeartHandshake className="w-4 h-4" />,
     },
     {
       id: 'users',
@@ -971,6 +987,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
               {/* TAB: CRM PIPELINE (Phase A — Supabase public.leads) */}
               {activeTab === 'crm' && <AdminCrmSection lang={lang} />}
+
+              {/* TAB: VISIT REPORTS QA (Phase 4 — Supabase public.reports) */}
+              {activeTab === 'reports-qa' && (
+                <AdminReportsQaSection lang={lang} />
+              )}
+
+              {/* TAB: COMPANIONS ROSTER (Phase 4 — Supabase public.companions) */}
+              {activeTab === 'companions' && (
+                <AdminCompanionsSection lang={lang} />
+              )}
 
               {/* TAB 3: CUSTOMER PROFILES & PARENT CARE DOSSIERS MANAGEMENT */}
               {activeTab === 'users' && (
