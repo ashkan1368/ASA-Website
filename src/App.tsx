@@ -7,6 +7,7 @@ import {
   ChevronRight,
   ChevronLeft,
   Check,
+  ClipboardList,
   Globe,
   Activity,
   Film,
@@ -87,7 +88,8 @@ import {
   AuthProfileModal,
   RegisteredFamilyUser,
 } from './components/AuthProfileModal';
-import { supabase, type Profile } from './lib/supabase';
+import { CompanionFieldView } from './components/CompanionFieldView';
+import { supabase, type Profile, type AppRole } from './lib/supabase';
 import {
   createCheckoutOrders,
   SIGN_IN_REQUIRED_ERROR,
@@ -261,6 +263,13 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState<RegisteredFamilyUser | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
 
+  // Phase D: the raw profiles.role drives companion routing — the
+  // adapted UI role above collapses everything non-admin onto
+  // 'family_member', so the field view keys off this instead.
+  const [sessionRole, setSessionRole] = useState<AppRole | null>(null);
+  const [isFieldViewOpen, setIsFieldViewOpen] = useState<boolean>(false);
+  const fieldAutoOpenedFor = useRef<string | null>(null);
+
   useEffect(() => {
     let cancelled = false;
 
@@ -268,6 +277,7 @@ export default function App() {
       setSession(nextSession);
       if (!nextSession?.user) {
         setCurrentUser(null);
+        setSessionRole(null);
         return;
       }
       const { data } = await supabase
@@ -277,6 +287,7 @@ export default function App() {
         .maybeSingle();
       if (cancelled) return;
       const profile = (data as Profile | null) ?? null;
+      setSessionRole(profile?.role ?? null);
       setCurrentUser((prev) =>
         adaptSessionUser(nextSession.user, profile, prev)
       );
@@ -296,6 +307,24 @@ export default function App() {
       authSubscription.subscription.unsubscribe();
     };
   }, []);
+
+  // Phase D routing: a signed-in companion lands in the field view —
+  // that is their whole job surface on the phone. Auto-open once per
+  // companion sign-in; they can close it and reopen from the header.
+  useEffect(() => {
+    if (
+      sessionRole === 'companion' &&
+      currentUser &&
+      fieldAutoOpenedFor.current !== currentUser.id
+    ) {
+      fieldAutoOpenedFor.current = currentUser.id;
+      setIsFieldViewOpen(true);
+    }
+    if (!currentUser) {
+      fieldAutoOpenedFor.current = null;
+    }
+  }, [sessionRole, currentUser]);
+
   const [isWaitlistModalOpen, setIsWaitlistModalOpen] = useState<boolean>(false);
   const [waitlistDistrictCode, setWaitlistDistrictCode] = useState<
     string | undefined
@@ -821,6 +850,13 @@ export default function App() {
         onPrev={() => setTourStepIndex((prev) => Math.max(0, prev - 1))}
         onClose={() => setIsTourOpen(false)}
         onOpenOrderDrawerDemo={() => setIsOrderDrawerOpen(true)}
+      />
+
+      {/* Companion Field View (Phase D) — rendered for companions;
+          the view itself loads only the signed-in companion's work */}
+      <CompanionFieldView
+        isOpen={isFieldViewOpen}
+        onClose={() => setIsFieldViewOpen(false)}
       />
 
       {/* Comprehensive Admin Dashboard Modal */}
@@ -1383,6 +1419,18 @@ export default function App() {
                   : ct('header.signInOrJoin')}
               </span>
             </button>
+
+            {/* Companion Field View Trigger (Phase D, companions only) */}
+            {sessionRole === 'companion' && (
+              <button
+                type="button"
+                onClick={() => setIsFieldViewOpen(true)}
+                className="px-2.5 py-1 bg-[#0E5E46] border border-[#35B489]/60 hover:bg-[#35B489] hover:text-[#0D0F0E] text-[#F5F2EB] flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+              >
+                <ClipboardList className="w-3 h-3" />
+                <span>{ct('header.fieldView')}</span>
+              </button>
+            )}
 
             {/* Admin Dashboard Trigger */}
             <button
