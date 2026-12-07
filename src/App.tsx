@@ -51,6 +51,12 @@ import {
   CurrencyCode,
   formatPrice,
 } from './data/catalogData';
+import {
+  SIX_SERVICES_META,
+  SIX_SERVICES_CONTENT,
+  SIX_SERVICE_SLUGS,
+  SixServiceSlug,
+} from './data/sixServices';
 import { ServicesSection } from './components/ServicesSection';
 import { SupermarketSection } from './components/SupermarketSection';
 import { TeamSection } from './components/TeamSection';
@@ -441,6 +447,10 @@ export default function App() {
   // Lifted nested category states so the Breadcrumb Trail always reflects deep navigation
   const [selectedDept, setSelectedDept] =
     useState<ServiceDepartment>('All Divisions');
+  // Fix Package Phase 2: which of the six display services is open in
+  // the services section (hero anchors and the header flyout set this;
+  // the section's own selector toggles it).
+  const [openSixSlug, setOpenSixSlug] = useState<SixServiceSlug | null>(null);
   const [selectedCategory, setSelectedCategory] =
     useState<GroceryCategory>('All Provisions');
 
@@ -579,6 +589,30 @@ export default function App() {
         ? prev.filter((id) => id !== service.id)
         : [...prev, service.id]
     );
+  };
+
+  // Fix Package Phase 2: a display service's «درخواست مشاوره» CTA.
+  // The six display services map onto the three technical services
+  // (documented in src/data/sixServices.ts); the CTA pre-selects the
+  // mapped flagship technical service and opens the existing order
+  // drawer, whose submissions become 'request' orders — the ordering
+  // system itself is untouched.
+  const handleSixConsultation = (slug: SixServiceSlug) => {
+    const meta = SIX_SERVICES_META.find((m) => m.slug === slug);
+    const flagship = meta
+      ? servicesCatalog.find((s) => s.id === meta.flagshipServiceId)
+      : undefined;
+    if (flagship && !selectedServiceIds.includes(flagship.id)) {
+      handleToggleService(flagship);
+    }
+    setIsOrderDrawerOpen(true);
+  };
+
+  // Hero service-name anchors and the header flyout open the matching
+  // display service inside the services section (Phase 2 wiring).
+  const openSixService = (slug: SixServiceSlug) => {
+    setOpenSixSlug(slug);
+    scrollToSection('services');
   };
 
   const handleAddServiceOnly = (service: EstateService) => {
@@ -734,13 +768,19 @@ export default function App() {
         label: ct('breadcrumbs.services'),
         onClick: () => {
           setSelectedDept('All Divisions');
+          setOpenSixSlug(null);
           scrollToSection('services');
         },
-        isActive: selectedDept === 'All Divisions',
+        isActive: openSixSlug === null,
       });
-      if (selectedDept !== 'All Divisions') {
+      if (openSixSlug) {
+        const sixBase = SIX_SERVICES_CONTENT.find(
+          (s) => s.slug === openSixSlug
+        );
         items.push({
-          label: isFa ? SERVICE_DEPT_FA[selectedDept] : selectedDept,
+          label: sixBase
+            ? c(`six.${openSixSlug}.name`, sixBase.nameFa, sixBase.nameEn)
+            : openSixSlug,
           isActive: true,
         });
       }
@@ -772,7 +812,7 @@ export default function App() {
     }
 
     return items;
-  }, [activeSection, selectedDept, selectedCategory, isFa, siteConfig, t, contentLoaded]);
+  }, [activeSection, selectedDept, selectedCategory, openSixSlug, isFa, siteConfig, t, contentLoaded]);
 
   const ChevronSeparator = isFa ? ChevronLeft : ChevronRight;
 
@@ -1057,7 +1097,16 @@ export default function App() {
                                 type="button"
                                 onClick={() => {
                                   setSelectedDept(dept);
-                                  scrollToSection('services');
+                                  // Phase 2: a pillar now opens its
+                                  // display service (Hamrah→همراه,
+                                  // Khoraak→غذا, Pezeshk→سلامت).
+                                  openSixService(
+                                    dept === 'Asa Khoraak'
+                                      ? 'ghaza'
+                                      : dept === 'Asa Pezeshk'
+                                        ? 'salamat'
+                                        : 'hamrah'
+                                  );
                                 }}
                                 className={`w-full text-start px-3 py-2.5 border transition-all flex items-center justify-between gap-2 cursor-pointer ${
                                   active
@@ -1511,7 +1560,13 @@ export default function App() {
                         href="#services"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToSection('services');
+                          // Phase 2: each name opens its own service
+                          // in the six-services selector below. The
+                          // canonical slug order matches the name order
+                          // in both languages (see sixServices.ts).
+                          const slug = SIX_SERVICE_SLUGS[idx];
+                          if (slug) openSixService(slug);
+                          else scrollToSection('services');
                         }}
                         className="hover:text-[var(--asa-gold)] transition-colors"
                       >
@@ -1600,17 +1655,15 @@ export default function App() {
         </div>
       </section>
 
-      {/* Main Content Part 1: Redesigned, Streamlined Asa 3-Pillar Service Directory */}
+      {/* Main Content Part 1: Fix Package Phase 2 — the six-services
+          selector (display model) with in-place expansion. Ordering
+          still runs on the technical services via the drawer. */}
       <div>
         <ServicesSection
           lang={lang}
-          currency={currency}
-          services={servicesCatalog}
-          selectedServiceIds={selectedServiceIds}
-          onToggleService={handleToggleService}
-          selectedDept={selectedDept}
-          onSelectDept={setSelectedDept}
-          onOpenOrderDrawer={() => setIsOrderDrawerOpen(true)}
+          openSlug={openSixSlug}
+          onOpenSlugChange={setOpenSixSlug}
+          onRequestConsultation={handleSixConsultation}
         />
       </div>
 
