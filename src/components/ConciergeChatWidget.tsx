@@ -88,7 +88,7 @@ export const ConciergeChatWidget: React.FC<ConciergeChatWidgetProps> = ({
     onSendMessage({
       senderName: senderName.trim() || (isFa ? 'فرزند خانواده (خارج از کشور)' : 'Overseas Family Member'),
       senderContact: senderContact.trim() || 'WhatsApp / Portal',
-      topic: isFa ? 'میز هماهنگی مستقیم رکسانا بختیاری' : 'Direct Concierge Desk',
+      topic: isFa ? 'میز هماهنگی آسا' : 'Direct Concierge Desk',
       message: messageText.trim(),
     });
 
@@ -150,8 +150,8 @@ export const ConciergeChatWidget: React.FC<ConciergeChatWidgetProps> = ({
                   <span className="w-2 h-2 rounded-full bg-[var(--asa-green-mid)]" />
                   <span>
                     {isFa
-                      ? 'پاسخگویی مستقیم رکسانا بختیاری (مدیر عملیات تهران)'
-                      : 'Direct Desk · Roxana Bakhtiari (Tehran Ops Lead)'}
+                      ? 'پاسخگویی مستقیم میز هماهنگی آسا (تهران)'
+                      : 'Direct Desk · ASA Coordination (Tehran)'}
                   </span>
                 </div>
                 <h4 className="font-serif text-lg text-[var(--asa-ink)] mt-0.5">
@@ -184,7 +184,7 @@ export const ConciergeChatWidget: React.FC<ConciergeChatWidgetProps> = ({
                 <div className="flex items-center gap-1.5 text-[var(--asa-gold)] font-semibold">
                   <UserCheck className="w-3.5 h-3.5" />
                   <span>
-                    {isFa ? 'رکسانا بختیاری — میز هماهنگی تهران' : 'Roxana Bakhtiari — Tehran Desk'}
+                    {isFa ? 'میز هماهنگی آسا — تهران' : 'ASA Coordination Desk — Tehran'}
                   </span>
                 </div>
                 <p className="text-[var(--asa-ink)]/90 leading-relaxed">

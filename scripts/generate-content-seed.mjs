@@ -570,3 +570,147 @@ on conflict (key) do nothing;
 
 writeFileSync(outPathStep3, sqlStep3, 'utf8');
 console.log(`Wrote ${rowsStep3.length} rows to ${outPathStep3}`);
+
+// ---- MANIFEST step 4 (Fix Package Phase 3: the staircase) ------------
+// The Phase 3 sections' copy lives in src/data/staircaseContent.ts as
+// plain literals (WHY/STEPS/FORWHOM/PROOF/CONTACT_SECTION_CONTENT);
+// parse it the same way as sixServices.ts above so the seeded values
+// are the rendered copy by construction. List fields are stored
+// newline-joined — the public sections split on '\n'.
+const stairTs = readFileSync(
+  join(repoRoot, 'src/data/staircaseContent.ts'),
+  'utf8'
+);
+function parseStair(name) {
+  const match = stairTs.match(
+    new RegExp(`export const ${name}(?:: [^=]+)? = (\\{[\\s\\S]*?\\n\\});`)
+  );
+  if (!match) throw new Error(`${name} not found in src/data/staircaseContent.ts`);
+  return new Function(`return (${match[1]});`)();
+}
+const WHY_C = parseStair('WHY_SECTION_CONTENT');
+const STEPS_C = parseStair('STEPS_SECTION_CONTENT');
+const FORWHOM_C = parseStair('FORWHOM_SECTION_CONTENT');
+const PROOF_C = parseStair('PROOF_SECTION_CONTENT');
+const CONTACT_C = parseStair('CONTACT_SECTION_CONTENT');
+
+const stairRow = (key, section, labelFa, labelEn, obj, field, multiline = false) => ({
+  key,
+  section,
+  labelFa,
+  labelEn,
+  multiline,
+  source: { kind: 'stair', obj, field },
+});
+const stairListRow = (key, section, labelFa, labelEn, obj, field) => ({
+  key,
+  section,
+  labelFa,
+  labelEn,
+  multiline: true,
+  source: { kind: 'stairList', obj, field },
+});
+const STAIR_OBJS = { WHY_C, STEPS_C, FORWHOM_C, PROOF_C, CONTACT_C };
+
+const MANIFEST_STEP4 = [
+  stairRow('why.eyebrow', 'whyAsa', 'چرا اسا؟ — برچسب بالای عنوان', 'Why ASA — eyebrow', 'WHY_C', 'eyebrow'),
+  stairRow('why.title', 'whyAsa', 'چرا اسا؟ — عنوان بخش', 'Why ASA — title', 'WHY_C', 'title'),
+  stairRow('why.belief', 'whyAsa', 'چرا اسا؟ — متن باور برند (همکار)', 'Why ASA — brand belief (colleague text)', 'WHY_C', 'belief', true),
+  stairRow('why.advantagesTitle', 'whyAsa', 'عنوان فهرست مزیت‌ها', 'Advantages list — title', 'WHY_C', 'advantagesTitle'),
+  stairListRow('why.advantages', 'whyAsa', 'مزیت‌های اسا (هر مورد یک خط)', 'ASA advantages (one per line)', 'WHY_C', 'advantages'),
+  stairListRow('why.advantageDescs', 'whyAsa', 'توضیح هر مزیت (هر مورد یک خط)', 'Advantage descriptions (one per line)', 'WHY_C', 'advantageDescs'),
+  stairRow('steps.eyebrow', 'howItWorks', 'نحوه دریافت خدمات — برچسب', 'How it works — eyebrow', 'STEPS_C', 'eyebrow'),
+  stairRow('steps.title', 'howItWorks', 'نحوه دریافت خدمات — عنوان بخش', 'How it works — title', 'STEPS_C', 'title'),
+  stairRow('steps.subtitle', 'howItWorks', 'نحوه دریافت خدمات — زیرعنوان', 'How it works — subtitle', 'STEPS_C', 'subtitle'),
+  stairListRow('steps.stepTitles', 'howItWorks', 'عنوان چهار قدم (هر مورد یک خط)', 'Four step titles (one per line)', 'STEPS_C', 'stepTitles'),
+  stairListRow('steps.stepDescs', 'howItWorks', 'توضیح چهار قدم (هر مورد یک خط)', 'Four step descriptions (one per line)', 'STEPS_C', 'stepDescs'),
+  stairRow('steps.cta', 'howItWorks', 'دکمه ثبت درخواست (پایان چهار قدم)', 'Submit request button (end of steps)', 'STEPS_C', 'cta'),
+  stairRow('forwhom.eyebrow', 'forWhom', 'برای چه کسانی؟ — برچسب', 'Who is ASA for — eyebrow', 'FORWHOM_C', 'eyebrow'),
+  stairRow('forwhom.title', 'forWhom', 'برای چه کسانی؟ — عنوان بخش', 'Who is ASA for — title', 'FORWHOM_C', 'title'),
+  stairRow('forwhom.intro', 'forWhom', 'برای چه کسانی؟ — متن معرفی', 'Who is ASA for — intro', 'FORWHOM_C', 'intro', true),
+  stairListRow('forwhom.cardTitles', 'forWhom', 'کارت‌های موقعیت (هر مورد یک خط)', 'Situation cards (one per line)', 'FORWHOM_C', 'cardTitles'),
+  stairListRow('forwhom.cardDescs', 'forWhom', 'توضیح کارت‌های موقعیت (هر مورد یک خط)', 'Situation card descriptions (one per line)', 'FORWHOM_C', 'cardDescs'),
+  stairRow('proof.eyebrow', 'proof', 'نمونه گزارش — برچسب', 'Proof sample — eyebrow', 'PROOF_C', 'eyebrow'),
+  stairRow('proof.title', 'proof', 'نمونه گزارش — عنوان بخش', 'Proof sample — title', 'PROOF_C', 'title'),
+  stairRow('proof.intro', 'proof', 'نمونه گزارش — متن معرفی', 'Proof sample — intro', 'PROOF_C', 'intro', true),
+  stairRow('contact.title', 'contact', 'پایان صفحه — تیتر تماس و درخواست', 'Closing contact — title', 'CONTACT_C', 'title'),
+  stairRow('contact.subtitle', 'contact', 'پایان صفحه — زیرعنوان', 'Closing contact — subtitle', 'CONTACT_C', 'subtitle', true),
+  stairRow('contact.cta', 'contact', 'پایان صفحه — دکمه درخواست مشاوره', 'Closing contact — consultation button', 'CONTACT_C', 'cta'),
+];
+
+const resolveStep4 = (manifest) =>
+  manifest.map((entry) => {
+    const s = entry.source;
+    const obj = STAIR_OBJS[s.obj];
+    let fa;
+    let en;
+    if (s.kind === 'stairList') {
+      fa = obj[`${s.field}Fa`];
+      en = obj[`${s.field}En`];
+      if (!Array.isArray(fa) || !Array.isArray(en)) {
+        failures.push(`${entry.key}: ${s.obj}.${s.field} is not a list`);
+        fa = en = '';
+      } else {
+        fa = fa.join('\n');
+        en = en.join('\n');
+        for (const line of fa.split('\n')) {
+          if (line.trim() && !srcBlob.includes(line)) {
+            failures.push(`${entry.key}: fa line not found verbatim in src: ${line}`);
+          }
+        }
+        for (const line of en.split('\n')) {
+          if (line.trim() && !srcBlob.includes(line)) {
+            failures.push(`${entry.key}: en line not found verbatim in src: ${line}`);
+          }
+        }
+      }
+    } else {
+      fa = obj[`${s.field}Fa`];
+      en = obj[`${s.field}En`];
+      if (typeof fa !== 'string' || typeof en !== 'string') {
+        failures.push(`${entry.key}: ${s.obj}.${s.field}Fa/En not found`);
+        fa = en = '';
+      } else {
+        if (!srcBlob.includes(fa)) failures.push(`${entry.key}: fa value not found verbatim in src`);
+        if (!srcBlob.includes(en)) failures.push(`${entry.key}: en value not found verbatim in src`);
+      }
+    }
+    return { ...entry, fa, en };
+  });
+
+const rowsStep4 = resolveStep4(MANIFEST_STEP4);
+if (failures.length) {
+  console.error('Seed generator self-check FAILED (step 4):');
+  failures.forEach((f) => console.error('  - ' + f));
+  process.exit(1);
+}
+
+// ---- emit SQL (step 4: ONLY the new rows) ------------------------------
+const outPathStep4 = resolve(scriptDir, '..', '..', 'ASA-cms-step4-seed.sql');
+const sqlStep4 = `-- =====================================================================
+-- ASA — CMS step 4 seed: public.site_content (Fix Package Phase 3)
+-- GENERATED by scripts/generate-content-seed.mjs — do not hand-edit;
+-- change src/data/staircaseContent.ts (or the step-4 manifest) and
+-- re-run the generator instead.
+--
+-- STATUS: see the PR — run into ASA-Website-EU via the Management API.
+-- Idempotent: ON CONFLICT (key) DO NOTHING — re-running never
+-- overwrites an admin's later edits.
+-- Contains ONLY the rows added in Fix Package Phase 3: the staircase
+-- sections (whyAsa / howItWorks / forWhom / proof / contact) — why ASA
+-- and the four advantages, the colleague's four steps, the for-whom
+-- situation cards, the proof-sample header, and the closing contact
+-- section. Values are the site's rendered copy, so seeding changes
+-- nothing visible; it makes the new sections editable in Admin →
+-- Content.
+-- Rows: ${rowsStep4.length}
+-- =====================================================================
+
+insert into public.site_content (key, section, label_fa, label_en, value_fa, value_en, multiline)
+values
+${buildValuesSql(rowsStep4)}
+on conflict (key) do nothing;
+`;
+
+writeFileSync(outPathStep4, sqlStep4, 'utf8');
+console.log(`Wrote ${rowsStep4.length} rows to ${outPathStep4}`);

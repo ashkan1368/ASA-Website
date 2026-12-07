@@ -1626,10 +1626,10 @@ export const CURATED_BUNDLES: CuratedFamilyBundle[] = [
 
 export const ASA_FAQS = [
   {
-    qEn: 'What are Asa Hamrah, Asa Khoraak, and Asa Pezeshk?',
-    qFa: 'آسا همراه، آسا خوراک و آسا پزشک دقیقاً چه خدماتی ارائه می‌دهند؟',
-    aEn: 'Asa Hamrah is practical companionship, custom grocery shopping, errands, and transport support. Asa Khoraak delivers packaged meals, varied home-style food selections, and daily/bulk meal plans bought fresh by Asa at the market. Asa Pezeshk coordinates medical-family logistics, appointment booking, and non-clinical accompaniment to treatment centers in Tehran.',
-    aFa: '«آسا همراه» شامل همراهی عملی والدین در کارهای روزمره، خرید سفارشی منزل با ارائه فاکتور و پشتیبانی تردد است. «آسا خوراک» شامل ارسال بسته‌های غذایی پخته‌شده، غذاهای متنوع و برنامه‌های غذایی روزانه با خرید تازه توسط آسا از بازار است. «آسا پزشک» هماهنگی نوبت پزشکی، پیگیری و همراهی غیربالینی تا مراکز درمانی تهران به همراه ارسال گزارش خانواده را بر عهده دارد.',
+    qEn: 'What services does ASA actually provide?',
+    qFa: 'آسا دقیقاً چه خدماتی ارائه می‌دهد؟',
+    aEn: 'ASA provides six services: Asa Hamrah (companionship and help with daily life), Asa Ghaza (preparing and delivering your loved one’s favourite food), Asa Salamat (coordinating and accompanying medical visits — with no treatment provided), Asa Neshat (outings and joyful activities), Asa Khaneh (light help around the home), and Asa Gozaresh (a written and photo report of every visit for the family).',
+    aFa: 'آسا شش خدمت ارائه می‌دهد: آسا همراه (همراهی و هم‌صحبتی و کمک در امور روزمره)، آسا غذا (تهیه و ارسال غذای دلخواه به منزل)، آسا سلامت (هماهنگی و همراهی در مراجعهٔ پزشکی — بدون انجام خدمات درمانی)، آسا نشاط (تفریح و فعالیت‌های شاد)، آسا خانه (کمک در امور سبک منزل) و آسا گزارش (گزارش متنی و تصویری هر ملاقات به خانواده).',
   },
   {
     qEn: 'Is the food or grocery product cost included in Asa’s service fee?',
@@ -1638,8 +1638,8 @@ export const ASA_FAQS = [
     aFa: 'خیر؛ اصل بنیادین آسا شفافیت مالی کامل است. قیمت خود کالاها و غذاها دقیقاً مطابق فاکتور رسمی بازار (Pass-through) و به صورت کاملاً جداگانه از کارمزد هماهنگی و اجرای آسا نمایش داده و تسویه می‌شود.',
   },
   {
-    qEn: 'Can Asa give medical advice, interpret lab results, or administer medication?',
-    qFa: 'آیا همراهان «آسا پزشک» توصیه پزشکی، تزریقات یا تفسیر آزمایش انجام می‌دهند؟',
+    qEn: 'Do Asa Salamat companions give medical advice, interpret lab results, or administer medication?',
+    qFa: 'آیا همراهان «آسا سلامت» توصیه پزشکی، تزریقات یا تفسیر آزمایش انجام می‌دهند؟',
     aEn: 'No. Asa provides strictly practical, non-clinical coordination and accompaniment. Asa does not diagnose, treat, interpret results, administer medication, perform physical patient transfers, or replace a licensed healthcare professional.',
     aFa: 'خیر. آسا یک مجموعه هماهنگی و همراهی عملی غیربالینی است و مرکز درمانی محسوب نمی‌شود. همراهان ما در تشخیص، درمان، تفسیر نتایج آزمایش، دادن دارو یا جابجایی فیزیکی بیمار دخالت نمی‌کنند و صرفاً امور اجرایی، پذیرش، تردد و گزارش مشاهدات عینی را انجام می‌دهند.',
   },
@@ -1663,6 +1663,15 @@ export const ASA_FAQS = [
   },
 ];
 
+/**
+ * SAMPLE ONLY — retained solely as the seed source for the CMS step-2
+ * rows (scripts/generate-content-seed.mjs parses this array). These
+ * quotes are NOT real customer testimonials and are NOT rendered
+ * anywhere on the public site: Fix Package Phase 3 removed them from
+ * the homepage and cleared their live CMS values, so the stories
+ * section stays hidden until an admin publishes a real testimonial.
+ * Do not re-render this array without a real, consented testimonial.
+ */
 export const CLIENT_TESTIMONIALS = [
   {
     quote:
