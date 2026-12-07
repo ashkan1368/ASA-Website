@@ -56,6 +56,11 @@ import type {
   EstateService,
   GroceryProduct,
 } from '../data/catalogData';
+import {
+  SIX_SERVICES_META,
+  SIX_SERVICES_CONTENT,
+  type SixServiceSlug,
+} from '../data/sixServices';
 
 /** Sentinel error message: the caller must prompt sign-in first. */
 export const SIGN_IN_REQUIRED_ERROR = 'asa-sign-in-required';
@@ -230,6 +235,222 @@ async function insertOrder(
     if (itemsError) throw itemsError;
   }
   return created;
+}
+
+/**
+ * Fix Package Phase 4: the consultation request form's data.
+ *
+ * The colleague's form structure (plan §6): requester details, the
+ * loved one's details, a multi-select of the six display services,
+ * and free-text notes. Everything the schema supports is stored in
+ * its own place:
+ *
+ *   - the loved one → public.recipients (full_name, age,
+ *     tehran_district, residence_address, relationship_to_account);
+ *     an existing recipient with the same name is reused and updated
+ *     with any newly provided fields (families may update their own
+ *     recipients — Phase 1 RLS), never duplicated;
+ *   - the request itself → one public.orders row, status 'request',
+ *     service_id = the FIRST selected service's technical service,
+ *     delivery_window = the preferred day/time, and a structured
+ *     bilingual note in special_instructions carrying the requester's
+ *     details and all three free-text fields;
+ *   - one order_items row per selected display service — the bilingual
+ *     display name as item_name, the flagship technical catalogue id
+ *     as item_note (the same traceability convention as Phase 2);
+ *   - a CRM lead → public.leads (contact_name, whatsapp, country,
+ *     service_interest = the first selected technical service,
+ *     source 'website_request_form', stage 'new', owner null) so the
+ *     request appears on the admin CRM board. The lead insert is
+ *     best-effort: if it fails, the order still exists and the admin
+ *     orders board still shows the request.
+ *
+ * NO payments row is created here — a quote comes first, the family
+ * pays after consultation (manual confirmation, as everywhere in
+ * ASA). Totals stay null: a consultation request has no price yet.
+ * Guests never reach this function: the form gates them to sign-in
+ * first (the site's standing rule — no anonymous orders).
+ */
+export interface ConsultationRequester {
+  fullName: string;
+  phone: string;
+  country: string;
+  relation: string;
+}
+
+export interface ConsultationLovedOne {
+  fullName: string;
+  /** Optional — null when the family leaves it blank. */
+  age: number | null;
+  city: string;
+  /** Optional Tehran district (1–6) when the loved one lives in Tehran. */
+  district: number | null;
+  phone: string;
+}
+
+export interface ConsultationNotes {
+  helpNeeded: string;
+  preferredTime: string;
+  specialRequests: string;
+}
+
+export interface ConsultationRequestInput {
+  accountId: string;
+  requester: ConsultationRequester;
+  lovedOne: ConsultationLovedOne;
+  serviceSlugs: SixServiceSlug[];
+  notes: ConsultationNotes;
+}
+
+export interface ConsultationRequestResult {
+  referenceCode: string;
+  orderId: string;
+  /** Null when the best-effort lead insert was rejected. */
+  leadId: string | null;
+}
+
+async function resolveRecipientDetails(
+  accountId: string,
+  lovedOne: ConsultationLovedOne,
+  relation: string
+): Promise<string | null> {
+  const name = lovedOne.fullName.trim();
+  if (!name) return null;
+  try {
+    const { data: existing } = await supabase
+      .from('recipients')
+      .select('id')
+      .eq('account_id', accountId)
+      .eq('full_name', name)
+      .limit(1);
+    if (existing && existing.length > 0) {
+      const id = (existing[0] as { id: string }).id;
+      // Fill in any details the family has now provided; a failure
+      // here never blocks the request itself.
+      await supabase
+        .from('recipients')
+        .update({
+          age: lovedOne.age,
+          tehran_district: lovedOne.district,
+          residence_address: lovedOne.city.trim() || null,
+          relationship_to_account: relation.trim() || null,
+        })
+        .eq('id', id);
+      return id;
+    }
+    const { data: inserted, error } = await supabase
+      .from('recipients')
+      .insert({
+        account_id: accountId,
+        full_name: name,
+        age: lovedOne.age,
+        tehran_district: lovedOne.district,
+        residence_address: lovedOne.city.trim() || null,
+        relationship_to_account: relation.trim() || null,
+      })
+      .select('id')
+      .single();
+    if (error || !inserted) return null;
+    return (inserted as { id: string }).id;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Create the real consultation request for a submitted Phase 4 form.
+ * Throws on any database error on the order itself — the caller must
+ * surface a bilingual error and keep the form data intact (never fake
+ * success). The CRM lead insert is best-effort (see the header above).
+ */
+export async function createConsultationRequest(
+  input: ConsultationRequestInput
+): Promise<ConsultationRequestResult> {
+  const { accountId, requester, lovedOne, serviceSlugs, notes } = input;
+  if (serviceSlugs.length === 0) {
+    throw new Error('consultation-request-no-service');
+  }
+
+  const firstMeta = SIX_SERVICES_META.find((m) => m.slug === serviceSlugs[0]);
+  const technicalServiceId = firstMeta?.technicalDepartment ?? 'hamrah';
+
+  const recipientId = await resolveRecipientDetails(
+    accountId,
+    lovedOne,
+    requester.relation
+  );
+
+  // The coordinator reads everything about this request from one
+  // structured note: who asked, who it is for, and the family's own
+  // words. Lines with no content are dropped.
+  const noteLines = [
+    `درخواست‌دهنده: ${requester.fullName} · ${requester.phone} · ${requester.country} · نسبت: ${requester.relation}`,
+    `Requester: ${requester.fullName} · ${requester.phone} · ${requester.country} · Relation: ${requester.relation}`,
+    `عزیز: ${lovedOne.fullName}${lovedOne.age != null ? ` · سن: ${lovedOne.age}` : ''} · شهر: ${lovedOne.city}${lovedOne.district != null ? ` · منطقه ${lovedOne.district} تهران` : ''}${lovedOne.phone.trim() ? ` · تماس: ${lovedOne.phone.trim()}` : ''}`,
+    `Loved one: ${lovedOne.fullName}${lovedOne.age != null ? ` · Age: ${lovedOne.age}` : ''} · City: ${lovedOne.city}${lovedOne.district != null ? ` · Tehran district ${lovedOne.district}` : ''}${lovedOne.phone.trim() ? ` · Phone: ${lovedOne.phone.trim()}` : ''}`,
+  ];
+  if (notes.helpNeeded.trim())
+    noteLines.push(`چه کمکی لازم است: ${notes.helpNeeded.trim()}`);
+  if (notes.preferredTime.trim())
+    noteLines.push(`زمان/روز مدنظر: ${notes.preferredTime.trim()}`);
+  if (notes.specialRequests.trim())
+    noteLines.push(`درخواست‌های خاص: ${notes.specialRequests.trim()}`);
+  const specialInstructions = noteLines.join('\n');
+
+  const created = await insertOrder(
+    {
+      account_id: accountId,
+      recipient_id: recipientId,
+      service_id: technicalServiceId,
+      status: 'request',
+      delivery_window: notes.preferredTime.trim() || null,
+      special_instructions: specialInstructions,
+      personal_message_card: null,
+      store_receipt_total: null,
+      asa_service_fee: null,
+      grand_total: null,
+      currency: 'IRR',
+    },
+    serviceSlugs.map((slug) => {
+      const content = SIX_SERVICES_CONTENT.find((s) => s.slug === slug);
+      const meta = SIX_SERVICES_META.find((m) => m.slug === slug);
+      return {
+        item_name: bilingualName(
+          content?.nameFa ?? slug,
+          content?.nameEn ?? slug
+        ),
+        quantity: 1,
+        substitution_rule: 'ask_me' as SubstitutionRule,
+        // Flagship technical catalogue id (asa-h-01, asa-k-01,
+        // asa-p-01) — the Phase 2 traceability convention.
+        item_note: meta?.flagshipServiceId ?? null,
+        store_price: null,
+      };
+    })
+  );
+
+  // CRM lead for the admin board (best-effort — never blocks the
+  // request; the order itself is what the coordinator acts on).
+  let leadId: string | null = null;
+  try {
+    const { data, error } = await supabase
+      .from('leads')
+      .insert({
+        account_id: accountId,
+        contact_name: requester.fullName,
+        whatsapp: requester.phone,
+        country: requester.country,
+        service_interest: technicalServiceId,
+        source: 'website_request_form',
+      })
+      .select('id')
+      .single();
+    if (!error && data) leadId = (data as { id: string }).id;
+  } catch {
+    leadId = null;
+  }
+
+  return { referenceCode: created.reference_code, orderId: created.id, leadId };
 }
 
 /**
