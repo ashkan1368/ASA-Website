@@ -10,15 +10,11 @@ import {
   ClipboardList,
   Globe,
   Activity,
-  Film,
   Home,
   MapPin,
-  FileCheck2,
   HelpCircle,
   ChevronDown,
   Mic,
-  ShieldCheck,
-  Quote,
   Coins,
   Layers,
   LayoutGrid,
@@ -41,7 +37,6 @@ import {
   GROCERY_CAT_FA,
   TEHRAN_SERVICE_ZONES,
   ASA_FAQS,
-  CLIENT_TESTIMONIALS,
   EstateService,
   GroceryProduct,
   CuratedFamilyBundle,
@@ -59,7 +54,15 @@ import {
 } from './data/sixServices';
 import { ServicesSection } from './components/ServicesSection';
 import { SupermarketSection } from './components/SupermarketSection';
-import { TeamSection } from './components/TeamSection';
+import {
+  WhyAsaSection,
+  HowItWorksSection,
+  ForWhomSection,
+  CoverageCheckerSection,
+  FamilyUpdateProofSection,
+  TestimonialsSection,
+  ContactEndingSection,
+} from './components/StaircaseSections';
 import {
   OrderDrawer,
   LastOrderSnapshot,
@@ -115,7 +118,18 @@ import {
 import { WaitlistJoinModal } from './components/WaitlistJoinModal';
 import { useLocalization } from './i18n/LocalizationContext';
 
-type ActiveSectionId = 'hero' | 'services' | 'supermarket' | 'team' | 'philosophy';
+type ActiveSectionId =
+  | 'hero'
+  | 'services'
+  | 'why'
+  | 'steps'
+  | 'forwhom'
+  | 'coverage'
+  | 'proof'
+  | 'supermarket'
+  | 'stories'
+  | 'faq'
+  | 'contact';
 
 const SERVICE_DEPARTMENTS: ServiceDepartment[] = [
   'All Divisions',
@@ -517,9 +531,15 @@ export default function App() {
       }
 
       const sectionIds: ActiveSectionId[] = [
-        'philosophy',
-        'team',
+        'contact',
+        'faq',
+        'stories',
         'supermarket',
+        'proof',
+        'coverage',
+        'forwhom',
+        'steps',
+        'why',
         'services',
         'hero',
       ];
@@ -799,16 +819,6 @@ export default function App() {
           isActive: true,
         });
       }
-    } else if (activeSection === 'team') {
-      items.push({
-        label: ct('breadcrumbs.team'),
-        isActive: true,
-      });
-    } else if (activeSection === 'philosophy') {
-      items.push({
-        label: ct('breadcrumbs.philosophy'),
-        isActive: true,
-      });
     }
 
     return items;
@@ -1176,20 +1186,20 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() =>
-                            scrollToSection('team')
+                            scrollToSection('why')
                           }
                           className="px-3 py-1.5 bg-[var(--asa-bg)] border border-white/10 hover:border-[var(--asa-gold)] text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Film className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
+                          <HeartHandshake className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                           <span>
-                            {c('header.teamVideos', 'ویدیوی همراهان ما', 'Meet Our Stewards')}
+                            {c('header.whyAsa', 'چرا اسا؟', 'Why ASA?')}
                           </span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() =>
-                            scrollToSection('philosophy')
+                            scrollToSection('faq')
                           }
                           className="px-3 py-1.5 bg-[var(--asa-bg)] border border-white/10 hover:border-[var(--asa-gold)] text-[var(--asa-ink)] flex items-center gap-1.5 cursor-pointer"
                         >
@@ -1667,6 +1677,36 @@ export default function App() {
         />
       </div>
 
+      {/* Main Content Part 3: Fix Package Phase 3 — the persuasion
+          staircase (plan §5): why ASA, the four steps, for-whom, the
+          coverage tool, and the Family Update sample as proof. The
+          supermarket and packages keep their Phase 2 positions below;
+          their demotion (Phase 7) and presentation (Phase 5) are
+          separate phases. */}
+      <WhyAsaSection lang={lang} />
+      <HowItWorksSection
+        lang={lang}
+        onRequest={() => setIsOrderDrawerOpen(true)}
+      />
+      <ForWhomSection lang={lang} onOpenService={openSixService} />
+      <CoverageCheckerSection
+        lang={lang}
+        neighborhoodQuery={neighborhoodQuery}
+        onNeighborhoodQueryChange={setNeighborhoodQuery}
+        matchedNeighborhoodZone={matchedNeighborhoodZone}
+        selectedZoneId={selectedZoneId}
+        onSelectZone={setSelectedZoneId}
+        activeTehranZone={activeTehranZone}
+        onJoinWaitlist={() => {
+          setWaitlistDistrictCode(undefined);
+          setIsWaitlistModalOpen(true);
+        }}
+      />
+      <FamilyUpdateProofSection
+        lang={lang}
+        onOpenTracker={() => setIsTrackingModalOpen(true)}
+      />
+
       {/* Main Content Part 2: Streamlined Asa Khoraak & Online Family Supermarket */}
       <div>
         <SupermarketSection
@@ -1705,295 +1745,17 @@ export default function App() {
         onOpenParentProfile={() => setIsParentProfileOpen(true)}
       />
 
-      {/* Main Content Part 3: Meet Our Stewards Video Grid */}
-      <TeamSection lang={lang} />
 
-      {/* Main Content Part 4: Operational Coverage Checker, Sample Family Update, Testimonials & FAQs */}
+      {/* Main Content Part 4: Fix Package Phase 3 — family stories
+          (CMS-gated: the section renders nothing until a real
+          testimonial is published) and FAQs. */}
+      <TestimonialsSection lang={lang} />
       <section
-        id="philosophy"
-        className="py-16 sm:py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10 space-y-16 sm:space-y-20"
+        id="faq"
+        className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Operational Coverage Checker (6 Cols) */}
-          <div className="lg:col-span-6 bg-[var(--asa-surface)] border border-white/10 p-5 sm:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--asa-gold)] mb-2">
-                <MapPin className="w-4 h-4" />
-                <span>
-                  {c(
-                    'coverage.eyebrow',
-                    'محدوده فعلی عملیات آسا (تهران)',
-                    'Current Operational Coverage (Tehran)'
-                  )}
-                </span>
-              </div>
-              <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-3">
-                {c(
-                  'coverage.title',
-                  'بررسی سریع محله خانواده (در حال حاضر فعال در تهران)',
-                  'Check Your Family’s Neighborhood (Currently Active in Tehran)'
-                )}
-              </h3>
-
-              <input
-                type="text"
-                value={neighborhoodQuery}
-                onChange={(e) => setNeighborhoodQuery(e.target.value)}
-                placeholder={c(
-                  'coverage.searchPlaceholder',
-                  'جستجوی محله (مثلاً: زعفرانیه، نیاوران، سعادت‌آباد، ونک)...',
-                  'Type a neighborhood (e.g., Zafaranieh, Niavaran, Vanak)...'
-                )}
-                className="w-full bg-[var(--asa-bg)] border border-white/15 focus:border-[var(--asa-gold)] px-4 py-2.5 text-sm text-[var(--asa-ink)] placeholder-[var(--asa-muted)]/60 outline-none mb-4"
-              />
-
-              {neighborhoodQuery.trim() !== '' && (
-                <div className="mb-4 p-3.5 bg-[var(--asa-bg)] border border-[var(--asa-gold)]/40 text-xs">
-                  {matchedNeighborhoodZone ? (
-                    <div className="flex items-start gap-2 text-[var(--asa-green-mid)]">
-                      <Check className="w-4 h-4 shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-[var(--asa-ink)] font-semibold">
-                          {c('coverage.activePrefix', 'تحت پوشش فعال: ', 'Active Coverage: ')}
-                          {isFa
-                            ? matchedNeighborhoodZone.nameFa
-                            : matchedNeighborhoodZone.nameEn}
-                        </p>
-                        <p className="text-[var(--asa-muted)]">
-                          {isFa
-                            ? matchedNeighborhoodZone.responseTimeFa
-                            : matchedNeighborhoodZone.responseTimeEn}
-                        </p>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                      <p className="text-[var(--asa-gold)]">
-                        {c('coverage.expansionPrefix', 'محله «', '"')}
-                        {neighborhoodQuery}
-                        {c(
-                          'coverage.expansionSuffix',
-                          '» در فاز بعدی توسعه آسا در تهران قرار دارد.',
-                          '" is in our upcoming Tehran expansion phase.'
-                        )}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setWaitlistDistrictCode(undefined);
-                          setIsWaitlistModalOpen(true);
-                        }}
-                        className="px-3 py-1.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-bold text-xs whitespace-nowrap cursor-pointer shrink-0"
-                      >
-                        {c(
-                          'coverage.waitlistCta',
-                          'ثبت در فهرست انتظار محله ←',
-                          'Join District Waitlist →'
-                        )}
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
-                {TEHRAN_SERVICE_ZONES.slice(0, 4).map((zone) => {
-                  const active = zone.id === selectedZoneId;
-                  return (
-                    <button
-                      key={zone.id}
-                      onClick={() => setSelectedZoneId(zone.id)}
-                      className={`p-3 text-start border transition-all cursor-pointer ${
-                        active
-                          ? 'bg-[var(--asa-gold)]/15 border-[var(--asa-gold)] text-[var(--asa-ink)]'
-                          : 'bg-[var(--asa-bg)] border-white/10 text-[var(--asa-muted)] hover:border-white/25'
-                      }`}
-                    >
-                      <p className="text-xs font-semibold text-[var(--asa-ink)] truncate">
-                        {isFa ? zone.nameFa : zone.nameEn}
-                      </p>
-                      <p className="text-[11px] text-[var(--asa-gold)]">
-                        {isFa ? zone.districtFa : zone.districtEn}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="bg-[var(--asa-bg)] border border-white/10 p-3.5 text-xs space-y-2.5">
-              <div>
-                <p className="text-[var(--asa-gold)] font-medium mb-1">
-                  {isFa
-                    ? activeTehranZone.responseTimeFa
-                    : activeTehranZone.responseTimeEn}
-                </p>
-                <p className="text-[var(--asa-muted)] truncate">
-                  {isFa
-                    ? activeTehranZone.partnerClinicsFa
-                    : activeTehranZone.partnerClinicsEn}
-                </p>
-              </div>
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-                <span className="text-[11px] text-[var(--asa-muted)]">
-                  {c(
-                    'coverage.outsidePrompt',
-                    'محله والدین شما خارج از مناطق ۱ تا ۶ است؟',
-                    'Parents live outside Districts 1–6?'
-                  )}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setWaitlistDistrictCode(undefined);
-                    setIsWaitlistModalOpen(true);
-                  }}
-                  className="text-[var(--asa-gold)] hover:underline font-semibold text-xs cursor-pointer"
-                >
-                  {c(
-                    'coverage.waitlistCtaLong',
-                    'ثبت در فهرست انتظار افتتاح محله ←',
-                    'Join Expansion Waitlist →'
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Sample Factual Family Update Showcase (6 Cols) */}
-          <div className="lg:col-span-6 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/35 p-5 sm:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-xs uppercase tracking-[0.18em] text-[var(--asa-gold)] flex items-center gap-1.5">
-                  <FileCheck2 className="w-4 h-4" />
-                  <span>
-                    {c(
-                      'familyUpdate.eyebrow',
-                      'نمونه «گزارش واقعی خانواده»',
-                      'Sample Factual Family Update'
-                    )}
-                  </span>
-                </span>
-                <span className="font-mono text-[11px] text-[var(--asa-green-mid)] bg-[var(--asa-green-mid)]/15 px-2.5 py-0.5 border border-[var(--asa-green-mid)]/30">
-                  {c('familyUpdate.badge', 'پس از هر خدمت', 'After Every Visit')}
-                </span>
-              </div>
-
-              <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-4">
-                {c(
-                  'familyUpdate.title',
-                  'گزارش مستند به همراه تصویر فاکتور رسمی',
-                  'Documented Summary & Official Store Receipt'
-                )}
-              </h3>
-
-              <div className="bg-[var(--asa-bg)] border border-white/15 p-4 space-y-3 text-xs">
-                <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <span className="text-[var(--asa-gold)] font-mono">
-                    REF: ASA-849201 ·{' '}
-                    {c(
-                      'familyUpdate.sampleFamily',
-                      'خانواده نمونه (زعفرانیه)',
-                      'Sample family (Zafaranieh)'
-                    )}
-                  </span>
-                  <span className="text-[11px] text-[var(--asa-green-mid)]">
-                    {c('familyUpdate.verified', 'تاییدشده', 'Verified')}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 text-[11px]">
-                  <div className="bg-[var(--asa-surface)] p-2.5 border border-white/5">
-                    <span className="text-[var(--asa-muted)] block">
-                      {c('familyUpdate.visitTimeLabel', 'ساعت حضور:', 'Visit Time:')}
-                    </span>
-                    <span className="font-mono text-[var(--asa-ink)]">
-                      14:10 – 16:05 IRST
-                    </span>
-                  </div>
-                  <div className="bg-[var(--asa-surface)] p-2.5 border border-white/5">
-                    <span className="text-[var(--asa-muted)] block">
-                      {c('familyUpdate.receiptLabel', 'فاکتور رسمی فروشگاه:', 'Store Receipt:')}
-                    </span>
-                    <span className="font-mono text-[var(--asa-gold)]">
-                      {c('familyUpdate.receiptValue', 'پیوست شده (۱۰۰٪ منطبق)', 'Attached (100% Match)')}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-[var(--asa-ink)]/85 leading-relaxed">
-                  {c(
-                    'familyUpdate.body',
-                    'تمامی اقلام میوه دست‌چین، لبنیات و بسته‌های کم‌نمک «آسا خوراک» در یخچال چیده شد و برگه نوبت کلینیک چشم‌پزشکی روز سه‌شنبه تحویل گردید.',
-                    'All hand-picked produce, dairy, and dated low-sodium Asa Khoraak meals were arranged in the fridge, and Tuesday’s clinic appointment slip was confirmed.'
-                  )}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-              <span className="text-[var(--asa-muted)]">
-                {c(
-                  'familyUpdate.channels',
-                  'ارسال از طریق پنل، واتساپ و ایمیل',
-                  'Sent via Portal, WhatsApp & Email'
-                )}
-              </span>
-              <button
-                onClick={() => setIsTrackingModalOpen(true)}
-                className="text-[var(--asa-gold)] hover:underline font-medium cursor-pointer"
-              >
-                {c('familyUpdate.trackerCta', 'مشاهده رهگیری زنده ←', 'Open Live Tracker →')}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Social Proof: Verified Diaspora Testimonials */}
-        <div className="border-t border-white/10 pt-14 sm:pt-16">
-          <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-8 flex items-center gap-2.5">
-            <Quote className="w-5 h-5 text-[var(--asa-gold)]" />
-            <span>
-              {c(
-                'testimonials.title',
-                'تجربه خانواده‌ها با آسا',
-                'What Families Say About ASA'
-              )}
-            </span>
-          </h3>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {CLIENT_TESTIMONIALS.map((t, idx) => {
-              const quote = c(`testimonials.t${idx + 1}.quote`, t.quoteFa, t.quote);
-              const author = c(`testimonials.t${idx + 1}.author`, t.authorFa, t.author);
-              const role = c(`testimonials.t${idx + 1}.role`, t.roleFa, t.role);
-              return (
-              <blockquote
-                key={idx}
-                className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/30 p-5 sm:p-6 flex flex-col justify-between"
-              >
-                <p className="font-serif text-sm sm:text-base text-[var(--asa-ink)]/90 leading-relaxed mb-4">
-                  {isFa ? quote : `“${quote}”`}
-                </p>
-                <footer className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                  <div>
-                    <strong className="text-[var(--asa-gold)] block">
-                      {author}
-                    </strong>
-                    <span className="text-[var(--asa-muted)]">
-                      {role}
-                    </span>
-                  </div>
-                  <ShieldCheck className="w-4 h-4 text-[var(--asa-green-mid)]" />
-                </footer>
-              </blockquote>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Concise FAQs */}
-        <div className="border-t border-white/10 pt-14 sm:pt-16">
+{/* Concise FAQs */}
+        <div className="pt-2 sm:pt-4">
           <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-6 flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[var(--asa-gold)]" />
             <span>{c('faq.title', 'پرسش‌های متداول', 'Frequently Asked Questions')}</span>
@@ -2035,6 +1797,12 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Main Content Part 5: Fix Package Phase 3 — closing contact. */}
+      <ContactEndingSection
+        lang={lang}
+        onRequest={() => setIsOrderDrawerOpen(true)}
+      />
 
       {/* Footer — Brand Identity without Tehran beside Logo */}
       <footer className="bg-[var(--asa-bg-deep)] border-t border-white/10 py-12 px-4 sm:px-8 lg:px-14">
