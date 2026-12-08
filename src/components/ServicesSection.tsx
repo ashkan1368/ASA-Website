@@ -57,6 +57,12 @@ interface ServicesSectionProps {
   openSlug: SixServiceSlug | null;
   onOpenSlugChange: (slug: SixServiceSlug | null) => void;
   onRequestConsultation: (slug: SixServiceSlug) => void;
+  /**
+   * Phase 7: extra content rendered inside the آسا غذا expansion,
+   * below the consultation CTA — the demoted Khoraak catalogue
+   * lives behind the غذا service, not on the homepage body.
+   */
+  ghazaExtra?: React.ReactNode;
 }
 
 const SERVICE_ICONS: Record<SixServiceSlug, LucideIcon> = {
@@ -96,6 +102,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   openSlug,
   onOpenSlugChange,
   onRequestConsultation,
+  ghazaExtra,
 }) => {
   const isFa = lang === 'fa';
   const { get } = useSiteContent(lang);
@@ -410,6 +417,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   </button>
                 </div>
               </div>
+              {openService.slug === 'ghaza' && ghazaExtra && (
+                <div className="border-t border-[var(--asa-gold)]/30">
+                  {ghazaExtra}
+                </div>
+              )}
             </div>
           </motion.div>
         )}
