@@ -89,7 +89,6 @@ import {
 } from './components/ConciergeChatWidget';
 import {
   FamilyPeaceSuite,
-  PeaceSubscriptionTier,
   SavedFamilyOccasion,
   type LivePackage,
 } from './components/FamilyPeaceSuite';
@@ -1848,11 +1847,6 @@ export default function App() {
         lang={lang}
         currency={currency}
         onStartWithPackage={handleStartWithPackage}
-        onEnrollSubscription={(tier: PeaceSubscriptionTier) => {
-          setSelectedServiceIds(tier.serviceIdsToEnroll);
-          setCartQuantities(tier.productIdsToEnroll);
-          setIsOrderDrawerOpen(true);
-        }}
         onScheduleOccasionGift={(occ: SavedFamilyOccasion) => {
           setSelectedServiceIds((prev) =>
             prev.includes('asa-h-04') ? prev : [...prev, 'asa-h-04']

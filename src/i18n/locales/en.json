@@ -483,7 +483,24 @@
     "packagePriceToman": "{amount} Toman"
   },
   "packages": {
-    "startWithPackage": "Start with this package"
+    "startWithPackage": "Start with this package",
+    "heading": "Monthly Asa Hamrah Packages",
+    "intro": "Three monthly packages for regular companionship for your loved one, priced in Toman on each card.",
+    "visitNote": "Each visit lasts 2 hours.",
+    "loading": "Loading live packages…",
+    "unavailable": "Packages could not be loaded right now. Send a consultation request and ASA will help you choose the right package.",
+    "monthlyBadge": "Monthly Package",
+    "recommended": "ASA Recommended",
+    "priceSuffix": "Toman / month",
+    "trialPriceSuffix": "Toman",
+    "visitsPerMonth": "{count} visits per month",
+    "hoursPerMonth": "{count} hours of companionship monthly",
+    "separateCostsTitle": "Costs calculated separately",
+    "separateCostHamrah": "Asa Hamrah includes visits, companionship and help with everyday matters.",
+    "separateCostSalamat": "Asa Salamat includes coordination and accompaniment for medical visits; doctor, laboratory and transport costs are separate.",
+    "separateCostNeshat": "Asa Neshat includes the companion's fee and planning; tickets, food and leisure costs are separate.",
+    "separateCostKhaneh": "Asa Khaneh includes light household help and everyday care, not specialist or deep cleaning.",
+    "separateCostGhaza": "Asa Ghaza is calculated from the actual food price, delivery cost and coordination fee."
   },
   "waitlist": {
     "badge": "Priority Neighborhood Expansion Waitlist · Tehran",
