@@ -3,7 +3,7 @@
     "name": "ASA",
     "motto": "COMFORT · EASE · PEACE OF MIND",
     "fullMotto": "ASA · Comfort, Ease, Peace of Mind",
-    "tagline": "Asa Hamrah · Asa Khoraak · Asa Pezeshk — Store-Receipt Transparency & Family Updates",
+    "tagline": "Asa Hamrah · Asa Khoraak · Asa Salamat — Store-Receipt Transparency & Family Updates",
     "coverageNote": "Currently Operating in Tehran (Districts 1–6) · Expanding Soon"
   },
   "intro": {
@@ -49,7 +49,7 @@
     "secondaryCta": "Supermarket & Meals",
     "parentProfileCta": "Parent Care Profile",
     "metricPillarsTitle": "3 Core Pillars",
-    "metricPillarsSub": "Hamrah · Khoraak · Pezeshk",
+    "metricPillarsSub": "Hamrah · Khoraak · Salamat",
     "metricReceiptTitle": "0% Item Markup",
     "metricReceiptSub": "Exact store receipt price",
     "metricGatewaysTitle": "Pay After Consultation",
@@ -82,7 +82,9 @@
       "orders": "2. Live Orders & Chat",
       "crm": "12. CRM Pipeline",
       "reportsQa": "13. Visit Reports QA",
-      "companions": "14. Companions"
+      "companions": "14. Companions",
+      "lists": "15. Repeatable Lists",
+      "team": "16. Team Biographies"
     },
     "kpi": {
       "activeServices": "Active Catalog Services",
@@ -181,7 +183,8 @@
         "title": "Short Content Editing Guide",
         "live": "Every save goes live immediately: the new text is visible to all visitors on the next homepage load. Read both languages once before saving.",
         "fallback": "If you clear a field completely and save, the site automatically shows its built-in default text — clearing a field means 'back to the default text'.",
-        "structure": "Some headlines are built from several parts (first part, gold highlight, final part) so the gold styling is preserved; edit each part separately."
+        "structure": "Some headlines are built from several parts (first part, gold highlight, final part) so the gold styling is preserved; edit each part separately.",
+        "lists": "Repeatable lists (capabilities, advantages, steps, cards, family stories, FAQ) are managed in the 'Repeatable Lists' tab and team biographies in the 'Team Biographies' tab; here you edit fixed texts and section photos (hero, services, sample report)."
       },
       "sections": {
         "brand": "Brand & Motto",
@@ -196,7 +199,8 @@
         "faq": "FAQ",
         "team": "Team Section",
         "intro": "Intro Overlay",
-        "header": "Header & Navigation"
+        "header": "Header & Navigation",
+        "seo": "SEO Title & Description"
       }
     },
     "orders": {
@@ -431,6 +435,124 @@
       "added": "Product added to the catalogue.",
       "addError": "Could not add the product. Both names are required and the slug must be unique.",
       "fallbackNote": "Built-in fallback catalogue (local list): the editor below only changes this browser's built-in copy — the list the public site shows when the database is empty or unreachable. For the live catalogue, use the Products manager above."
+    },
+    "photo": {
+      "upload": "Upload photo",
+      "uploading": "Uploading...",
+      "remove": "Remove photo",
+      "hint": "Upload a photo or paste its URL; it appears on the site after saving.",
+      "error": "Photo upload failed; try again or paste an image URL."
+    },
+    "lists": {
+      "title": "Repeatable Homepage Lists (Live Data)",
+      "subtitle": "Every homepage list — capabilities, advantages, steps, for-whom cards, family stories and FAQ — is added, removed and edited here. Saving is visible on the next site visit.",
+      "loading": "Loading lists from the database...",
+      "loadError": "Could not load the lists. Check the connection and try again.",
+      "retry": "Retry",
+      "save": "Save",
+      "saving": "Saving...",
+      "saved": "Saved and published on the public website.",
+      "saveError": "Could not save. Please try again.",
+      "delete": "Delete",
+      "deleted": "Deleted.",
+      "deleteConfirm": "Delete this item permanently? To hide it temporarily instead, untick 'Active'.",
+      "add": "Add new item",
+      "untitled": "Untitled item",
+      "newBadge": "New — not saved yet",
+      "inactiveBadge": "Inactive — hidden on the site",
+      "active": "Active (shown on the site)",
+      "sortOrder": "Display order",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "fa": "Persian",
+      "en": "English",
+      "photo": "Photo",
+      "linkSlug": "Related service (clicking the card opens it)",
+      "linkNone": "No related service",
+      "empty": "This list has no items yet; the site shows its built-in default texts. Add and activate items here for live management.",
+      "emptyTestimonials": "No real family story has been added yet; the family stories section is hidden on the site. Publish only real family quotes, with their permission.",
+      "guide": {
+        "title": "Simple List Management Guide",
+        "collections": "Pick the list above; each list is exactly that homepage section.",
+        "active": "A new item starts inactive; tick 'Active' and save when both languages are ready. Unticking hides an item without deleting it.",
+        "order": "Use the up/down arrows to reorder, or edit the 'Display order' number directly (smaller = higher).",
+        "testimonials": "Publish family stories only with a real quote and the family's permission; until then the section stays hidden and there is no sample text.",
+        "fallback": "If a list has no active items, or the database is unreachable, the site silently shows its built-in default texts."
+      },
+      "collections": {
+        "capabilities": {
+          "label": "Capabilities",
+          "hint": "The eight capabilities under the six-services introduction.",
+          "title": "Capability"
+        },
+        "advantages": {
+          "label": "Why ASA advantages",
+          "hint": "The four advantages in the Why ASA section.",
+          "title": "Advantage title",
+          "body": "Advantage description"
+        },
+        "steps": {
+          "label": "Four steps",
+          "hint": "The steps in the How to receive ASA services section.",
+          "title": "Step title",
+          "body": "Step description"
+        },
+        "forwhom": {
+          "label": "Who is ASA for",
+          "hint": "The situation cards in the Who is ASA for section; each card opens its related service.",
+          "title": "Card title",
+          "body": "Card description"
+        },
+        "testimonials": {
+          "label": "Family stories",
+          "hint": "Only real family quotes with permission; the section stays hidden until an item is active.",
+          "title": "Family name",
+          "body": "Story text",
+          "extra": "City / country and relationship"
+        },
+        "faq": {
+          "label": "FAQ",
+          "hint": "The questions and answers at the end of the homepage.",
+          "title": "Question",
+          "body": "Answer"
+        }
+      }
+    },
+    "team": {
+      "title": "Team Biographies (Live Data)",
+      "subtitle": "Add, remove and edit the real ASA team here: name, role, photo and bilingual biography. Only active members appear on the site, and while no member is active the team section is not shown at all.",
+      "loading": "Loading the team from the database...",
+      "loadError": "Could not load the team. Check the connection and try again.",
+      "retry": "Retry",
+      "save": "Save",
+      "saving": "Saving...",
+      "saved": "Saved and published on the public website.",
+      "saveError": "Could not save. Please try again.",
+      "delete": "Delete",
+      "deleted": "Deleted.",
+      "deleteConfirm": "Delete this member permanently? To hide them temporarily instead, untick 'Active'.",
+      "add": "Add new member",
+      "untitled": "Unnamed member",
+      "newBadge": "New — not saved yet",
+      "inactiveBadge": "Inactive — hidden on the site",
+      "active": "Active (shown on the site)",
+      "sortOrder": "Display order",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "fa": "Persian",
+      "en": "English",
+      "name": "Full name",
+      "role": "Role / title",
+      "photo": "Member photo",
+      "bio": "Short biography",
+      "empty": "No team member has been added yet; the team section is hidden on the site. Use 'Add new member' to start.",
+      "guide": {
+        "title": "Simple Team Management Guide",
+        "real": "Only real ASA people with their real names and roles; no sample or fabricated biography ever appears on the site.",
+        "photo": "Upload a bright, warm photo of the member (per ASA's imagery rule, people in photos must not look elderly).",
+        "active": "A new member starts inactive; tick 'Active' and save when name, role, photo and biography are ready in both languages.",
+        "empty": "While no member is active, the team section does not appear on the site at all; leaving it empty is fine."
+      }
     }
   },
   "auth": {
@@ -528,7 +650,7 @@
     "statusRescheduled": "Rescheduled",
     "serviceHamrah": "Asa Hamrah",
     "serviceKhoraak": "Asa Khoraak",
-    "servicePezeshk": "Asa Pezeshk",
+    "servicePezeshk": "Asa Salamat",
     "startVisit": "Start visit",
     "finishVisit": "Finish visit",
     "updateError": "The update failed. Please try again.",

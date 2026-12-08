@@ -26,6 +26,7 @@ import {
   CONTACT_SECTION_CONTENT,
 } from '../data/staircaseContent';
 import { useSiteContent } from '../lib/useSiteContent';
+import { useSiteList } from '../lib/siteLists';
 
 /**
  * ASA — Fix Package Phase 3: the persuasion staircase sections.
@@ -111,14 +112,21 @@ function SectionHeader({
 /* ------------------------------------------------------------------ */
 
 export const WhyAsaSection: React.FC<{ lang: Language }> = ({ lang }) => {
-  const { txt, list } = useTxt(lang);
+  const { isFa, txt } = useTxt(lang);
   const W = WHY_SECTION_CONTENT;
-  const advantages = list('why.advantages', W.advantagesFa, W.advantagesEn);
-  const advantageDescs = list(
-    'why.advantageDescs',
-    W.advantageDescsFa,
-    W.advantageDescsEn
-  );
+  // Phase 6: advantages are a repeatable list (Admin -> Lists);
+  // built-in defaults render when the collection is empty/unreachable.
+  const liveAdvantages = useSiteList('advantages', lang);
+  const advantages =
+    liveAdvantages ??
+    (isFa ? W.advantagesFa : W.advantagesEn).map((title, i) => ({
+      id: `default-${i}`,
+      title,
+      body: (isFa ? W.advantageDescsFa : W.advantageDescsEn)[i] ?? '',
+      extra: '',
+      photoUrl: '',
+      linkSlug: '',
+    }));
   return (
     <section id="why" className="bg-[var(--asa-surface-2)]">
       <div className="py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto">
@@ -141,15 +149,15 @@ export const WhyAsaSection: React.FC<{ lang: Language }> = ({ lang }) => {
             const Icon = ADVANTAGE_ICONS[i % ADVANTAGE_ICONS.length];
             return (
               <div
-                key={`${i}-${item}`}
+                key={item.id}
                 className="bg-[var(--asa-surface)] border border-white/10 px-5 py-5"
               >
                 <Icon className="w-5 h-5 text-[var(--asa-gold)] mb-3" />
                 <p className="text-sm font-semibold text-[var(--asa-ink)] mb-1.5">
-                  {item}
+                  {item.title}
                 </p>
                 <p className="text-xs text-[var(--asa-muted)] leading-relaxed">
-                  {advantageDescs[i] ?? ''}
+                  {item.body}
                 </p>
               </div>
             );
@@ -169,10 +177,19 @@ export const HowItWorksSection: React.FC<{
   lang: Language;
   onRequest: () => void;
 }> = ({ lang, onRequest }) => {
-  const { isFa, txt, list } = useTxt(lang);
+  const { isFa, txt } = useTxt(lang);
   const S = STEPS_SECTION_CONTENT;
-  const titles = list('steps.stepTitles', S.stepTitlesFa, S.stepTitlesEn);
-  const descs = list('steps.stepDescs', S.stepDescsFa, S.stepDescsEn);
+  const liveSteps = useSiteList('steps', lang);
+  const steps =
+    liveSteps ??
+    (isFa ? S.stepTitlesFa : S.stepTitlesEn).map((title, i) => ({
+      id: `default-${i}`,
+      title,
+      body: (isFa ? S.stepDescsFa : S.stepDescsEn)[i] ?? '',
+      extra: '',
+      photoUrl: '',
+      linkSlug: '',
+    }));
   return (
     <section
       id="steps"
@@ -184,21 +201,21 @@ export const HowItWorksSection: React.FC<{
         intro={txt('steps.subtitle', S.subtitleFa, S.subtitleEn)}
       />
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-4">
-        {titles.map((title, i) => {
+        {steps.map((step, i) => {
           const Icon = STEP_ICONS[i % STEP_ICONS.length];
           return (
-            <div key={`${i}-${title}`} className="relative">
+            <div key={step.id} className="relative">
               <div className="flex items-center gap-3 mb-3">
                 <span className="w-10 h-10 rounded-full bg-[var(--asa-gold)] text-[var(--asa-on-gold)] flex items-center justify-center font-serif text-lg font-bold shrink-0">
-                  {isFa ? FA_DIGITS[i] : i + 1}
+                  {isFa ? (FA_DIGITS[i] ?? String(i + 1).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)])) : i + 1}
                 </span>
                 <Icon className="w-5 h-5 text-[var(--asa-green)]" />
               </div>
               <p className="text-base font-semibold text-[var(--asa-ink)] mb-1.5">
-                {title}
+                {step.title}
               </p>
               <p className="text-sm text-[var(--asa-muted)] leading-relaxed">
-                {descs[i] ?? ''}
+                {step.body}
               </p>
             </div>
           );
@@ -227,14 +244,19 @@ export const ForWhomSection: React.FC<{
   lang: Language;
   onOpenService: (slug: SixServiceSlug) => void;
 }> = ({ lang, onOpenService }) => {
-  const { txt, list } = useTxt(lang);
+  const { isFa, txt } = useTxt(lang);
   const F = FORWHOM_SECTION_CONTENT;
-  const cardTitles = list(
-    'forwhom.cardTitles',
-    F.cardTitlesFa,
-    F.cardTitlesEn
-  );
-  const cardDescs = list('forwhom.cardDescs', F.cardDescsFa, F.cardDescsEn);
+  const liveCards = useSiteList('forwhom', lang);
+  const cards =
+    liveCards ??
+    (isFa ? F.cardTitlesFa : F.cardTitlesEn).map((title, i) => ({
+      id: `default-${i}`,
+      title,
+      body: (isFa ? F.cardDescsFa : F.cardDescsEn)[i] ?? '',
+      extra: '',
+      photoUrl: '',
+      linkSlug: FORWHOM_SERVICES[i] ?? 'hamrah',
+    }));
   return (
     <section id="forwhom" className="bg-[var(--asa-surface-2)]">
       <div className="py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto">
@@ -244,22 +266,28 @@ export const ForWhomSection: React.FC<{
           intro={txt('forwhom.intro', F.introFa, F.introEn)}
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {cardTitles.map((title, i) => {
+          {cards.map((card, i) => {
             const Icon = FORWHOM_ICONS[i % FORWHOM_ICONS.length];
-            const slug = FORWHOM_SERVICES[i];
+            const slug = (
+              ['hamrah', 'ghaza', 'salamat', 'neshat', 'khaneh', 'gozaresh'].includes(
+                card.linkSlug
+              )
+                ? card.linkSlug
+                : 'hamrah'
+            ) as SixServiceSlug;
             return (
               <button
-                key={`${i}-${title}`}
+                key={card.id}
                 type="button"
                 onClick={() => onOpenService(slug)}
                 className="text-start bg-[var(--asa-surface)] border border-white/10 hover:border-[var(--asa-gold)]/60 px-5 py-6 transition-colors cursor-pointer"
               >
                 <Icon className="w-5 h-5 text-[var(--asa-gold)] mb-3" />
                 <p className="font-serif text-lg sm:text-xl text-[var(--asa-ink)] leading-snug mb-2">
-                  {title}
+                  {card.title}
                 </p>
                 <p className="text-sm text-[var(--asa-muted)] leading-relaxed">
-                  {cardDescs[i] ?? ''}
+                  {card.body}
                 </p>
               </button>
             );
@@ -470,6 +498,16 @@ export const FamilyUpdateProofSection: React.FC<{
           title={txt('proof.title', P.titleFa, P.titleEn)}
           intro={txt('proof.intro', P.introFa, P.introEn)}
         />
+        {txt('proof.photoUrl', '', '') !== '' && (
+          <div className="max-w-3xl mb-4 overflow-hidden border border-white/10">
+            <img
+              src={txt('proof.photoUrl', '', '')}
+              alt=""
+              loading="lazy"
+              className="w-full h-64 object-cover object-center"
+            />
+          </div>
+        )}
         <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/35 p-5 sm:p-8 flex flex-col justify-between max-w-3xl">
           <div>
             <div className="flex items-center justify-between gap-2 mb-2">
@@ -587,20 +625,31 @@ export const FamilyUpdateProofSection: React.FC<{
 /* testimonials.t1/t2 from the CMS with EMPTY fallbacks and renders    */
 /* nothing at all — not even its heading — until an admin publishes    */
 /* a real testimonial there. The old hard-coded sample quotes          */
-/* (CLIENT_TESTIMONIALS) are no longer rendered anywhere.              */
+/* sample quotes were deleted entirely in Phase 6.                    */
 /* ------------------------------------------------------------------ */
 
 export const TestimonialsSection: React.FC<{ lang: Language }> = ({
   lang,
 }) => {
   const { txt } = useTxt(lang);
-  const items = [1, 2]
-    .map((n) => ({
+  // Phase 6: testimonials are a repeatable list (Admin -> Lists).
+  // The legacy testimonials.t1/t2 site_content rows remain a fallback
+  // so a quote published the old way still shows.
+  const liveItems = useSiteList('testimonials', lang);
+  const items = (
+    liveItems?.map((item) => ({
+      quote: item.body,
+      author: item.title,
+      role: item.extra,
+      photoUrl: item.photoUrl,
+    })) ??
+    [1, 2].map((n) => ({
       quote: txt(`testimonials.t${n}.quote`, '', ''),
       author: txt(`testimonials.t${n}.author`, '', ''),
       role: txt(`testimonials.t${n}.role`, '', ''),
+      photoUrl: '',
     }))
-    .filter((t) => t.quote.trim() !== '');
+  ).filter((t) => t.quote.trim() !== '');
   if (items.length === 0) return null;
   return (
     <section
@@ -628,11 +677,21 @@ export const TestimonialsSection: React.FC<{ lang: Language }> = ({
               {lang === 'fa' ? t.quote : `“${t.quote}”`}
             </p>
             <footer className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-              <div>
+              <div className="flex items-center gap-3">
+                {t.photoUrl !== '' && (
+                  <img
+                    src={t.photoUrl}
+                    alt={t.author}
+                    loading="lazy"
+                    className="w-11 h-11 rounded-full object-cover border border-[var(--asa-gold)]/40"
+                  />
+                )}
+                <div>
                 <strong className="text-[var(--asa-gold)] block">
                   {t.author}
                 </strong>
                 <span className="text-[var(--asa-muted)]">{t.role}</span>
+                </div>
               </div>
               <ShieldCheck className="w-4 h-4 text-[var(--asa-green-mid)]" />
             </footer>

@@ -403,8 +403,8 @@ export const WaitlistJoinModal: React.FC<WaitlistJoinModalProps> = ({
                       >
                         <option value="All Pillars">
                           {isFa
-                            ? 'هر سه ستون (آسا همراه + خوراک + پزشک)'
-                            : 'All 3 Pillars (Hamrah + Khoraak + Pezeshk)'}
+                            ? 'هر سه ستون (آسا همراه + خوراک + سلامت)'
+                            : 'All 3 Pillars (Hamrah + Khoraak + Salamat)'}
                         </option>
                         <option value="Asa Hamrah">
                           {isFa
@@ -418,8 +418,8 @@ export const WaitlistJoinModal: React.FC<WaitlistJoinModalProps> = ({
                         </option>
                         <option value="Asa Pezeshk">
                           {isFa
-                            ? 'آسا پزشک (همراهی در نوبت پزشک و آزمایشگاه)'
-                            : 'Asa Pezeshk (Doctor Visit Accompaniment)'}
+                            ? 'آسا سلامت (همراهی در نوبت پزشک و آزمایشگاه)'
+                            : 'Asa Salamat (Doctor Visit Accompaniment)'}
                         </option>
                       </select>
                     </div>

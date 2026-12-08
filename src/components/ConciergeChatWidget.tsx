@@ -37,7 +37,7 @@ const QUICK_INQUIRY_TEMPLATES = [
   },
   {
     fa: 'همراهی والدین برای ویزیت پزشک متخصص در بیمارستان جم / دی',
-    en: 'Book Asa Pezeshk accompaniment for a clinic appointment in Tehran',
+    en: 'Book Asa Salamat accompaniment for a clinic appointment in Tehran',
   },
   {
     fa: 'سوال درباره برنامه غذایی کم‌نمک هفتگی «آسا خوراک»',

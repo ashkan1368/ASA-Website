@@ -45,7 +45,6 @@ export interface RegisteredFamilyUser {
   phoneOrWhatsapp: string;
   countryOfResidence: string;
   role: 'family_member' | 'admin_steward';
-  membershipTier: 'Standard' | 'Silver' | 'Gold' | 'Royal VIP';
   verifiedStatus: 'verified' | 'pending_review';
   createdAt: string;
   parentProfile: ParentCareProfile;
@@ -144,8 +143,8 @@ export const INITIAL_VISIT_REPORTS_HISTORY: HistoricalVisitReport[] = [
     visitDateEn: '3 Days Ago · Tuesday',
     arrivalDepartureTime: '09:30 – 12:20 IRST',
     pillar: 'Asa Pezeshk',
-    stewardNameFa: 'دکتر آرمان نوری و رکسانا بختیاری',
-    stewardNameEn: 'Dr. Arman Nouri & Roxana Bakhtiari',
+    stewardNameFa: 'همراه آسا',
+    stewardNameEn: 'ASA companion',
     parentRecipientFa: 'خانواده نمونه',
     parentRecipientEn: 'Sample family',
     neighborhoodFa: 'زعفرانیه ← کلینیک تخصصی بیمارستان جم',
@@ -180,8 +179,8 @@ export const INITIAL_VISIT_REPORTS_HISTORY: HistoricalVisitReport[] = [
     visitDateEn: 'Last Week · Thursday',
     arrivalDepartureTime: '16:00 – 17:15 IRST',
     pillar: 'Asa Khoraak',
-    stewardNameFa: 'سرآشپز داریوش کاویانی و رکسانا بختیاری',
-    stewardNameEn: 'Chef Dariush Kaviani & Roxana Bakhtiari',
+    stewardNameFa: 'همراه آسا',
+    stewardNameEn: 'ASA companion',
     parentRecipientFa: 'خانواده نمونه در زعفرانیه',
     parentRecipientEn: 'Sample family in Zafaranieh',
     neighborhoodFa: 'زعفرانیه، منطقه ۱ تهران',
@@ -1222,7 +1221,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                           [
                             { id: 'ALL', fa: 'همه دیدارها', en: 'All Visits' },
                             { id: 'Asa Hamrah', fa: 'آسا همراه', en: 'Asa Hamrah' },
-                            { id: 'Asa Pezeshk', fa: 'آسا پزشک', en: 'Asa Pezeshk' },
+                            { id: 'Asa Pezeshk', fa: 'آسا سلامت', en: 'Asa Salamat' },
                             { id: 'Asa Khoraak', fa: 'آسا خوراک', en: 'Asa Khoraak' },
                           ] as const
                         ).map((f) => (
@@ -1262,7 +1261,11 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                     {rep.referenceCode}
                                   </span>
                                   <span className="px-2 py-0.5 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/35 text-[var(--asa-gold)] text-[10px]">
-                                    {rep.pillar}
+                                    {rep.pillar === 'Asa Pezeshk'
+                                      ? isFa
+                                        ? 'آسا سلامت'
+                                        : 'Asa Salamat'
+                                      : rep.pillar}
                                   </span>
                                   <span className="text-[var(--asa-muted)] flex items-center gap-1">
                                     <Calendar className="w-3 h-3" />
@@ -1806,11 +1809,14 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
 
                     <div className="flex flex-col justify-between items-start md:items-end">
                       <span className="px-3 py-1 bg-[var(--asa-gold)]/20 border border-[var(--asa-gold)] text-[var(--asa-gold)] text-xs font-semibold flex items-center gap-1.5">
-                        <Crown className="w-3.5 h-3.5" />
                         <span>
-                          {isFa
-                            ? `سطح عضویت: ${currentUser.membershipTier}`
-                            : `${currentUser.membershipTier} Member`}
+                          {currentUser.role === 'admin_steward'
+                            ? isFa
+                              ? 'مدیر آسا'
+                              : 'ASA Admin'
+                            : isFa
+                              ? 'خانواده آسا'
+                              : 'ASA Family'}
                         </span>
                       </span>
                       {currentUser.role === 'admin_steward' && (

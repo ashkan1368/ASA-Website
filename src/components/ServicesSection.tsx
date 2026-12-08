@@ -30,6 +30,7 @@ import {
 } from '../data/sixServices';
 import { SIX_SERVICE_PHOTOS } from '../assets/sixServicePhotosData';
 import { useSiteContent } from '../lib/useSiteContent';
+import { useSiteList } from '../lib/siteLists';
 
 /**
  * ASA — Fix Package Phase 2: the six-services section.
@@ -87,6 +88,7 @@ interface ResolvedSixService {
   excludes: string[];
   priceBasis: string;
   note: string;
+  photoUrl: string;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
@@ -162,6 +164,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           base.priceBasisEn
         ),
         note: txt(`six.${meta.slug}.note`, base.noteFa, base.noteEn),
+        // Phase 6 photo field: an admin-uploaded photo (Admin ->
+        // Content, six.<slug>.photoUrl) replaces the built-in photo.
+        photoUrl: txt(`six.${meta.slug}.photoUrl`, '', ''),
       }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [get, isFa]);
@@ -181,11 +186,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
     return () => window.clearTimeout(timer);
   }, [openSlug]);
 
-  const capabilities = list(
-    'six.capabilities',
-    S.capabilitiesFa,
-    S.capabilitiesEn
-  );
+  // Phase 6: capabilities are a repeatable list (Admin -> Lists);
+  // the colleague's eight built-in items are the silent fallback.
+  const liveCapabilities = useSiteList('capabilities', lang);
+  const capabilities =
+    liveCapabilities?.map((item) => item.title) ??
+    (isFa ? S.capabilitiesFa : S.capabilitiesEn);
 
   return (
     <section
@@ -263,7 +269,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             >
               <div className="relative h-32 sm:h-44 overflow-hidden bg-[var(--asa-bg)]">
                 <img
-                  src={SIX_SERVICE_PHOTOS[svc.slug]}
+                  src={svc.photoUrl !== '' ? svc.photoUrl : SIX_SERVICE_PHOTOS[svc.slug]}
                   alt={svc.name}
                   loading="lazy"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -310,7 +316,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               <div className="grid grid-cols-1 lg:grid-cols-5">
                 <div className="relative h-56 lg:h-auto lg:col-span-2 overflow-hidden bg-[var(--asa-bg)]">
                   <img
-                    src={SIX_SERVICE_PHOTOS[openService.slug]}
+                    src={openService.photoUrl !== '' ? openService.photoUrl : SIX_SERVICE_PHOTOS[openService.slug]}
                     alt={openService.name}
                     className="absolute inset-0 w-full h-full object-cover object-center"
                   />
