@@ -128,9 +128,9 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
     timestampOffset: '09:15 AM',
     timestampOffsetFa: '۰۹:۱۵ صبح',
     stewardNote:
-      'Roxana Bakhtiari’s coordination desk has confirmed the visit window with your parents in Tehran and briefed the assigned Asa specialist.',
+      'The ASA coordination desk has confirmed the visit window with your parents in Tehran and briefed the assigned Asa specialist.',
     stewardNoteFa:
-      'واحد هماهنگی رکسانا بختیاری ضمن تماس محترمانه با منزل والدین در تهران، ساعت دقیق مراجعه و جزئیات سفارش را تایید نمود.',
+      'واحد هماهنگی آسا ضمن تماس محترمانه با منزل والدین در تهران، ساعت دقیق مراجعه و جزئیات سفارش را تایید نمود.',
     historyLogs: [
       {
         time: '09:04 AM THR',
@@ -145,8 +145,8 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
         timeFa: '۰۹:۱۱ صبح تهران',
         event: 'Polite confirmation call completed with recipient residence in Tehran.',
         eventFa: 'تماس تلفنی محترمانه با منزل والدین در تهران و تایید ساعت حضور.',
-        actor: 'Roxana Bakhtiari (Ops Lead)',
-        actorFa: 'رکسانا بختیاری (مدیر عملیات)',
+        actor: 'ASA Operations',
+        actorFa: 'عملیات آسا',
       },
       {
         time: '09:15 AM THR',
@@ -1135,8 +1135,8 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 <FileText className="w-4 h-4 text-[var(--asa-gold)]" />
                 <span>
                   {isFa
-                    ? 'مسئول هماهنگی تهران: رکسانا بختیاری · گزارش واقعی خانواده پس از رضایت والدین ارسال می‌شود'
-                    : 'Tehran Coordinator: Roxana Bakhtiari · Consented Factual Family Update Included'}
+                    ? 'مسئول هماهنگی تهران: تیم آسا · گزارش واقعی خانواده پس از رضایت والدین ارسال می‌شود'
+                    : 'Tehran Coordinator: ASA Team · Consented Factual Family Update Included'}
                 </span>
               </div>
 

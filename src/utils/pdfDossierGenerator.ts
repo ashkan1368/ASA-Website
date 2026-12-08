@@ -269,8 +269,8 @@ export function downloadOfficialAsaDossier(payload: OfficialDossierPayload): voi
     <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; font-size: 11px; color: #9E988E; display: flex; justify-content: space-between;">
       <span>${
         isFa
-          ? 'تاییدشده توسط واحد ممیزی فاکتور و تضمین کیفیت آسا (کلارا رستمی و رکسانا بختیاری)'
-          : 'Audited by ASA Quality & Receipt Verification Desk (Clara Rostami & Roxana Bakhtiari)'
+          ? 'تاییدشده توسط واحد ممیزی فاکتور و تضمین کیفیت آسا'
+          : 'Audited by ASA Quality & Receipt Verification Desk'
       }</span>
       <span>ASA · آسایش · سهولت · آرامش</span>
     </div>

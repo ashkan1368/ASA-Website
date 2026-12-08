@@ -9,6 +9,7 @@ import {
   CreditCard,
   FileEdit,
   FileText,
+  ListOrdered,
   Plus,
   Trash2,
   Check,
@@ -76,6 +77,8 @@ import { useLocalization } from '../i18n/LocalizationContext';
 import { AdminPricingSection } from './AdminPricingSection';
 import { AdminProductsSection } from './AdminProductsSection';
 import { AdminContentSection } from './AdminContentSection';
+import { AdminListsSection } from './AdminListsSection';
+import { AdminTeamSection } from './AdminTeamSection';
 import { AdminOrdersSection } from './AdminOrdersSection';
 import { AdminCrmSection } from './AdminCrmSection';
 import { AdminReportsQaSection } from './AdminReportsQaSection';
@@ -126,7 +129,7 @@ const HIGH_DEMAND_CATEGORIES_DATA = [
   { categoryFa: 'آسا خوراک (غذای کم‌نمک)', categoryEn: 'Asa Khoraak Meals', ordersCount: 142, sharePct: 31 },
   { categoryFa: 'میوه و سبزی دست‌چین', categoryEn: 'Fresh Orchard Produce', ordersCount: 118, sharePct: 26 },
   { categoryFa: 'نان سنگک و لبنیات سنتی', categoryEn: 'Sangak & Dairy', ordersCount: 96, sharePct: 21 },
-  { categoryFa: 'آسا پزشک (همراهی مطب)', categoryEn: 'Asa Pezeshk Medical', ordersCount: 64, sharePct: 14 },
+  { categoryFa: 'آسا سلامت (همراهی مطب)', categoryEn: 'Asa Salamat Accompaniment', ordersCount: 64, sharePct: 14 },
   { categoryFa: 'زعفران، برنج و روغن سالم', categoryEn: 'Persian Pantry', ordersCount: 38, sharePct: 8 },
 ];
 
@@ -185,6 +188,8 @@ type AdminTab =
   | 'services'
   | 'pricing'
   | 'content'
+  | 'lists'
+  | 'team'
   | 'products'
   | 'gateways'
   | 'pages';
@@ -477,6 +482,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       id: 'content',
       label: t('admin.tabs.content'),
       icon: <FileText className="w-4 h-4" />,
+    },
+    {
+      id: 'lists',
+      label: t('admin.tabs.lists'),
+      icon: <ListOrdered className="w-4 h-4" />,
+    },
+    {
+      id: 'team',
+      label: t('admin.tabs.team'),
+      icon: <Users className="w-4 h-4" />,
     },
     {
       id: 'products',
@@ -1024,26 +1039,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <select
-                              value={usr.membershipTier}
-                              onChange={(e) => {
-                                if (!onUpdateRegisteredUser) return;
-                                onUpdateRegisteredUser({
-                                  ...usr,
-                                  membershipTier: e.target.value as RegisteredFamilyUser['membershipTier'],
-                                });
-                                triggerSavedToast(
-                                  `سطح عضویت ${usr.fullName} بروزرسانی شد.`,
-                                  `Membership tier updated for ${usr.fullName}.`
-                                );
-                              }}
-                              className="bg-[var(--asa-bg)] border border-[var(--asa-gold)]/50 px-3 py-1.5 text-[var(--asa-gold)] font-semibold outline-none"
-                            >
-                              <option value="Standard">Standard</option>
-                              <option value="Silver">Silver Plan</option>
-                              <option value="Gold">Gold Plan</option>
-                              <option value="Royal VIP">Royal VIP</option>
-                            </select>
 
                             <button
                               type="button"
@@ -1358,7 +1353,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       >
                         <option value="Asa Hamrah">آسا همراه (Asa Hamrah)</option>
                         <option value="Asa Khoraak">آسا خوراک (Asa Khoraak)</option>
-                        <option value="Asa Pezeshk">آسا پزشک (Asa Pezeshk)</option>
+                        <option value="Asa Pezeshk">آسا سلامت (Asa Salamat)</option>
                       </select>
                       <div className="flex items-center gap-2">
                         <input
@@ -1470,6 +1465,12 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
               {/* TAB: SITE CONTENT (LIVE SUPABASE, CMS STEP 1) */}
               {activeTab === 'content' && <AdminContentSection lang={lang} />}
+
+              {/* TAB: REPEATABLE LISTS (LIVE SUPABASE, PHASE 6) */}
+              {activeTab === 'lists' && <AdminListsSection lang={lang} />}
+
+              {/* TAB: TEAM BIOGRAPHIES (LIVE SUPABASE, PHASE 6) */}
+              {activeTab === 'team' && <AdminTeamSection lang={lang} />}
 
               {/* TAB 6: MANAGE SUPERMARKET PRODUCTS */}
               {activeTab === 'products' && (

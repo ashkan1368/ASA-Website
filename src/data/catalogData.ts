@@ -175,8 +175,8 @@ export const TEHRAN_SERVICE_ZONES: TehranZone[] = [
     districtEn: 'Tehran Districts 2 & 6 · Active Pilot Zone',
     status: 'active-pilot',
     travelFeeUsd: 5,
-    responseTimeFa: 'پوشش کامل آسا همراه، آسا خوراک و آسا پزشک · ۵ دلار هزینه مسیر',
-    responseTimeEn: 'Full Asa Hamrah, Khoraak & Pezeshk coverage · $5 travel pass-through',
+    responseTimeFa: 'پوشش کامل آسا همراه، آسا خوراک و آسا سلامت · ۵ دلار هزینه مسیر',
+    responseTimeEn: 'Full Asa Hamrah, Khoraak & Salamat coverage · $5 travel pass-through',
     partnerClinicsFa: 'بیمارستان عرفان، بیمارستان آتیه، بیمارستان لاله و مراکز درمانی توانیر و یوسف‌آباد',
     partnerClinicsEn: 'Erfan Hospital, Atieh Hospital, Laleh Hospital & Yousef Abad Clinics',
   },
@@ -205,8 +205,8 @@ export const SERVICE_DEPARTMENTS: {
   {
     name: 'All Divisions',
     nameFa: 'همه خدمات آسا (۳ شاخه اصلی)',
-    summary: 'Complete founder-approved architecture: Asa Hamrah, Asa Khoraak, and Asa Pezeshk.',
-    summaryFa: 'معماری کامل خدمات آسا در تهران: آسا همراه، آسا خوراک و آسا پزشک با شفافیت کامل و گزارش خانواده.',
+    summary: 'Complete founder-approved architecture: Asa Hamrah, Asa Khoraak, and Asa Salamat.',
+    summaryFa: 'معماری کامل خدمات آسا در تهران: آسا همراه، آسا خوراک و آسا سلامت با شفافیت کامل و گزارش خانواده.',
     count: 12,
   },
   {
@@ -225,7 +225,7 @@ export const SERVICE_DEPARTMENTS: {
   },
   {
     name: 'Asa Pezeshk',
-    nameFa: 'آسا پزشک (هماهنگی و همراهی پزشکی)',
+    nameFa: 'آسا سلامت (هماهنگی و همراهی پزشکی)',
     summary: 'Medical-family logistics: booking appointments, follow-up, transport, and non-clinical accompaniment.',
     summaryFa: 'هماهنگی نوبت پزشک، یادآوری، پیگیری، همراهی غیربالینی تا مراکز درمانی و ارسال گزارش دقیق به خانواده.',
     count: 3,
@@ -706,22 +706,22 @@ export const ESTATE_SERVICES: EstateService[] = [
     featuredMetricFa: 'دلگرمی و تقویت فوری والدین در روزهای نقاهت یا سرماخوردگی',
   },
 
-  // 3. ASA PEZESHK (آسا پزشک)
+  // 3. ASA PEZESHK (آسا سلامت)
   {
     id: 'asa-p-01',
     indexNumber: '09',
-    title: 'Asa Pezeshk — Non-Clinical Medical Appointment Accompaniment & Family Update',
-    titleFa: 'آسا پزشک — همراهی غیربالینی والدین به مطب و مراکز درمانی + گزارش مکتوب خانواده',
+    title: 'Asa Salamat — Non-Clinical Medical Appointment Accompaniment & Family Update',
+    titleFa: 'آسا سلامت — همراهی غیربالینی والدین به مطب و مراکز درمانی + گزارش مکتوب خانواده',
     department: 'Asa Pezeshk',
-    departmentFa: 'آسا پزشک (هماهنگی و همراهی پزشکی)',
+    departmentFa: 'آسا سلامت (هماهنگی و همراهی پزشکی)',
     shortDescription:
       'Practical, non-clinical accompaniment for a parent’s doctor, clinic, or diagnostic visit in Tehran: door-to-door transport coordination, registration & waiting-room support, and an authorized factual Family Update.',
     shortDescriptionFa:
       'همراهی عملی و غیربالینی والدین برای مراجعه به پزشک، کلینیک یا مراکز تصویربرداری در تهران؛ شامل هماهنگی خودروی مناسب از درب منزل، انجام امور پذیرش و نوبت، حضور در سالن انتظار و ارسال گزارش واقعی و مستند (Family Update) به شما.',
     fullProtocol:
-      'Core Asa Pezeshk offering from the Business Plan ($55 base visit assumption). Asa strictly maintains the non-clinical boundary: our companion supports logistics, registration, transport, and observable facts, and never diagnoses, treats, interprets lab results, or administers medication.',
+      'Core Asa Salamat offering from the Business Plan ($55 base visit assumption). Asa strictly maintains the non-clinical boundary: our companion supports logistics, registration, transport, and observable facts, and never diagnoses, treats, interprets lab results, or administers medication.',
     fullProtocolFa:
-      'شاخص‌ترین خدمت «آسا پزشک» بر اساس طرح کسب‌وکار آسا (با کارمزد پایه ۵۵ دلار برای بازه ۳ ساعته). مرز حرفه‌ای ما کاملاً شفاف است: همراه آسا تمامی امور اجرایی، تردد، پذیرش، تشکیل پرونده و همراهی محترمانه را انجام می‌دهد اما هرگز در امور درمانی، تشخیص پزشکی، تفسیر آزمایش یا تجویز دارو دخالت نمی‌کند.',
+      'شاخص‌ترین خدمت «آسا سلامت» بر اساس طرح کسب‌وکار آسا (با کارمزد پایه ۵۵ دلار برای بازه ۳ ساعته). مرز حرفه‌ای ما کاملاً شفاف است: همراه آسا تمامی امور اجرایی، تردد، پذیرش، تشکیل پرونده و همراهی محترمانه را انجام می‌دهد اما هرگز در امور درمانی، تشخیص پزشکی، تفسیر آزمایش یا تجویز دارو دخالت نمی‌کند.',
     deliverables: [
       'Defined 3-hour accompaniment window from parent’s doorstep to clinic and back home',
       'Clinic check-in, registration paperwork assistance, and waiting-room companionship',
@@ -750,8 +750,8 @@ export const ESTATE_SERVICES: EstateService[] = [
       'مرحله ۲: حضور همراه با کارت شناسایی در منزل، هماهنگی خودرو و انجام امور پذیرش در مرکز درمانی',
       'مرحله ۳: بازگشت ایمن به منزل و ارسال گزارش دقیق و غیربالینی (Family Update) برای فرزند',
     ],
-    specialistTeam: '1 Safeguarding-Certified Asa Pezeshk Companion + Ops Coordinator',
-    specialistTeamFa: '۱ همراه آموزش‌دیده آسا پزشک + هماهنگ‌کننده مرکز عملیات تهران',
+    specialistTeam: '1 Safeguarding-Certified Asa Salamat Companion + Ops Coordinator',
+    specialistTeamFa: '۱ همراه آموزش‌دیده آسا سلامت + هماهنگ‌کننده مرکز عملیات تهران',
     materialsUsed: 'Official ID Badge · Consent & Escalation Checklist · Factual Family Update Form',
     materialsUsedFa: 'کارت شناسایی رسمی · چک‌لیست ایمنی و رضایت‌نامه · فرم استاندارد گزارش خانواده',
     duration: '3-Hour Defined Visit Window',
@@ -762,24 +762,24 @@ export const ESTATE_SERVICES: EstateService[] = [
     billingUnit: 'per 3-hour visit (+ $15/extra hour & transport receipt)',
     billingUnitFa: 'هر визیت ۳ ساعته (+ ۱۵ دلار ساعت اضافه و کرایه خودرو طبق رسید)',
     image: BRAND_IMAGES.serviceConcierge,
-    featuredMetric: 'Flagship Asa Pezeshk Service · Strict Non-Clinical Boundary',
-    featuredMetricFa: 'سرویس اصلی آسا پزشک · همراهی مطمئن با رعایت کامل مرز غیربالینی',
+    featuredMetric: 'Flagship Asa Salamat Service · Strict Non-Clinical Boundary',
+    featuredMetricFa: 'سرویس اصلی آسا سلامت · همراهی مطمئن با رعایت کامل مرز غیربالینی',
   },
   {
     id: 'asa-p-02',
     indexNumber: '10',
-    title: 'Asa Pezeshk — Specialist Appointment Booking, Reminders & Logistics Coordination',
-    titleFa: 'آسا پزشک — نوبت‌گیری از پزشکان متخصص تهران، یادآوری و هماهنگی قبل از ویزیت',
+    title: 'Asa Salamat — Specialist Appointment Booking, Reminders & Logistics Coordination',
+    titleFa: 'آسا سلامت — نوبت‌گیری از پزشکان متخصص تهران، یادآوری و هماهنگی قبل از ویزیت',
     department: 'Asa Pezeshk',
-    departmentFa: 'آسا پزشک (هماهنگی و همراهی پزشکی)',
+    departmentFa: 'آسا سلامت (هماهنگی و همراهی پزشکی)',
     shortDescription:
       'Struggling to book a specialist clinic or imaging center in Tehran from abroad due to time zones or local phone systems? We handle scheduling, pre-visit document checklists, and polite reminders for your parent.',
     shortDescriptionFa:
-      'اگر به دلیل اختلاف ساعت یا سیستم‌های تلفنی مطب‌ها در ایران، گرفتن نوبت از پزشکان متخصص یا مراکز تصویربرداری تهران برایتان دشوار است، تیم آسا پزشک نوبت‌گیری، بررسی مدارک لازم قبل از ویزیت و یادآوری محترمانه به والدین را انجام می‌دهد.',
+      'اگر به دلیل اختلاف ساعت یا سیستم‌های تلفنی مطب‌ها در ایران، گرفتن نوبت از پزشکان متخصص یا مراکز تصویربرداری تهران برایتان دشوار است، تیم آسا سلامت نوبت‌گیری، بررسی مدارک لازم قبل از ویزیت و یادآوری محترمانه به والدین را انجام می‌دهد.',
     fullProtocol:
-      'Covers the coordination and follow-up pillar of Asa Pezeshk. We contact the requested clinic or diagnostic center, secure the earliest suitable time slot aligned with your parent’s routine, and organize transport or accompaniment if needed.',
+      'Covers the coordination and follow-up pillar of Asa Salamat. We contact the requested clinic or diagnostic center, secure the earliest suitable time slot aligned with your parent’s routine, and organize transport or accompaniment if needed.',
     fullProtocolFa:
-      'این سرویس بخش هماهنگی و پیگیری «آسا پزشک» را پوشش می‌دهد. ما با مطب پزشک یا مرکز تصویربرداری مورد نظر شما تماس گرفته (یا در صورت نیاز مراجعه حضوری جهت نوبت‌گیری انجام داده)، بهترین ساعت متناسب با برنامه استراحت والدین را رزرو می‌کنیم.',
+      'این سرویس بخش هماهنگی و پیگیری «آسا سلامت» را پوشش می‌دهد. ما با مطب پزشک یا مرکز تصویربرداری مورد نظر شما تماس گرفته (یا در صورت نیاز مراجعه حضوری جهت نوبت‌گیری انجام داده)، بهترین ساعت متناسب با برنامه استراحت والدین را رزرو می‌کنیم.',
     deliverables: [
       'Confirmed appointment booking with the requested Tehran specialist or imaging center',
       'Pre-visit preparation checklist (previous records, referral slips, fasting rules stated by clinic)',
@@ -805,11 +805,11 @@ export const ESTATE_SERVICES: EstateService[] = [
     ],
     executionStepsFa: [
       'مرحله ۱: اعلام نام پزشک یا کلینیک مورد نظر و روزهای مناسب برای والدین شما',
-      'مرحله ۲: پیگیری تلفنی یا حضوری توسط هماهنگ‌کننده آسا پزشک و ثبت نوبت قطعی',
+      'مرحله ۲: پیگیری تلفنی یا حضوری توسط هماهنگ‌کننده آسا سلامت و ثبت نوبت قطعی',
       'مرحله ۳: ارسال کارت دیجیتال نوبت و زمان‌بندی یادآوری برای شما و والدین گرامی',
     ],
-    specialistTeam: '1 Asa Pezeshk Scheduling & Follow-Up Coordinator',
-    specialistTeamFa: '۱ کارشناس هماهنگی نوبت و پیگیری آسا پزشک',
+    specialistTeam: '1 Asa Salamat Scheduling & Follow-Up Coordinator',
+    specialistTeamFa: '۱ کارشناس هماهنگی نوبت و پیگیری آسا سلامت',
     materialsUsed: 'Written Appointment Confirmation · Pre-Visit Document Checklist',
     materialsUsedFa: 'برگه تاییدیه نوبت · چک‌لیست مدارک همراه برای روز ویزیت',
     duration: 'Full Booking & Reminder Cycle',
@@ -826,10 +826,10 @@ export const ESTATE_SERVICES: EstateService[] = [
   {
     id: 'asa-p-03',
     indexNumber: '11',
-    title: 'Asa Pezeshk — Diagnostic Lab / Imaging Paperwork & Sealed Report Pickup',
-    titleFa: 'آسا پزشک — پیگیری اداری جواب آزمایش و تصویربرداری و تحویل پاکت پلمپ‌شده',
+    title: 'Asa Salamat — Diagnostic Lab / Imaging Paperwork & Sealed Report Pickup',
+    titleFa: 'آسا سلامت — پیگیری اداری جواب آزمایش و تصویربرداری و تحویل پاکت پلمپ‌شده',
     department: 'Asa Pezeshk',
-    departmentFa: 'آسا پزشک (هماهنگی و همراهی پزشکی)',
+    departmentFa: 'آسا سلامت (هماهنگی و همراهی پزشکی)',
     shortDescription:
       'Save your parent an unnecessary second trip across Tehran traffic just to collect printed MRI/CT films, pathology slides, or stamped insurance paperwork from a diagnostic center.',
     shortDescriptionFa:
@@ -864,7 +864,7 @@ export const ESTATE_SERVICES: EstateService[] = [
       'مرحله ۲: مراجعه نماینده احراز هویت‌شده آسا به آزمایشگاه یا مرکز تصویربرداری',
       'مرحله ۳: تحویل پاکت پلمپ‌شده به والدین و ارسال پیام تایید انجام کار به شما',
     ],
-    specialistTeam: '1 Privacy-Trained Asa Pezeshk Courier',
+    specialistTeam: '1 Privacy-Trained Asa Salamat Courier',
     specialistTeamFa: '۱ نماینده آموزش‌دیده در اصول حفاظت از حریم خصوصی و مدارک',
     materialsUsed: 'Sealed Privacy Pouch · Signed Handoff Log',
     materialsUsedFa: 'کیف محافظ مدارک · رسید تحویل رسمی',
@@ -1663,46 +1663,6 @@ export const ASA_FAQS = [
   },
 ];
 
-/**
- * SAMPLE ONLY — retained solely as the seed source for the CMS step-2
- * rows (scripts/generate-content-seed.mjs parses this array). These
- * quotes are NOT real customer testimonials and are NOT rendered
- * anywhere on the public site: Fix Package Phase 3 removed them from
- * the homepage and cleared their live CMS values, so the stories
- * section stays hidden until an admin publishes a real testimonial.
- * Do not re-render this array without a real, consented testimonial.
- */
-export const CLIENT_TESTIMONIALS = [
-  {
-    quote:
-      'Living in Munich, my biggest stress was asking my elderly aunt to carry heavy rice and fruit up to my mother’s apartment in Velenjak, or worrying what happened at her ophthalmology checkup. With Asa Hamrah and Asa Pezeshk, a named vetted companion met my mother with an ID badge, carried her groceries inside, accompanied her to Vanak Clinic, and sent me the exact store receipt and a respectful Family Update at 13:05.',
-    quoteFa:
-      '«من در مونیخ زندگی می‌کنم و همیشه نگران خریدهای سنگین مادرم در ولنجک یا تنهایی او در نوبت‌های چشم‌پزشکی کلینیک ونک بودم. با آسا همراه و آسا پزشک، همراه معرفی‌شده با کارت شناسایی رسمی به منزل مادرم رفت، خریدها را با فاکتور رسمی در آشپزخانه چید، تا کلینیک همراهی‌اش کرد و ساعت ۱۳:۰۵ گزارش دقیق خانواده را برایم فرستاد.»',
-    author: 'Nima & Taraneh K.',
-    authorFa: 'نیما و ترانه ک.',
-    role: 'Diaspora Adult Children (Munich, Germany → Velenjak, Tehran)',
-    roleFa: 'فرزندان مقیم مونیخ آلمان · گیرنده خدمت در ولنجک تهران',
-    location: 'Asa Hamrah + Asa Pezeshk Pilot Member',
-    locationFa: 'استفاده از خدمات آسا همراه و آسا پزشک (زون ۱ تهران)',
-    metric: 'Itemized Receipt Reconciliation · 100% On-Time Window',
-    metricFa: 'تطبیق ۱۰۰٪ فاکتور خرید · انجام دقیق در بازه ۱۰:۰۰ تا ۱۳:۰۰',
-  },
-  {
-    quote:
-      'When my father in Yousef Abad was recovering from dental surgery, Asa Khoraak delivered three days of warm, low-sodium barley soup and soft saffron chicken from a licensed kitchen, with clear heating labels in large Persian print. Knowing the exact scope, pass-through food cost, and seeing my father’s consent respected gave our whole family in Toronto peace of mind.',
-    quoteFa:
-      '«وقتی پدرم در یوسف‌آباد دوران نقاهت دندان‌پزشکی را می‌گذراند، از طریق آسا خوراک بسته ۳ روزه سوپ جو تازه و جوجه‌کباب زعفرانی نرم را سفارش دادیم. برچسب‌های خوانا با خط درشت فارسی، تفکیک شفاف قیمت غذا از کارمزد آسا و احترام فوق‌العاده همراه به استقلال پدرم، خیال همه ما را در تورنتو راحت کرد.»',
-    author: 'Dr. Sara M.',
-    authorFa: 'دکتر سارا م.',
-    role: 'Pharmacist (Toronto, Canada → Yousef Abad, Tehran)',
-    roleFa: 'فرزند مقیم تورنتو کانادا · گیرنده خدمت در یوسف‌آباد تهران',
-    location: 'Asa Khoraak 3-Day Meal Package',
-    locationFa: 'سفارش بسته ۳ روزه آسا خوراک (زون ۶ تهران)',
-    metric: 'Zero Hidden Fees · Consented Factual Family Report',
-    metricFa: 'شفافیت کامل مالی · ارسال گزارش استاندارد خانواده پس از تحویل',
-  },
-];
-
 export type CurrencyCode = 'USD' | 'EUR' | 'IRR';
 
 export const CURRENCY_META: Record<
@@ -1736,7 +1696,7 @@ export const SERVICE_DEPT_FA: Record<ServiceDepartment, string> = {
   'All Divisions': 'همه خدمات',
   'Asa Hamrah': 'آسا همراه',
   'Asa Khoraak': 'آسا خوراک',
-  'Asa Pezeshk': 'آسا پزشک',
+  'Asa Pezeshk': 'آسا سلامت',
   'Coming Soon': 'فاز بعدی',
 };
 

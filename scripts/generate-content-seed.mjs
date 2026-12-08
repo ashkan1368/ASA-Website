@@ -83,7 +83,10 @@ function parseDataArray(name) {
   return new Function(`return (${match[1]});`)();
 }
 const ASA_FAQS = parseDataArray('ASA_FAQS');
-const CLIENT_TESTIMONIALS = parseDataArray('CLIENT_TESTIMONIALS');
+// Phase 6: the fabricated CLIENT_TESTIMONIALS sample array was deleted;
+// testimonials live in public.site_list_items (Admin -> Lists), empty
+// until a real, consented family quote is published.
+const CLIENT_TESTIMONIALS = [];
 
 // ---- src blob for the literal self-check ----------------------------
 function collectSrc(dir, acc = []) {
@@ -242,11 +245,9 @@ const MANIFEST_STEP2 = [
   { key: 'packages.tab4Title', section: 'packages', labelFa: 'تب ۴ — عنوان (گواهی تصویری و فاکتور)', labelEn: 'Tab 4 — title (proof)', source: L('۴. گواهی تصویری و فاکتور', '4. Transparency Lightbox') },
 
   // ------------------------------------------------------------- team
-  { key: 'team.eyebrow', section: 'team', labelFa: 'برچسب بالای عنوان بخش همراهان', labelEn: 'Team section eyebrow', source: L('آشنایی با مدیران و همراهان ما (Meet Our Stewards) · ویدیوی معرفی اختصاصی', 'Meet Our Stewards · Tehran Leadership & Personal Video Introductions') },
-  { key: 'team.titlePrefix', section: 'team', labelFa: 'عنوان همراهان — بخش اول', labelEn: 'Team title — first part', source: L('آشنایی با ', 'Meet Our ') },
-  { key: 'team.titleHighlight', section: 'team', labelFa: 'عنوان همراهان — بخش برجسته (طلایی)', labelEn: 'Team title — highlight (gold)', source: L('همراهان و مدیران', 'Stewards') },
-  { key: 'team.titleSuffix', section: 'team', labelFa: 'عنوان همراهان — بخش پایانی', labelEn: 'Team title — final part', source: L(' آسا', '') },
-  { key: 'team.intro', section: 'team', labelFa: 'متن معرفی بخش همراهان', labelEn: 'Team section intro', multiline: true, source: L('هر یک از مدیران و سرپرستان بخش‌های «آسا همراه»، «آسا پزشک» و «آسا خوراک» در کارت اختصاصی زیر دارای بیوگرافی، سوابق اجرایی و پلیر ویدیویی معرفی شخصی (با پوستر استایلایزشده پیش‌فرض) هستند.', 'Explore our structured grid of Asa Tehran Stewards below. Each profile card features their name, role, brief biography, safeguarding credentials, and an embedded video player with a stylized poster placeholder.') },
+  { key: 'team.eyebrow', section: 'team', labelFa: 'برچسب بالای عنوان بخش همراهان', labelEn: 'Team section eyebrow', source: L('تیم آسا', 'The ASA Team') },
+  { key: 'team.title', section: 'team', labelFa: 'عنوان بخش تیم', labelEn: 'Team section title', source: L('آدم‌هایی که کنار عزیزان شما هستند', 'The people beside your loved ones') },
+  { key: 'team.intro', section: 'team', labelFa: 'متن معرفی بخش همراهان', labelEn: 'Team section intro', multiline: true, source: L('هر خانواده یک همراه مشخص و شناخته‌شده دارد؛ این‌ها آدم‌های واقعی آسا هستند که کار شما را انجام می‌دهند.', 'Every family has a named, known companion; these are the real ASA people who do the work.') },
 
   // -------------------------------------------------------------- faq
   ...ASA_FAQS.flatMap((_, i) => [

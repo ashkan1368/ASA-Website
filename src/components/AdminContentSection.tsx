@@ -10,6 +10,7 @@ import {
 import { supabase } from '../lib/supabase';
 import { useLocalization } from '../i18n/LocalizationContext';
 import { Language } from '../data/catalogData';
+import { PhotoField } from './PhotoField';
 
 /**
  * Admin → Site Content (CMS step 1)
@@ -105,7 +106,26 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
   // produced by the query (brand → coverage → faq → hero → ...).
   const groups = useMemo(() => {
     const map = new Map<string, DbContentRow[]>();
+    // Phase 6: repeatable lists moved to Admin -> Lists
+    // (public.site_list_items); their old newline-joined site_content
+    // rows are hidden here so there is exactly one place to edit them.
+    const superseded = new Set([
+      'six.capabilities',
+      'why.advantages',
+      'why.advantageDescs',
+      'steps.stepTitles',
+      'steps.stepDescs',
+      'forwhom.cardTitles',
+      'forwhom.cardDescs',
+    ]);
     for (const row of rows) {
+      if (
+        superseded.has(row.key) ||
+        /^faq\.q\d+\./.test(row.key) ||
+        /^testimonials\.t\d+\./.test(row.key)
+      ) {
+        continue;
+      }
       const list = map.get(row.section) ?? [];
       list.push(row);
       map.set(row.section, list);
@@ -125,6 +145,7 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
     t('admin.content.guidance.live'),
     t('admin.content.guidance.fallback'),
     t('admin.content.guidance.structure'),
+    t('admin.content.guidance.lists'),
   ];
 
   return (
@@ -231,6 +252,15 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
                   </span>
                 </div>
 
+                {row.key.endsWith('.photoUrl') ? (
+                  <PhotoField
+                    label={(isFa ? row.label_fa : row.label_en) || row.key}
+                    value={row.value_fa ?? row.value_en ?? ''}
+                    onChange={(url) =>
+                      patchRow(row.key, { value_fa: url, value_en: url })
+                    }
+                  />
+                ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className={labelCls}>{t('admin.content.valueFa')}</label>
@@ -282,6 +312,7 @@ export const AdminContentSection: React.FC<{ lang: Language }> = ({ lang }) => {
                   </div>
                 </div>
 
+                )}
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     type="button"

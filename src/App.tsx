@@ -107,6 +107,8 @@ import {
 } from './lib/createOrder';
 import { RequestFormPage } from './components/RequestFormPage';
 import { useSiteContent } from './lib/useSiteContent';
+import { useSiteList } from './lib/siteLists';
+import { TeamSection } from './components/TeamSection';
 import { useLiveProducts } from './lib/useLiveProducts';
 import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
 import {
@@ -211,7 +213,6 @@ function adaptSessionUser(
     // The schema's app_role enum collapses onto the UI's two labels:
     // only 'admin' opens the admin entry point.
     role: profile?.role === 'admin' ? 'admin_steward' : 'family_member',
-    membershipTier: 'Gold',
     verifiedStatus: authUser.email_confirmed_at
       ? 'verified'
       : 'pending_review',
@@ -475,6 +476,15 @@ export default function App() {
   );
   const [neighborhoodQuery, setNeighborhoodQuery] = useState<string>('');
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
+  // Phase 6: FAQ is a repeatable list (Admin -> Lists); ASA_FAQS are
+  // the silent fallback when the collection is empty/unreachable.
+  const liveFaqs = useSiteList('faq', lang);
+  const faqItems =
+    liveFaqs?.map((item) => ({ question: item.title, answer: item.body })) ??
+    ASA_FAQS.map((faq, idx) => ({
+      question: c(`faq.q${idx + 1}.question`, faq.qFa, faq.qEn),
+      answer: c(`faq.q${idx + 1}.answer`, faq.aFa, faq.aEn),
+    }));
 
   const handleDownloadStandaloneHtml = async () => {
     try {
@@ -643,15 +653,28 @@ export default function App() {
   };
 
   // The request page is a page: give it its own document title.
+  // Phase 6 (plan §8): SEO title/description are CMS rows
+  // (seo.homeTitle / seo.homeDescription / seo.requestTitle) with the
+  // previous hard-coded values as fallbacks.
   useEffect(() => {
-    document.title = isFa
-      ? page === 'request'
-        ? 'درخواست مشاوره | آسا'
-        : 'آسا | Asa — همراه مطمئن خانواده شما در تهران'
-      : page === 'request'
-        ? 'Request Consultation | ASA'
-        : 'ASA | Asa — Your Family\u2019s Trusted Companion in Tehran';
-  }, [page, isFa]);
+    document.title =
+      page === 'request'
+        ? c('seo.requestTitle', 'درخواست مشاوره | آسا', 'Request Consultation | ASA')
+        : c(
+            'seo.homeTitle',
+            'آسا | Asa — همراه مطمئن خانواده شما در تهران',
+            'ASA | Asa — Your Family’s Trusted Companion in Tehran'
+          );
+    const description = c(
+      'seo.homeDescription',
+      'آسا؛ همراهی، توجه و مراقبت انسانی از عزیزان شما در تهران، به نمایندگی از خانواده‌هایی که دور از آن‌ها زندگی می‌کنند.',
+      'ASA: companionship, attention and human care for your loved ones in Tehran, on behalf of families who live far away.'
+    );
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', description);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, isFa, contentLoaded]);
 
   // Real-time Order Tracking Modal state
   const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
@@ -1206,7 +1229,11 @@ export default function App() {
                             const active =
                               activeSection === 'services' &&
                               selectedDept === dept;
-                            const label = isFa ? SERVICE_DEPT_FA[dept] : dept;
+                            const label = isFa
+                                ? SERVICE_DEPT_FA[dept]
+                                : dept === 'Asa Pezeshk'
+                                  ? 'Asa Salamat'
+                                  : dept;
                             return (
                               <button
                                 key={dept}
@@ -1771,7 +1798,7 @@ export default function App() {
                   initial={{ scale: 1.08 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 8, ease: 'easeOut' }}
-                  src={heroImage}
+                  src={c('hero.photoUrl', '', '') !== '' ? c('hero.photoUrl', '', '') : heroImage}
                   alt={
                     isFa
                       ? 'خانواده‌ای ایرانی در خانه‌ای روشن در تهران، در کنار همراه آسا'
@@ -1865,6 +1892,9 @@ export default function App() {
       {/* Main Content Part 4: Fix Package Phase 3 — family stories
           (CMS-gated: the section renders nothing until a real
           testimonial is published) and FAQs. */}
+      {/* Phase 6: real team biographies (Admin -> Team); renders
+          nothing while no member is published. */}
+      <TeamSection lang={lang} />
       <TestimonialsSection lang={lang} />
       <section
         id="faq"
@@ -1878,10 +1908,10 @@ export default function App() {
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {ASA_FAQS.map((faq, idx) => {
+            {faqItems.map((faq, idx) => {
               const isOpen = openFaqIndex === idx;
-              const question = c(`faq.q${idx + 1}.question`, faq.qFa, faq.qEn);
-              const answer = c(`faq.q${idx + 1}.answer`, faq.aFa, faq.aEn);
+              const question = faq.question;
+              const answer = faq.answer;
               return (
                 <div
                   key={idx}
