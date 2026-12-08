@@ -393,7 +393,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
       },
       {
         id: 'asa-p-01',
-        keywords: ['همراهی پزشک', 'مطب', 'کلینیک', 'آسا پزشک', 'ویزیت', 'doctor visit', 'accompaniment', 'clinic'],
+        keywords: ['همراهی پزشک', 'مطب', 'کلینیک', 'آسا سلامت', 'ویزیت', 'doctor visit', 'accompaniment', 'clinic'],
       },
       {
         id: 'asa-p-02',

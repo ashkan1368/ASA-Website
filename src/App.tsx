@@ -129,7 +129,6 @@ type ActiveSectionId =
   | 'forwhom'
   | 'coverage'
   | 'proof'
-  | 'supermarket'
   | 'stories'
   | 'faq'
   | 'contact';
@@ -269,8 +268,18 @@ export default function App() {
     };
   }, [isChatVisible]);
 
-  // Global Currency Toggle ('USD' | 'EUR' | 'IRR') for order estimation
-  const [currency, setCurrency] = useState<CurrencyCode>('USD');
+  // Global Currency Toggle ('USD' | 'EUR' | 'IRR') for order
+  // estimation. Phase 7: Toman-first — Persian visitors start in
+  // Toman (IRR), English visitors in USD; the toggle still lets
+  // anyone switch, and switching language re-defaults the currency.
+  const [currency, setCurrency] = useState<CurrencyCode>(
+    lang === 'fa' ? 'IRR' : 'USD'
+  );
+  const handleToggleLang = () => {
+    const next = isFa ? 'en' : 'fa';
+    setLang(next);
+    setCurrency(next === 'fa' ? 'IRR' : 'USD');
+  };
 
   // Dynamic Catalog & Site Config States (Editable live via Admin Dashboard)
   const [servicesCatalog, setServicesCatalog] =
@@ -545,7 +554,6 @@ export default function App() {
         'contact',
         'faq',
         'stories',
-        'supermarket',
         'proof',
         'coverage',
         'forwhom',
@@ -933,21 +941,6 @@ export default function App() {
           isActive: true,
         });
       }
-    } else if (activeSection === 'supermarket') {
-      items.push({
-        label: ct('breadcrumbs.supermarket'),
-        onClick: () => {
-          setSelectedCategory('All Provisions');
-          scrollToSection('supermarket');
-        },
-        isActive: selectedCategory === 'All Provisions',
-      });
-      if (selectedCategory !== 'All Provisions') {
-        items.push({
-          label: isFa ? GROCERY_CAT_FA[selectedCategory] : selectedCategory,
-          isActive: true,
-        });
-      }
     }
 
     return items;
@@ -1183,8 +1176,7 @@ export default function App() {
                 aria-expanded={isFlyoutOpen}
                 className={`px-2.5 sm:px-4 py-2 border transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer ${
                   isFlyoutOpen ||
-                  activeSection === 'services' ||
-                  activeSection === 'supermarket'
+                  activeSection === 'services'
                     ? 'bg-[var(--asa-surface)] border-[var(--asa-gold)] text-[var(--asa-gold)] shadow-[0_0_20px_rgba(200,169,106,0.18)]'
                     : 'bg-[var(--asa-surface)]/80 border-white/15 text-[var(--asa-ink)] hover:border-[var(--asa-gold)]/60'
                 }`}
@@ -1208,9 +1200,9 @@ export default function App() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
                     transition={{ duration: 0.18, ease: 'easeOut' }}
-                    className="fixed sm:absolute top-20 sm:top-full left-3 right-3 sm:left-auto sm:right-0 sm:mt-2 sm:w-[640px] max-h-[80vh] overflow-y-auto bg-[var(--asa-surface-2)]/98 backdrop-blur-2xl border border-[var(--asa-gold)]/55 shadow-[0_30px_80px_rgba(0,0,0,0.92)] p-4 sm:p-5 z-50"
+                    className="fixed sm:absolute top-20 sm:top-full left-3 right-3 sm:left-auto sm:right-0 sm:mt-2 sm:w-[420px] max-h-[80vh] overflow-y-auto bg-[var(--asa-surface-2)]/98 backdrop-blur-2xl border border-[var(--asa-gold)]/55 shadow-[0_30px_80px_rgba(0,0,0,0.92)] p-4 sm:p-5 z-50"
                   >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 gap-5">
                       {/* Column 1: 3-Pillar Services */}
                       <div>
                         <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
@@ -1260,51 +1252,6 @@ export default function App() {
                                 <span className="text-xs font-medium truncate">
                                   {label}
                                 </span>
-                                <ChevronSeparator className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0" />
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Column 2: Family Supermarket & Asa Khoraak Aisles */}
-                      <div>
-                        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
-                          <span className="text-[11px] uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold flex items-center gap-1.5">
-                            <ShoppingBag className="w-3.5 h-3.5" />
-                            <span>
-                              {c(
-                                'header.familySupermarket',
-                                '۲. سوپرمارکت و آسا خوراک',
-                                '2. Family Supermarket'
-                              )}
-                            </span>
-                          </span>
-                          <span className="text-[10px] text-[var(--asa-green-mid)] font-mono">
-                            {c('header.zeroMarkupBadge', '۰٪ سود کالا', '0% Markup')}
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-1 gap-1.5 max-h-56 overflow-y-auto no-scrollbar">
-                          {GROCERY_CATEGORIES.map((cat) => {
-                            const active =
-                              activeSection === 'supermarket' &&
-                              selectedCategory === cat;
-                            const label = isFa ? GROCERY_CAT_FA[cat] : cat;
-                            return (
-                              <button
-                                key={cat}
-                                type="button"
-                                onClick={() => {
-                                  setSelectedCategory(cat);
-                                  scrollToSection('supermarket');
-                                }}
-                                className={`w-full text-start px-3 py-2 border transition-all flex items-center justify-between gap-2 cursor-pointer ${
-                                  active
-                                    ? 'bg-[var(--asa-gold)]/15 border-[var(--asa-gold)] text-[var(--asa-ink)]'
-                                    : 'bg-[var(--asa-bg)]/80 border-white/5 hover:border-[var(--asa-gold)]/45 text-[var(--asa-muted)] hover:text-[var(--asa-ink)]'
-                                }`}
-                              >
-                                <span className="text-xs truncate">{label}</span>
                                 <ChevronSeparator className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0" />
                               </button>
                             );
@@ -1405,7 +1352,7 @@ export default function App() {
             </button>
 
             <button
-              onClick={() => setLang(isFa ? 'en' : 'fa')}
+              onClick={handleToggleLang}
               className="hidden sm:flex px-3 py-2 border border-[var(--asa-gold)]/40 text-[var(--asa-gold)] hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <Globe className="w-3.5 h-3.5" />
@@ -1444,7 +1391,7 @@ export default function App() {
             </button>
 
             <button
-              onClick={() => setLang(isFa ? 'en' : 'fa')}
+              onClick={handleToggleLang}
               className="sm:hidden px-2 py-2 border border-[var(--asa-gold)]/40 text-[var(--asa-gold)] text-[11px] flex items-center gap-1 cursor-pointer"
             >
               <Globe className="w-3 h-3" />
@@ -1618,8 +1565,8 @@ export default function App() {
                       ? 'یورو (€)'
                       : 'EUR (€)'
                     : isFa
-                    ? 'ریال (IRR)'
-                    : 'Rial (IRR)';
+                    ? 'تومان'
+                    : 'Toman';
                 return (
                   <button
                     key={code}
@@ -1822,6 +1769,19 @@ export default function App() {
           openSlug={openSixSlug}
           onOpenSlugChange={setOpenSixSlug}
           onRequestConsultation={handleSixConsultation}
+          ghazaExtra={
+            <SupermarketSection
+              embedded
+              lang={lang}
+              currency={currency}
+              products={productsCatalog}
+              cartQuantities={cartQuantities}
+              onUpdateQuantity={handleUpdateQuantity}
+              onAddBundle={handleAddBundle}
+              selectedCategory={selectedCategory}
+              onSelectCategory={setSelectedCategory}
+            />
+          }
         />
       </div>
 
@@ -1855,19 +1815,9 @@ export default function App() {
         onOpenTracker={() => setIsTrackingModalOpen(true)}
       />
 
-      {/* Main Content Part 2: Streamlined Asa Khoraak & Online Family Supermarket */}
-      <div>
-        <SupermarketSection
-          lang={lang}
-          currency={currency}
-          products={productsCatalog}
-          cartQuantities={cartQuantities}
-          onUpdateQuantity={handleUpdateQuantity}
-          onAddBundle={handleAddBundle}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-        />
-      </div>
+      {/* Phase 7: the Khoraak catalogue no longer sits on the
+          homepage body — it lives inside the آسا غذا expansion
+          above (ghazaExtra), per plan §9. */}
 
       {/* Main Content Part 2.5: Monthly Peace-of-Mind Subscriptions, Zero-Markup Calculator, Occasions & Receipt Proof Lightbox */}
       <FamilyPeaceSuite
