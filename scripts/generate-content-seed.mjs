@@ -714,3 +714,142 @@ on conflict (key) do nothing;
 
 writeFileSync(outPathStep4, sqlStep4, 'utf8');
 console.log(`Wrote ${rowsStep4.length} rows to ${outPathStep4}`);
+
+// ---- step 5: Fix Package Phase 4 — consultation request form ---------
+// Parse src/data/requestFormContent.ts the same way as the staircase
+// content above so the seeded values are the rendered copy by
+// construction.
+const requestTs = readFileSync(
+  join(repoRoot, 'src/data/requestFormContent.ts'),
+  'utf8'
+);
+function parseRequest() {
+  const match = requestTs.match(
+    /export const REQUEST_FORM_CONTENT(?:: [^=]+)? = (\{[\s\S]*?\n\});/
+  );
+  if (!match) throw new Error('REQUEST_FORM_CONTENT not found in src/data/requestFormContent.ts');
+  return new Function(`return (${match[1]});`)();
+}
+const REQUEST_C = parseRequest();
+const REQ_OBJS = { REQUEST_C };
+
+const requestRow = (key, section, labelFa, labelEn, field, multiline = false) => ({
+  key,
+  section,
+  labelFa,
+  labelEn,
+  multiline,
+  source: { kind: 'stair', obj: 'REQUEST_C', field },
+});
+const requestListRow = (key, section, labelFa, labelEn, field) => ({
+  key,
+  section,
+  labelFa,
+  labelEn,
+  multiline: true,
+  source: { kind: 'stairList', obj: 'REQUEST_C', field },
+});
+
+const MANIFEST_STEP5 = [
+  requestRow('request.title', 'requestForm', 'فرم درخواست — عنوان صفحه', 'Request form — page title', 'title'),
+  requestRow('request.subtitle', 'requestForm', 'فرم درخواست — زیرعنوان صفحه', 'Request form — page subtitle', 'subtitle', true),
+  requestRow('request.groupRequester', 'requestForm', 'گروه ۱ — اطلاعات درخواست‌دهنده', 'Group 1 — requester details', 'groupRequester'),
+  requestRow('request.groupLovedOne', 'requestForm', 'گروه ۲ — اطلاعات عزیز شما', 'Group 2 — loved one details', 'groupLovedOne'),
+  requestRow('request.groupServices', 'requestForm', 'گروه ۳ — انتخاب خدمات', 'Group 3 — service selection', 'groupServices'),
+  requestRow('request.groupNotes', 'requestForm', 'گروه ۴ — توضیحات تکمیلی', 'Group 4 — additional details', 'groupNotes'),
+  requestRow('request.fieldRequesterName', 'requestForm', 'فیلد — نام درخواست‌دهنده', 'Field — requester name', 'fieldRequesterName'),
+  requestRow('request.fieldRequesterPhone', 'requestForm', 'فیلد — تماس و واتساپ درخواست‌دهنده', 'Field — requester phone / WhatsApp', 'fieldRequesterPhone'),
+  requestRow('request.fieldRequesterCountry', 'requestForm', 'فیلد — کشور محل سکونت', 'Field — country of residence', 'fieldRequesterCountry'),
+  requestRow('request.fieldRequesterRelation', 'requestForm', 'فیلد — نسبت با دریافت‌کننده خدمات', 'Field — relationship to the care recipient', 'fieldRequesterRelation'),
+  requestRow('request.fieldLovedOneName', 'requestForm', 'فیلد — نام عزیز شما', 'Field — loved one name', 'fieldLovedOneName'),
+  requestRow('request.fieldLovedOneAge', 'requestForm', 'فیلد — سن عزیز شما', 'Field — loved one age', 'fieldLovedOneAge'),
+  requestRow('request.fieldLovedOneCity', 'requestForm', 'فیلد — شهر محل سکونت عزیز', 'Field — loved one city', 'fieldLovedOneCity'),
+  requestRow('request.fieldLovedOneDistrict', 'requestForm', 'فیلد — منطقه تهران عزیز', 'Field — loved one Tehran district', 'fieldLovedOneDistrict'),
+  requestRow('request.fieldLovedOnePhone', 'requestForm', 'فیلد — شماره تماس عزیز (اختیاری)', 'Field — loved one phone (optional)', 'fieldLovedOnePhone'),
+  requestRow('request.fieldNotesHelp', 'requestForm', 'فیلد — چه کمکی لازم است', 'Field — what help is needed', 'fieldNotesHelp', true),
+  requestRow('request.fieldNotesTime', 'requestForm', 'فیلد — زمان/روز مدنظر', 'Field — preferred day/time', 'fieldNotesTime'),
+  requestRow('request.fieldNotesSpecial', 'requestForm', 'فیلد — درخواست‌های خاص خانواده', 'Field — special family requests', 'fieldNotesSpecial', true),
+  requestListRow('request.relationOptions', 'requestForm', 'گزینه‌های نسبت (هر مورد یک خط)', 'Relationship options (one per line)', 'relationOptions'),
+  requestRow('request.submit', 'requestForm', 'دکمه — ارسال درخواست به اسا', 'Submit button — Send Request to ASA', 'submit'),
+  requestRow('request.successTitle', 'requestForm', 'صفحه تأیید — تیتر', 'Confirmation page — title', 'successTitle'),
+  requestRow('request.successText', 'requestForm', 'صفحه تأیید — متن بعد از ثبت', 'Confirmation page — after-submit text', 'successText', true),
+  requestRow('request.referenceLabel', 'requestForm', 'صفحه تأیید — برچسب کد پیگیری', 'Confirmation page — reference label', 'referenceLabel'),
+  requestRow('request.backHome', 'requestForm', 'دکمه — بازگشت به صفحه اصلی', 'Button — Back to homepage', 'backHome'),
+  requestRow('request.signInNotice', 'requestForm', 'اعلان ورود برای مهمان', 'Sign-in notice for guests', 'signInNotice', true),
+];
+
+const resolveStep5 = (manifest) =>
+  manifest.map((entry) => {
+    const s = entry.source;
+    const obj = REQ_OBJS[s.obj];
+    let fa;
+    let en;
+    if (s.kind === 'stairList') {
+      fa = obj[`${s.field}Fa`];
+      en = obj[`${s.field}En`];
+      if (!Array.isArray(fa) || !Array.isArray(en)) {
+        failures.push(`${entry.key}: REQUEST_C.${s.field} is not a list`);
+        fa = en = '';
+      } else {
+        fa = fa.join('\n');
+        en = en.join('\n');
+        for (const line of fa.split('\n')) {
+          if (line.trim() && !srcBlob.includes(line)) {
+            failures.push(`${entry.key}: fa line not found verbatim in src: ${line}`);
+          }
+        }
+        for (const line of en.split('\n')) {
+          if (line.trim() && !srcBlob.includes(line)) {
+            failures.push(`${entry.key}: en line not found verbatim in src: ${line}`);
+          }
+        }
+      }
+    } else {
+      fa = obj[`${s.field}Fa`];
+      en = obj[`${s.field}En`];
+      if (typeof fa !== 'string' || typeof en !== 'string') {
+        failures.push(`${entry.key}: REQUEST_C.${s.field}Fa/En not found`);
+        fa = en = '';
+      } else {
+        if (!srcBlob.includes(fa)) failures.push(`${entry.key}: fa value not found verbatim in src`);
+        if (!srcBlob.includes(en)) failures.push(`${entry.key}: en value not found verbatim in src`);
+      }
+    }
+    return { ...entry, fa, en };
+  });
+
+const rowsStep5 = resolveStep5(MANIFEST_STEP5);
+if (failures.length) {
+  console.error('Seed generator self-check FAILED (step 5):');
+  failures.forEach((f) => console.error('  - ' + f));
+  process.exit(1);
+}
+
+// ---- emit SQL (step 5: ONLY the new rows) ------------------------------
+const outPathStep5 = resolve(scriptDir, '..', '..', 'ASA-cms-step5-seed.sql');
+const sqlStep5 = `-- =====================================================================
+-- ASA — CMS step 5 seed: public.site_content (Fix Package Phase 4)
+-- GENERATED by scripts/generate-content-seed.mjs — do not hand-edit;
+-- change src/data/requestFormContent.ts (or the step-5 manifest) and
+-- re-run the generator instead.
+--
+-- STATUS: see the PR — run into ASA-Website-EU via the Management API.
+-- Idempotent: ON CONFLICT (key) DO NOTHING — re-running never
+-- overwrites an admin's later edits.
+-- Contains ONLY the rows added in Fix Package Phase 4: the
+-- consultation request form copy (section «فرم درخواست») — title,
+-- subtitle, the four field groups, all field labels, the relation
+-- options, the submit button, and the confirmation-page copy.
+-- Values are the site's rendered copy, so seeding changes nothing
+-- visible; it makes the form editable in Admin → Content.
+-- Rows: ${rowsStep5.length}
+-- =====================================================================
+
+insert into public.site_content (key, section, label_fa, label_en, value_fa, value_en, multiline)
+values
+${buildValuesSql(rowsStep5)}
+on conflict (key) do nothing;
+`;
+
+writeFileSync(outPathStep5, sqlStep5, 'utf8');
+console.log(`Wrote ${rowsStep5.length} rows to ${outPathStep5}`);

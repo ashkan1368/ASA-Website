@@ -47,7 +47,6 @@ import {
   formatPrice,
 } from './data/catalogData';
 import {
-  SIX_SERVICES_META,
   SIX_SERVICES_CONTENT,
   SIX_SERVICE_SLUGS,
   SixServiceSlug,
@@ -102,9 +101,12 @@ import { CompanionFieldView } from './components/CompanionFieldView';
 import { supabase, type Profile, type AppRole } from './lib/supabase';
 import {
   createCheckoutOrders,
+  createConsultationRequest,
   SIGN_IN_REQUIRED_ERROR,
+  type ConsultationRequestInput,
   tomanToUsdDisplayBase,
 } from './lib/createOrder';
+import { RequestFormPage } from './components/RequestFormPage';
 import { useSiteContent } from './lib/useSiteContent';
 import { useLiveProducts } from './lib/useLiveProducts';
 import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
@@ -580,6 +582,78 @@ export default function App() {
     setIsOrderDrawerOpen(true);
   };
 
+  // Fix Package Phase 4: the consultation request form lives on its
+  // own addressable page — hash route `#/request` (optionally
+  // `#/request?services=hamrah,ghaza` to pre-select services). The
+  // app has no router, so the hash is the page state: it makes the
+  // form linkable and shareable, the back button works, and every
+  // consultation CTA in the app lands here instead of the drawer.
+  // The direct-order drawer (model 2) stays for the header cart and
+  // reorder flows — only the consultation CTAs move to this page.
+  const [page, setPage] = useState<'home' | 'request'>('home');
+  const [requestSlugs, setRequestSlugs] = useState<SixServiceSlug[]>([]);
+  const [requestNavNonce, setRequestNavNonce] = useState(0);
+
+  const parseRequestHash = (): {
+    page: 'home' | 'request';
+    slugs: SixServiceSlug[];
+  } => {
+    const hash = window.location.hash || '';
+    const m = hash.match(/^#\/request(?:\?(.*))?$/);
+    if (!m) return { page: 'home', slugs: [] };
+    const params = new URLSearchParams(m[1] ?? '');
+    const raw = params.get('services') || params.get('service') || '';
+    const slugs = raw
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s): s is SixServiceSlug =>
+        (SIX_SERVICE_SLUGS as string[]).includes(s)
+      );
+    return { page: 'request', slugs };
+  };
+
+  useEffect(() => {
+    const applyHash = () => {
+      const parsed = parseRequestHash();
+      setPage(parsed.page);
+      if (parsed.page === 'request') setRequestSlugs(parsed.slugs);
+    };
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+    return () => window.removeEventListener('hashchange', applyHash);
+  }, []);
+
+  const goToRequest = (slugs?: SixServiceSlug[]) => {
+    setRequestNavNonce((n) => n + 1);
+    if (slugs && slugs.length > 0) setRequestSlugs(slugs);
+    const q =
+      slugs && slugs.length > 0 ? `?services=${slugs.join(',')}` : '';
+    const target = `#/request${q}`;
+    if (window.location.hash === target) {
+      // Same hash: no hashchange fires, so apply the page directly.
+      setPage('request');
+    } else {
+      window.location.hash = target;
+    }
+    window.scrollTo({ top: 0 });
+  };
+
+  const goHome = () => {
+    window.location.hash = '#/';
+    window.scrollTo({ top: 0 });
+  };
+
+  // The request page is a page: give it its own document title.
+  useEffect(() => {
+    document.title = isFa
+      ? page === 'request'
+        ? 'درخواست مشاوره | آسا'
+        : 'آسا | Asa — همراه مطمئن خانواده شما در تهران'
+      : page === 'request'
+        ? 'Request Consultation | ASA'
+        : 'ASA | Asa — Your Family\u2019s Trusted Companion in Tehran';
+  }, [page, isFa]);
+
   // Real-time Order Tracking Modal state
   const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
   const [activeTrackedOrder, setActiveTrackedOrder] =
@@ -611,21 +685,13 @@ export default function App() {
     );
   };
 
-  // Fix Package Phase 2: a display service's «درخواست مشاوره» CTA.
-  // The six display services map onto the three technical services
-  // (documented in src/data/sixServices.ts); the CTA pre-selects the
-  // mapped flagship technical service and opens the existing order
-  // drawer, whose submissions become 'request' orders — the ordering
-  // system itself is untouched.
+  // Fix Package Phase 4: a display service's «درخواست مشاوره» CTA
+  // opens the dedicated request form page with that service
+  // pre-selected. The form's submit creates the same 'request' order
+  // the drawer used to create — the ordering system itself is
+  // untouched.
   const handleSixConsultation = (slug: SixServiceSlug) => {
-    const meta = SIX_SERVICES_META.find((m) => m.slug === slug);
-    const flagship = meta
-      ? servicesCatalog.find((s) => s.id === meta.flagshipServiceId)
-      : undefined;
-    if (flagship && !selectedServiceIds.includes(flagship.id)) {
-      handleToggleService(flagship);
-    }
-    setIsOrderDrawerOpen(true);
+    goToRequest([slug]);
   };
 
   // Hero service-name anchors and the header flyout open the matching
@@ -712,6 +778,24 @@ export default function App() {
     });
   };
 
+  // Fix Package Phase 4: submitting the consultation request form
+  // creates a real 'request' order (+ CRM lead + recipient record)
+  // through createConsultationRequest — no payment row. Guests are
+  // gated exactly like the drawer: without a session we open the
+  // sign-in flow and reject with the same sentinel, so the form can
+  // keep the draft and fire the pending submit once the session
+  // appears.
+  const handleSubmitConsultation = async (
+    input: Omit<ConsultationRequestInput, 'accountId'>
+  ): Promise<{ referenceCode: string }> => {
+    const accountId = session?.user?.id;
+    if (!accountId) {
+      setIsAuthModalOpen(true);
+      throw new Error(SIGN_IN_REQUIRED_ERROR);
+    }
+    return createConsultationRequest({ ...input, accountId });
+  };
+
   const selectedServices = useMemo(
     () => servicesCatalog.filter((s) => selectedServiceIds.includes(s.id)),
     [selectedServiceIds, servicesCatalog]
@@ -763,6 +847,15 @@ export default function App() {
     setIsFlyoutOpen(false);
     setActiveSection(id);
 
+    // The homepage sections are not rendered while the request page
+    // is open — go home first, then scroll once it is mounted.
+    if (page !== 'home') {
+      window.location.hash = '#/';
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -782,6 +875,20 @@ export default function App() {
         isActive: activeSection === 'hero',
       },
     ];
+
+    // Fix Package Phase 4: on the request page the trail shows the
+    // form instead of a homepage section.
+    if (page === 'request') {
+      items.push({
+        label: c(
+          'request.title',
+          'عزیزانتان را به اسا بسپارید؛ ما از اینجا شروع می‌کنیم.',
+          'Entrust your loved ones to ASA — let\u2019s start here.'
+        ),
+        isActive: true,
+      });
+      return items;
+    }
 
     if (activeSection === 'services') {
       items.push({
@@ -822,7 +929,7 @@ export default function App() {
     }
 
     return items;
-  }, [activeSection, selectedDept, selectedCategory, openSixSlug, isFa, siteConfig, t, contentLoaded]);
+  }, [activeSection, selectedDept, selectedCategory, openSixSlug, isFa, siteConfig, t, contentLoaded, page]);
 
   const ChevronSeparator = isFa ? ChevronLeft : ChevronRight;
 
@@ -1506,6 +1613,21 @@ export default function App() {
         </div>
       </div>
 
+      {/* Fix Package Phase 4: the request form is its own page
+          (#/request). While it is open, the homepage sections are
+          not rendered — the header, breadcrumb and footer stay. */}
+      {page === 'request' ? (
+        <RequestFormPage
+          lang={lang}
+          initialSlugs={requestSlugs}
+          navigationNonce={requestNavNonce}
+          isSignedIn={!!session}
+          onRequireSignIn={() => setIsAuthModalOpen(true)}
+          onSubmitRequest={handleSubmitConsultation}
+          onBackHome={goHome}
+        />
+      ) : (
+        <>
       {/* Hero — Fix Package Phase 1: family photo, brand name, ONE slogan,
           the six service names, ONE consultation CTA and a trust strip.
           Nothing else lives here: no express checkout, no extra CTAs,
@@ -1589,14 +1711,14 @@ export default function App() {
                   ))}
               </div>
 
-              {/* ONE call to action: request a consultation. It opens the
-                  existing request flow (the order drawer, whose submissions
-                  become 'request' orders for manual follow-up); the
-                  dedicated consultation form page arrives in Phase 4. */}
+              {/* ONE call to action: request a consultation. Fix
+                  Package Phase 4: it opens the dedicated request form
+                  page (#/request), whose submissions become 'request'
+                  orders for manual follow-up. */}
               <div className="pt-1">
                 <button
                   type="button"
-                  onClick={() => setIsOrderDrawerOpen(true)}
+                  onClick={() => goToRequest()}
                   className="px-6 sm:px-8 py-4 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-sm uppercase tracking-[0.15em] font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_30px_-8px_rgba(193,154,61,0.55)] cursor-pointer"
                 >
                   <span>
@@ -1686,7 +1808,7 @@ export default function App() {
       <WhyAsaSection lang={lang} />
       <HowItWorksSection
         lang={lang}
-        onRequest={() => setIsOrderDrawerOpen(true)}
+        onRequest={() => goToRequest()}
       />
       <ForWhomSection lang={lang} onOpenService={openSixService} />
       <CoverageCheckerSection
@@ -1801,8 +1923,10 @@ export default function App() {
       {/* Main Content Part 5: Fix Package Phase 3 — closing contact. */}
       <ContactEndingSection
         lang={lang}
-        onRequest={() => setIsOrderDrawerOpen(true)}
+        onRequest={() => goToRequest()}
       />
+        </>
+      )}
 
       {/* Footer — Brand Identity without Tehran beside Logo */}
       <footer className="bg-[var(--asa-bg-deep)] border-t border-white/10 py-12 px-4 sm:px-8 lg:px-14">
@@ -1878,7 +2002,10 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile Sticky Bottom Quick-Action Bar (For Phone Screens) */}
+      {/* Mobile Sticky Bottom Quick-Action Bar (For Phone Screens).
+          Fix Package Phase 4: the primary action is the single
+          «درخواست مشاوره» CTA to the request form page — the cart
+          stays reachable from the header order button. */}
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--asa-bg)]/96 backdrop-blur-xl border-t border-[var(--asa-gold)]/35 px-3 py-2 flex items-center justify-between gap-2">
         <button
           type="button"
@@ -1900,19 +2027,11 @@ export default function App() {
 
         <button
           type="button"
-          onClick={() => setIsOrderDrawerOpen(true)}
+          onClick={() => goToRequest()}
           className="flex-1 py-2 px-3 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs font-semibold flex items-center justify-center gap-1.5"
         >
-          <ShoppingBag className="w-3.5 h-3.5" />
-          <span>
-            {isFa
-              ? `سبد (${totalOrderCount.toLocaleString('fa-IR')}) · ${
-                  formatPrice(combinedTotalValue, lang, '', '', currency).amount
-                }`
-              : `Cart (${totalOrderCount}) · ${
-                  formatPrice(combinedTotalValue, lang, '', '', currency).amount
-                }`}
-          </span>
+          <Mic className="w-3.5 h-3.5" />
+          <span>{t('requestForm.stickyCta')}</span>
         </button>
       </div>
 

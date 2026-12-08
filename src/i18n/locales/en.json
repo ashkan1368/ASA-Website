@@ -557,5 +557,26 @@
   "footer": {
     "rights": "© 2026 ASA · All Rights Reserved.",
     "disclaimer": "ASA is a non-clinical family companionship, receipt-reconciled home shopping, and medical visit coordination service (currently operating in Tehran)."
+  },
+  "requestForm": {
+    "stickyCta": "Request Consultation",
+    "signInNotice": "To send your request, please sign in or create an account first — what you have entered will be kept.",
+    "required": "This field is required",
+    "invalidAge": "Enter a valid age",
+    "selectService": "Choose at least one service",
+    "submitError": "The request could not be sent. Please try again.",
+    "submitting": "Sending…",
+    "backHome": "Back to homepage",
+    "referenceLabel": "Request reference code",
+    "chooseRelation": "Choose…",
+    "noDistrict": "—",
+    "noPaymentNote": "No payment is made at this stage; after the consultation and the confirmed cost, payment is confirmed manually by ASA.",
+    "phName": "Full name",
+    "phPhone": "+1 416 000 0000",
+    "phCountry": "e.g. Canada",
+    "phCity": "e.g. Tehran",
+    "phAge": "e.g. 72",
+    "phNotes": "Write your notes here…",
+    "phPreferredTime": "e.g. Evenings, weekdays"
   }
 }
