@@ -232,8 +232,8 @@ const MANIFEST_STEP2 = [
   { key: 'familyUpdate.proofBody', section: 'familyUpdate', labelFa: 'متن بخش اثبات شفافیت (تب فاکتور)', labelEn: 'Proof tab body', multiline: true, source: L('همراهان آسا پس از خرید از فروشگاه‌های معتبر منطقه ۱ تا ۶ تهران، میوه‌ها و لبنیات را شست‌وشو و ضدعفونی کرده، ظروف دارای برچسب تاریخ «آسا خوراک» را در طبقات یخچال می‌چینند و فاکتور رسمی را بدون ۱ ریال اختلاف برای شما ارسال می‌کنند.', 'Our stewards sanitize produce, organize dated Asa Khoraak meal trays inside your parent’s refrigerator, and upload the itemized store receipt with zero markup.') },
 
   // --------------------------------------------------------- packages
-  { key: 'packages.tab1Eyebrow', section: 'packages', labelFa: 'تب ۱ — برچسب بالای عنوان', labelEn: 'Tab 1 — eyebrow', source: L('۱۵٪ تخفیف وفاداری', '15% Loyalty Discount') },
-  { key: 'packages.tab1Title', section: 'packages', labelFa: 'تب ۱ — عنوان (اشتراک ماهانه)', labelEn: 'Tab 1 — title (subscriptions)', source: L('۱. اشتراک ماهانه آرامش', '1. Monthly Subscriptions') },
+  { key: 'packages.tab1Eyebrow', section: 'packages', labelFa: 'تب ۱ — برچسب بالای عنوان', labelEn: 'Tab 1 — eyebrow', source: L('بسته‌های ماهانه آسا همراه', 'Monthly Asa Hamrah Packages') },
+  { key: 'packages.tab1Title', section: 'packages', labelFa: 'تب ۱ — عنوان (اشتراک ماهانه)', labelEn: 'Tab 1 — title (subscriptions)', source: L('۱. بسته‌های ماهانه', '1. Monthly Packages') },
   { key: 'packages.tab2Eyebrow', section: 'packages', labelFa: 'تب ۲ — برچسب بالای عنوان', labelEn: 'Tab 2 — eyebrow', source: L('۰٪ سود پنهان روی کالا', '0% Hidden Markup') },
   { key: 'packages.tab2Title', section: 'packages', labelFa: 'تب ۲ — عنوان (ماشین‌حساب شفافیت)', labelEn: 'Tab 2 — title (calculator)', source: L('۲. ماشین‌حساب شفافیت مالی', '2. Zero-Markup Calculator') },
   { key: 'packages.tab3Eyebrow', section: 'packages', labelFa: 'تب ۳ — برچسب بالای عنوان', labelEn: 'Tab 3 — eyebrow', source: L('تولد · روز مادر · یلدا · نوروز', 'Birthdays · Yalda · Nowruz') },

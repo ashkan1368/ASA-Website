@@ -35,105 +35,91 @@ export interface LivePackage {
   active: boolean;
 }
 
-export interface PeaceSubscriptionTier {
-  id: 'tier-silver' | 'tier-gold' | 'tier-royal';
+interface PackagePresentation {
   badgeFa: string;
   badgeEn: string;
-  nameFa: string;
-  nameEn: string;
-  subtitleFa: string;
-  subtitleEn: string;
-  regularMonthlyUsd: number;
-  discountedMonthlyUsd: number; // 15% loyalty discount
-  passThroughGroceryEstimateUsd: number;
+  descriptionFa: string;
+  descriptionEn: string;
   featuresFa: string[];
   featuresEn: string[];
-  serviceIdsToEnroll: string[];
-  productIdsToEnroll: Record<string, number>;
-  recommended?: boolean;
 }
 
-export const PEACE_SUBSCRIPTION_TIERS: PeaceSubscriptionTier[] = [
-  {
-    id: 'tier-silver',
-    badgeFa: 'پلن نقره‌ای · پایه آسایش',
-    badgeEn: 'Silver Tier · Essential Care',
-    nameFa: 'اشتراک نقره‌ای (همراهی هفتگی و خرید منزل)',
-    nameEn: 'Silver Family Plan (Weekly Groceries & Check-In)',
-    subtitleFa: 'مناسب والدین مستقل که به خرید هفتگی تازه و چیدمان منظم نیاز دارند',
-    subtitleEn: 'Ideal for independent parents needing weekly fresh shopping & kitchen setup',
-    regularMonthlyUsd: 140,
-    discountedMonthlyUsd: 119,
-    passThroughGroceryEstimateUsd: 95,
+/**
+ * Fix Package Phase 5: presentation copy for the live Supabase packages,
+ * keyed by visits_included. Names, visits, prices and active state stay
+ * admin-editable in public.packages; this map only supplies the colleague's
+ * descriptions and feature structure for the approved package sizes.
+ */
+const PACKAGE_PRESENTATION: Record<number, PackagePresentation> = {
+  1: {
+    badgeFa: 'شروع آشنایی',
+    badgeEn: 'Start Here',
+    descriptionFa: 'یک ملاقات برای آشنایی با آسا، پیش از انتخاب بستهٔ ماهانه.',
+    descriptionEn: 'A single visit to get to know ASA before choosing a monthly package.',
+    featuresFa: ['۱ ملاقات', 'ملاقات دو ساعته', 'آشنایی با همراه و شیوهٔ گزارش‌دهی آسا'],
+    featuresEn: ['1 visit', 'One 2-hour visit', 'Meet the companion and see how ASA reports back'],
+  },
+  4: {
+    badgeFa: 'همراهی منظم',
+    badgeEn: 'Regular Companionship',
+    descriptionFa: 'مناسب خانواده‌هایی که می‌خواهند عزیزشان به‌صورت منظم ملاقات شود.',
+    descriptionEn: 'For families who want their loved one visited regularly.',
     featuresFa: [
-      '۴ نوبت خرید سفارشی هفتگی «آسا همراه» با فاکتور رسمی (۰٪ سود کالا)',
-      'ضدعفونی و چیدمان میوه، نان سنگک و لبنیات در یخچال والدین',
-      '۱ نوبت هماهنگی نوبت پزشک یا پیگیری نسخه در ماه',
-      '۴ گزارش مستند خانواده (Family Update) پس از هر مراجعه',
+      '۴ ملاقات در ماه',
+      'هر ملاقات دو ساعته (۸ ساعت همراهی ماهانه)',
+      'گزارش متنی بعد از هر ملاقات',
     ],
     featuresEn: [
-      '4 Weekly Asa Hamrah custom grocery deliveries at store receipt price',
-      'Sanitizing & organizing fruits, Sangak bread, and dairy inside the fridge',
-      '1 Monthly Asa Pezeshk appointment booking or lab follow-up',
-      '4 Documented Family Updates sent via Portal & WhatsApp',
+      '4 visits per month',
+      'Each visit lasts 2 hours (8 hours of companionship monthly)',
+      'Written report after every visit',
     ],
-    serviceIdsToEnroll: ['asa-h-01', 'asa-p-02'],
-    productIdsToEnroll: { 'prd-05': 2, 'prd-09': 4, 'prd-10': 2 },
   },
-  {
-    id: 'tier-gold',
-    badgeFa: 'پلن طلایی · محبوب‌ترین انتخاب خانواده‌ها',
-    badgeEn: 'Gold Tier · Most Popular',
-    nameFa: 'اشتراک طلایی (خرید هفتگی + آسا خوراک + آسا پزشک)',
-    nameEn: 'Gold Family Plan (Groceries + Bi-Weekly Meals + Medical)',
-    subtitleFa: 'پوشش جامع خرید منزل، بسته‌های غذای خانگی کم‌نمک و همراهی کامل پزشک',
-    subtitleEn: 'Complete weekly groceries, bi-weekly low-sodium meals, and doctor accompaniment',
-    regularMonthlyUsd: 240,
-    discountedMonthlyUsd: 204,
-    passThroughGroceryEstimateUsd: 165,
+  8: {
+    badgeFa: 'حضور و همراهی بیشتر',
+    badgeEn: 'More Presence & Companionship',
+    descriptionFa: 'برای خانواده‌هایی که می‌خواهند حضور و همراهی بیشتری برای عزیزشان فراهم کنند.',
+    descriptionEn: 'For families who want more presence and companionship for their loved one.',
     featuresFa: [
-      '۴ نوبت خرید هفتگی منزل با تطبیق ۱۰۰٪ فاکتور رسمی فروشگاه',
-      'ارسال دوهفته‌یک‌بار پکیج غذاهای خانگی کم‌نمک «آسا خوراک»',
-      '۱ نوبت همراهی کامل حضوری «آسا پزشک» تا مطب و کلینیک در ماه',
-      '۱۵٪ تخفیف وفاداری اشتراک ماهانه + اولویت اعزام همراه ثابت',
+      '۸ ملاقات در ماه',
+      'هر ملاقات دو ساعته (۱۶ ساعت همراهی ماهانه)',
+      'گزارش تصویری و متنی',
+      'هماهنگی امور روزمره و هماهنگی با خانواده',
     ],
     featuresEn: [
-      '4 Weekly grocery deliveries with 100% store-receipt reconciliation',
-      'Bi-weekly Asa Khoraak low-sodium home-style Persian meal packages',
-      '1 Full door-to-door Asa Pezeshk medical visit accompaniment per month',
-      '15% Loyalty discount + dedicated recurring family steward',
+      '8 visits per month',
+      'Each visit lasts 2 hours (16 hours of companionship monthly)',
+      'Photo and written reports',
+      'Coordination of everyday matters and with the family',
     ],
-    serviceIdsToEnroll: ['asa-h-01', 'asa-k-01', 'asa-p-01'],
-    productIdsToEnroll: { 'prd-01': 2, 'prd-03': 2, 'prd-05': 2, 'prd-09': 4 },
-    recommended: true,
   },
-  {
-    id: 'tier-royal',
-    badgeFa: 'پلن رویال خانواده · آرامش کامل ۳۶۰ درجه',
-    badgeEn: 'Royal Family Plan · All-Inclusive VIP',
-    nameFa: 'اشتراک رویال خانواده (پوشش کامل ۳ ستون آسا)',
-    nameEn: 'Royal Family Plan (Full 3-Pillar Stewardship)',
-    subtitleFa: 'ویژه والدینی که نیاز به برنامه غذایی هفتگی، همراهی مستمر و مراقبت ویژه دارند',
-    subtitleEn: 'Full weekly meal plans, priority medical logistics, and VIP home readiness',
-    regularMonthlyUsd: 360,
-    discountedMonthlyUsd: 306,
-    passThroughGroceryEstimateUsd: 240,
+  12: {
+    badgeFa: 'کامل‌ترین همراهی',
+    badgeEn: 'Most Complete',
+    descriptionFa:
+      'کامل‌ترین همراهی آسا؛ برای خانواده‌هایی که می‌خواهند همه‌چیز — ملاقات، برنامه‌ریزی و گزارش منظم — با اولویت و بدون دغدغه انجام شود.',
+    descriptionEn:
+      "ASA's most complete companionship — for families who want visits, planning and regular reports handled with priority, without a worry.",
     featuresFa: [
-      'برنامه غذایی کامل هفتگی «آسا خوراک» (ارسال ۲ نوبت تازه در هر هفته)',
-      '۴ نوبت خرید سفارشی منزل و امور روزمره «آسا همراه»',
-      '۲ نوبت همراهی کامل «آسا پزشک» + دریافت جواب آزمایش و MRI',
-      'بسته هدیه گل و شیرینی فصلی رایگان + خط مستقیم هماهنگ‌کنندهٔ اختصاصی آسا',
+      '۱۲ ملاقات در ماه',
+      'هر ملاقات دو ساعته (۲۴ ساعت همراهی ماهانه)',
+      'گزارش تصویری و متنی',
+      'برنامه‌ریزی اختصاصی',
+      'گزارش منظم به خانواده',
+      'هماهنگی خدمات موردنیاز',
+      'اولویت در هماهنگی زمان ملاقات',
     ],
     featuresEn: [
-      'Weekly 7-Day Asa Khoraak fresh meal program (2 dispatches every week)',
-      '4 Weekly Asa Hamrah custom shopping & practical errand windows',
-      '2 Monthly Asa Pezeshk clinic accompaniments + diagnostic lab pickup',
-      'Complimentary seasonal flower delivery + direct priority coordinator line',
+      '12 visits per month',
+      'Each visit lasts 2 hours (24 hours of companionship monthly)',
+      'Photo and written reports',
+      'Dedicated planning',
+      'Regular reports to the family',
+      'Coordination of the services needed',
+      'Priority when scheduling visits',
     ],
-    serviceIdsToEnroll: ['asa-h-01', 'asa-k-02', 'asa-p-01', 'asa-p-03'],
-    productIdsToEnroll: { 'prd-01': 3, 'prd-02': 3, 'prd-05': 2, 'prd-15': 1 },
   },
-];
+};
 
 export interface SavedFamilyOccasion {
   id: string;
@@ -175,7 +161,6 @@ const INITIAL_OCCASIONS: SavedFamilyOccasion[] = [
 interface FamilyPeaceSuiteProps {
   lang: Language;
   currency: CurrencyCode;
-  onEnrollSubscription: (tier: PeaceSubscriptionTier) => void;
   onScheduleOccasionGift: (occasion: SavedFamilyOccasion) => void;
   onOpenParentProfile: () => void;
   /**
@@ -191,7 +176,6 @@ type SuiteTab = 'subscription' | 'calculator' | 'occasions' | 'proof';
 export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
   lang,
   currency,
-  onEnrollSubscription,
   onScheduleOccasionGift,
   onOpenParentProfile,
   onStartWithPackage,
@@ -206,12 +190,14 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
     contentGet(key, isFa ? faValue : enValue);
 
   const [activeTab, setActiveTab] = useState<SuiteTab>('subscription');
-  const [enrolledTierId, setEnrolledTierId] = useState<string | null>(null);
 
   // Live Hamrah packages from Supabase (managed in Admin → Packages & Pricing).
-  // While loading, on error, or when no active package exists, the hard-coded
-  // tiers above remain the display — this strip only appears with live data.
+  // These are the only packages shown: if live data cannot be loaded, the
+  // section says so instead of falling back to invented prices.
   const [livePackages, setLivePackages] = useState<LivePackage[]>([]);
+  const [packagesStatus, setPackagesStatus] = useState<
+    'loading' | 'ready' | 'unavailable'
+  >('loading');
 
   useEffect(() => {
     let cancelled = false;
@@ -223,11 +209,15 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           .eq('active', true)
           .eq('service_id', 'hamrah')
           .order('visits_included', { ascending: true });
-        if (!cancelled && !error && data) {
+        if (cancelled) return;
+        if (!error && data) {
           setLivePackages(data as LivePackage[]);
+          setPackagesStatus('ready');
+        } else {
+          setPackagesStatus('unavailable');
         }
       } catch {
-        // Keep the hard-coded fallback display.
+        if (!cancelled) setPackagesStatus('unavailable');
       }
     })();
     return () => {
@@ -356,10 +346,10 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <Crown className="w-5 h-5 shrink-0" />
           <div className="min-w-0">
             <span className="text-[10px] uppercase tracking-wider block opacity-80">
-              {c('packages.tab1Eyebrow', '۱۵٪ تخفیف وفاداری', '15% Loyalty Discount')}
+              {c('packages.tab1Eyebrow', 'بسته‌های ماهانه آسا همراه', 'Monthly Asa Hamrah Packages')}
             </span>
             <span className="text-xs sm:text-sm truncate block">
-              {c('packages.tab1Title', '۱. اشتراک ماهانه آرامش', '1. Monthly Subscriptions')}
+              {c('packages.tab1Title', '۱. بسته‌های ماهانه', '1. Monthly Packages')}
             </span>
           </div>
         </button>
@@ -425,168 +415,221 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
         </button>
       </div>
 
-      {/* TAB 1: MONTHLY PEACE OF MIND SUBSCRIPTION TIERS */}
+      {/* TAB 1: LIVE MONTHLY PACKAGES (Supabase, priced in Toman) */}
       {activeTab === 'subscription' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {PEACE_SUBSCRIPTION_TIERS.map((tier) => {
-            const isEnrolled = enrolledTierId === tier.id;
-            const regFmt = formatPrice(tier.regularMonthlyUsd, lang, '', '', currency).amount;
-            const discFmt = formatPrice(tier.discountedMonthlyUsd, lang, '', '', currency).amount;
-            const passFmt = formatPrice(
-              tier.passThroughGroceryEstimateUsd,
-              lang,
-              '',
-              '',
-              currency
-            ).amount;
-
-            return (
-              <motion.div
-                key={tier.id}
-                whileHover={{ y: -6 }}
-                className={`p-6 flex flex-col justify-between border transition-all ${
-                  tier.recommended
-                    ? 'bg-gradient-to-b from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)] shadow-[0_20px_50px_rgba(200,169,106,0.18)]'
-                    : 'bg-[var(--asa-surface)] border-white/15'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold">
-                      {isFa ? tier.badgeFa : tier.badgeEn}
-                    </span>
-                    <span className="text-[10px] font-mono bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] text-[var(--asa-ink)] px-2 py-0.5">
-                      {isFa ? '۱۵٪ تخفیف ماهانه' : 'Save 15%'}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-2xl text-[var(--asa-ink)] mb-2">
-                    {isFa ? tier.nameFa : tier.nameEn}
-                  </h3>
-                  <p className="text-xs text-[var(--asa-muted)] mb-4 leading-relaxed">
-                    {isFa ? tier.subtitleFa : tier.subtitleEn}
-                  </p>
-
-                  <div className="bg-[var(--asa-bg)] border border-white/10 p-3.5 mb-4 space-y-1.5">
-                    <div className="flex items-baseline justify-between">
-                      <span className="text-xs text-[var(--asa-muted)]">
-                        {isFa ? 'حق اشتراک خدمات آسا (با تخفیف ۱۵٪):' : 'Monthly Asa Fee (15% Off):'}
-                      </span>
-                      <div className="text-end">
-                        <span className="text-[11px] text-[var(--asa-muted)] line-through me-1.5 font-mono">
-                          {regFmt}
-                        </span>
-                        <span className="font-mono text-lg text-[var(--asa-gold)] font-bold">
-                          {discFmt}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between text-[11px] text-[var(--asa-muted)] pt-1 border-t border-white/5">
-                      <span>
-                        {isFa ? 'برآورد کالای سوپرمارکتی (طبق فاکتور):' : 'Est. Pass-Through Goods:'}
-                      </span>
-                      <span className="font-mono text-[var(--asa-ink)]">{passFmt}</span>
-                    </div>
-                  </div>
-
-                  <ul className="space-y-2 mb-6">
-                    {(isFa ? tier.featuresFa : tier.featuresEn).map((feat, i) => (
-                      <li key={i} className="text-xs text-[var(--asa-ink)]/90 flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    onEnrollSubscription(tier);
-                    setEnrolledTierId(tier.id);
-                    setTimeout(() => setEnrolledTierId(null), 2500);
-                  }}
-                  className={`w-full py-3 text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                    isEnrolled
-                      ? 'bg-[var(--asa-green-mid)] text-[#FFFFFF]'
-                      : 'bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)]'
-                  }`}
-                >
-                  {isEnrolled ? (
-                    <>
-                      <Check className="w-4 h-4" />
-                      <span>
-                        {isFa ? 'به سبد سفارش اضافه شد!' : 'Enrolled in Order Drawer!'}
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Crown className="w-4 h-4" />
-                      <span>
-                        {isFa
-                          ? 'انتخاب و فعال‌سازی ۱-کلیکی اشتراک'
-                          : '1-Click Enroll in Plan'}
-                      </span>
-                    </>
-                  )}
-                </button>
-              </motion.div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* LIVE HAMRAH PACKAGES (from Supabase, priced in Toman) */}
-      {activeTab === 'subscription' && livePackages.length > 0 && (
-        <div className="mt-6 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 sm:p-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <h3 className="font-serif text-xl text-[var(--asa-ink)]">
-              {isFa
-                ? 'بسته‌های فعلی آسا همراه (قیمت به تومان)'
-                : 'Current Asa Hamrah Packages (Priced in Toman)'}
-            </h3>
-            <span className="text-[11px] text-[var(--asa-muted)]">
-              {isFa
-                ? 'هر بازدید ۲ ساعت همراهی در منزل والدین در تهران است.'
-                : 'Each visit is 2 hours of in-home companionship in Tehran.'}
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)]">
+                {t('packages.heading')}
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--asa-muted)] mt-1.5 leading-relaxed">
+                {t('packages.intro')}
+              </p>
+            </div>
+            <span className="text-[11px] text-[var(--asa-muted)] shrink-0">
+              {t('packages.visitNote')}
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {livePackages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className="bg-[var(--asa-bg)] border border-white/10 p-4 space-y-1.5"
-              >
-                <span className="text-xs text-[var(--asa-gold)] font-semibold block">
-                  {isFa ? pkg.name_fa : pkg.name_en}
-                </span>
-                {pkg.visits_included != null && (
-                  <span className="text-[11px] text-[var(--asa-muted)] block">
-                    {isFa
-                      ? `${pkg.visits_included.toLocaleString('fa-IR')} بازدید در ماه`
-                      : `${pkg.visits_included} visit${pkg.visits_included === 1 ? '' : 's'} per month`}
-                  </span>
-                )}
-                {pkg.price_toman != null && (
-                  <span className="font-mono text-lg text-[var(--asa-ink)] font-bold block">
-                    {fmtToman(pkg.price_toman)}
-                    <span className="text-[11px] text-[var(--asa-muted)] font-sans ms-1.5">
-                      {isFa ? 'تومان' : 'Toman'}
-                    </span>
-                  </span>
-                )}
-                {onStartWithPackage && (
-                  <button
-                    type="button"
-                    onClick={() => onStartWithPackage(pkg)}
-                    className="w-full mt-2 py-2 border border-[var(--asa-gold)] text-[var(--asa-gold)] hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    {t('packages.startWithPackage')}
-                  </button>
-                )}
+
+          {packagesStatus === 'loading' && (
+            <div className="bg-[var(--asa-surface)] border border-white/10 p-6 text-sm text-[var(--asa-muted)]">
+              {t('packages.loading')}
+            </div>
+          )}
+
+          {packagesStatus !== 'loading' && livePackages.length === 0 && (
+            <div className="bg-[var(--asa-surface)] border border-white/10 p-6 text-sm text-[var(--asa-muted)] leading-relaxed">
+              {t('packages.unavailable')}
+            </div>
+          )}
+
+          {livePackages.length > 0 && (
+            <>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                {livePackages
+                  .filter((pkg) => pkg.visits_included !== 1)
+                  .map((pkg) => {
+                    const visits = pkg.visits_included ?? 0;
+                    const presentation = PACKAGE_PRESENTATION[visits];
+                    const isRecommended = visits === 8;
+                    const features = presentation
+                      ? isFa
+                        ? presentation.featuresFa
+                        : presentation.featuresEn
+                      : [
+                          t('packages.visitsPerMonth', { count: visits }),
+                          t('packages.hoursPerMonth', { count: visits * 2 }),
+                        ];
+
+                    return (
+                      <motion.article
+                        key={pkg.id}
+                        whileHover={{ y: -6 }}
+                        data-package-visits={visits}
+                        data-recommended={isRecommended || undefined}
+                        className={`p-6 flex flex-col justify-between border transition-all ${
+                          isRecommended
+                            ? 'bg-gradient-to-b from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)] shadow-[0_20px_50px_rgba(200,169,106,0.18)] lg:scale-[1.03] lg:-my-2 lg:py-8'
+                            : 'bg-[var(--asa-surface)] border-white/15'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-3">
+                            <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold">
+                              {presentation
+                                ? isFa
+                                  ? presentation.badgeFa
+                                  : presentation.badgeEn
+                                : t('packages.monthlyBadge')}
+                            </span>
+                            {isRecommended && (
+                              <span className="text-[10px] bg-[var(--asa-gold)] text-[var(--asa-on-gold)] px-2 py-0.5 font-semibold">
+                                {t('packages.recommended')}
+                              </span>
+                            )}
+                          </div>
+
+                          <h4 className="font-serif text-2xl text-[var(--asa-ink)] mb-2">
+                            {isFa ? pkg.name_fa : pkg.name_en}
+                          </h4>
+                          {presentation && (
+                            <p className="text-xs text-[var(--asa-muted)] mb-4 leading-relaxed">
+                              {isFa
+                                ? presentation.descriptionFa
+                                : presentation.descriptionEn}
+                            </p>
+                          )}
+
+                          {pkg.price_toman != null && (
+                            <div className="bg-[var(--asa-bg)] border border-white/10 p-3.5 mb-4">
+                              <span className="font-mono text-2xl text-[var(--asa-gold)] font-bold">
+                                {fmtToman(Number(pkg.price_toman))}
+                              </span>
+                              <span className="text-xs text-[var(--asa-muted)] ms-1.5">
+                                {t('packages.priceSuffix')}
+                              </span>
+                            </div>
+                          )}
+
+                          <ul className="space-y-2 mb-6">
+                            {features.map((feature) => (
+                              <li
+                                key={feature}
+                                className="text-xs text-[var(--asa-ink)]/90 flex items-start gap-2"
+                              >
+                                <Check className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0 mt-0.5" />
+                                <span>{feature}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {onStartWithPackage && (
+                          <button
+                            type="button"
+                            onClick={() => onStartWithPackage(pkg)}
+                            className={`w-full py-3 text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                              isRecommended
+                                ? 'bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)]'
+                                : 'border border-[var(--asa-gold)] text-[var(--asa-gold)] hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)]'
+                            }`}
+                          >
+                            <HeartHandshake className="w-4 h-4" />
+                            <span>{t('packages.startWithPackage')}</span>
+                          </button>
+                        )}
+                      </motion.article>
+                    );
+                  })}
               </div>
-            ))}
-          </div>
+
+              {livePackages
+                .filter((pkg) => pkg.visits_included === 1)
+                .map((pkg) => {
+                  const presentation = PACKAGE_PRESENTATION[1];
+                  return (
+                    <article
+                      key={pkg.id}
+                      data-package-visits={1}
+                      className="mt-6 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center gap-5"
+                    >
+                      <div className="flex-1">
+                        <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold block mb-1.5">
+                          {isFa ? presentation.badgeFa : presentation.badgeEn}
+                        </span>
+                        <h4 className="font-serif text-2xl text-[var(--asa-ink)]">
+                          {isFa ? pkg.name_fa : pkg.name_en}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-[var(--asa-muted)] mt-1.5 leading-relaxed">
+                          {isFa
+                            ? presentation.descriptionFa
+                            : presentation.descriptionEn}
+                        </p>
+                        <ul className="flex flex-wrap gap-x-5 gap-y-1.5 mt-3">
+                          {(isFa
+                            ? presentation.featuresFa
+                            : presentation.featuresEn
+                          ).map((feature) => (
+                            <li
+                              key={feature}
+                              className="text-xs text-[var(--asa-ink)]/90 flex items-center gap-1.5"
+                            >
+                              <Check className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0" />
+                              <span>{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="lg:text-end shrink-0">
+                        {pkg.price_toman != null && (
+                          <div className="mb-3">
+                            <span className="font-mono text-2xl text-[var(--asa-gold)] font-bold">
+                              {fmtToman(Number(pkg.price_toman))}
+                            </span>
+                            <span className="text-xs text-[var(--asa-muted)] ms-1.5">
+                              {t('packages.trialPriceSuffix')}
+                            </span>
+                          </div>
+                        )}
+                        {onStartWithPackage && (
+                          <button
+                            type="button"
+                            onClick={() => onStartWithPackage(pkg)}
+                            className="px-6 py-3 border border-[var(--asa-gold)] text-[var(--asa-gold)] hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.14em] font-semibold transition-colors cursor-pointer"
+                          >
+                            {t('packages.startWithPackage')}
+                          </button>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+
+              <div className="mt-6 bg-[var(--asa-bg)] border border-white/10 p-5">
+                <h4 className="text-sm font-semibold text-[var(--asa-ink)] mb-3">
+                  {t('packages.separateCostsTitle')}
+                </h4>
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
+                  {[
+                    'packages.separateCostHamrah',
+                    'packages.separateCostSalamat',
+                    'packages.separateCostNeshat',
+                    'packages.separateCostKhaneh',
+                    'packages.separateCostGhaza',
+                  ].map((key) => (
+                    <li
+                      key={key}
+                      className="text-xs text-[var(--asa-muted)] leading-relaxed flex items-start gap-2"
+                    >
+                      <Check className="w-3.5 h-3.5 text-[var(--asa-gold)] shrink-0 mt-0.5" />
+                      <span>{t(key)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          )}
         </div>
       )}
 

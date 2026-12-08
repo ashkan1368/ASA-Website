@@ -246,8 +246,8 @@ export const WaitlistJoinModal: React.FC<WaitlistJoinModalProps> = ({
 
                   <p className="text-xs sm:text-sm text-[var(--asa-ink-soft)] max-w-lg mx-auto leading-relaxed">
                     {isFa
-                      ? `به محض آغاز اعزام همراهان آسا به «${submittedRecord.neighborhoodDetail}»، از طریق واتساپ و ایمیل به شما اطلاع داده می‌شود و کد هدیه ۱۵٪ تخفیف اولین ماه اشتراک برای حساب شما فعال خواهد شد.`
-                      : `As soon as Asa stewards begin servicing "${submittedRecord.neighborhoodDetail}", we will notify you via WhatsApp & Email with a complimentary 15% Priority Launch Privilege.`}
+                      ? `به محض آغاز اعزام همراهان آسا به «${submittedRecord.neighborhoodDetail}»، از طریق واتساپ و ایمیل به شما اطلاع داده می‌شود.`
+                      : `As soon as Asa stewards begin servicing "${submittedRecord.neighborhoodDetail}", we will notify you via WhatsApp & Email.`}
                   </p>
 
                   <div className="bg-[var(--asa-bg)] border border-white/10 p-4 text-start text-xs space-y-1.5 max-w-md mx-auto">
@@ -310,7 +310,7 @@ export const WaitlistJoinModal: React.FC<WaitlistJoinModalProps> = ({
                         </span>
                       </span>
                       <span className="px-2 py-0.5 bg-[var(--asa-green-deep)]/40 border border-[var(--asa-green-mid)] text-[var(--asa-green-bright)] text-[10px] font-mono">
-                        {isFa ? '+۱۵٪ هدیه پیش‌ثبت‌نام' : '15% Launch Privilege'}
+                        {isFa ? 'اولویت پیش‌ثبت‌نام' : 'Priority Registration'}
                       </span>
                     </div>
                     <p className="text-[var(--asa-muted)] leading-relaxed">
@@ -518,7 +518,7 @@ export const WaitlistJoinModal: React.FC<WaitlistJoinModalProps> = ({
                     >
                       {isFa
                         ? 'ثبت در فهرست انتظار و دریافت کد اولویت'
-                        : 'Join Waitlist & Reserve 15% Privilege'}
+                        : 'Join Waitlist & Reserve Priority'}
                     </button>
                   </div>
                 </form>
