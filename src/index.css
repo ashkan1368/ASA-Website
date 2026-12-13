@@ -114,3 +114,67 @@
   box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.35),
     0 0 28px -4px color-mix(in srgb, var(--asa-gold) 22%, transparent);
 }
+
+/*
+  Fix Package Phase 8 — motion polish.
+  Every animation/transition here is <600ms and fully off under
+  prefers-reduced-motion. Motion serves eye-flow (Calm → Trust →
+  Desire → one CTA), never decoration.
+*/
+@keyframes asa-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.asa-reveal {
+  opacity: 0;
+}
+
+.asa-reveal-visible {
+  animation: asa-fade-up 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Package cards: gentle lift + gold edge on hover (middle card
+   آسا باهم keeps its stronger permanent highlight). */
+.asa-package-card {
+  transition: box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.asa-package-card:hover {
+  border-color: color-mix(in srgb, var(--asa-gold) 70%, transparent);
+  box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.35),
+    0 0 30px -6px color-mix(in srgb, var(--asa-gold) 30%, transparent);
+}
+
+/* Four-step progress line: scale is scroll-driven from JS; no CSS
+   transition of its own so it tracks the reader's scroll exactly. */
+.asa-step-line-fill {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .asa-reveal,
+  .asa-reveal-visible {
+    opacity: 1;
+    animation: none;
+  }
+
+  .asa-package-card {
+    transition: none;
+  }
+
+  .asa-package-card:hover {
+    box-shadow: none;
+  }
+}

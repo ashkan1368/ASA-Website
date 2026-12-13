@@ -680,7 +680,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
                         src={product.image}
                         alt={cleanName}
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[var(--asa-surface)] via-transparent to-black/25" />
 

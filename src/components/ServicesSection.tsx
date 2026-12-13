@@ -279,7 +279,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   src={svc.photoUrl !== '' ? svc.photoUrl : SIX_SERVICE_PHOTOS[svc.slug]}
                   alt={svc.name}
                   loading="lazy"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--asa-surface)]/85 via-transparent to-transparent" />
                 <span className="absolute bottom-2.5 start-3 w-8 h-8 flex items-center justify-center bg-[var(--asa-bg)]/85 backdrop-blur-sm border border-[var(--asa-gold)]/45 text-[var(--asa-gold)]">
