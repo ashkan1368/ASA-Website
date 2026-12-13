@@ -21,6 +21,7 @@ import {
   BRAND_IMAGES,
 } from '../data/catalogData';
 import { supabase } from '../lib/supabase';
+import { CountUp } from './Reveal';
 import { useSiteContent } from '../lib/useSiteContent';
 import { useLocalization } from '../i18n/LocalizationContext';
 
@@ -468,7 +469,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                         whileHover={{ y: -6 }}
                         data-package-visits={visits}
                         data-recommended={isRecommended || undefined}
-                        className={`p-6 flex flex-col justify-between border transition-all ${
+                        className={`asa-package-card p-6 flex flex-col justify-between border ${
                           isRecommended
                             ? 'bg-gradient-to-b from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)] shadow-[0_20px_50px_rgba(200,169,106,0.18)] lg:scale-[1.03] lg:-my-2 lg:py-8'
                             : 'bg-[var(--asa-surface)] border-white/15'
@@ -490,9 +491,15 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                             )}
                           </div>
 
-                          <h4 className="font-serif text-2xl text-[var(--asa-ink)] mb-2">
+                          <h4 className="font-serif text-2xl text-[var(--asa-ink)] mb-1">
                             {isFa ? pkg.name_fa : pkg.name_en}
                           </h4>
+                          <p className="text-sm text-[var(--asa-green)] font-semibold mb-3">
+                            <CountUp value={visits} fa={isFa} />{' '}
+                            {t('packages.visitsPerMonth', { count: '' })
+                              .replace('{count}', '')
+                              .trim()}
+                          </p>
                           {presentation && (
                             <p className="text-xs text-[var(--asa-muted)] mb-4 leading-relaxed">
                               {isFa
@@ -552,7 +559,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                     <article
                       key={pkg.id}
                       data-package-visits={1}
-                      className="mt-6 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center gap-5"
+                      className="asa-package-card mt-6 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center gap-5"
                     >
                       <div className="flex-1">
                         <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold block mb-1.5">

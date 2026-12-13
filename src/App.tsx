@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import {
   ShoppingBag,
   Sparkles,
@@ -109,6 +109,7 @@ import { RequestFormPage } from './components/RequestFormPage';
 import { useSiteContent } from './lib/useSiteContent';
 import { useSiteList } from './lib/siteLists';
 import { TeamSection } from './components/TeamSection';
+import { Reveal } from './components/Reveal';
 import { useLiveProducts } from './lib/useLiveProducts';
 import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
 import {
@@ -969,6 +970,7 @@ export default function App() {
   const currencies: CurrencyCode[] = ['USD', 'EUR', 'IRR'];
 
   return (
+    <MotionConfig reducedMotion="user">
     <div
       dir={isFa ? 'rtl' : 'ltr'}
       className={`min-h-screen overflow-x-hidden pb-16 sm:pb-0 bg-[var(--asa-bg)] text-[var(--asa-ink)] selection:bg-[var(--asa-gold)] selection:text-[var(--asa-on-gold)] ${
@@ -1615,7 +1617,7 @@ export default function App() {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
               className="lg:col-span-7 space-y-6 sm:space-y-7"
             >
               {/* Brand name + the site's single slogan */}
@@ -1737,14 +1739,14 @@ export default function App() {
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, ease: 'easeOut' }}
+              transition={{ duration: 0.55, ease: 'easeOut', delay: 0.08 }}
               className="lg:col-span-5"
             >
               <div className="relative overflow-hidden rounded-md border border-[var(--asa-gold)]/35 shadow-[0_30px_60px_-20px_rgba(22,33,29,0.35)]">
                 <motion.img
-                  initial={{ scale: 1.08 }}
+                  initial={{ scale: 1.04 }}
                   animate={{ scale: 1 }}
-                  transition={{ duration: 8, ease: 'easeOut' }}
+                  transition={{ duration: 0.55, ease: 'easeOut', delay: 0.08 }}
                   src={c('hero.photoUrl', '', '') !== '' ? c('hero.photoUrl', '', '') : heroImage}
                   alt={
                     isFa
@@ -1763,7 +1765,7 @@ export default function App() {
       {/* Main Content Part 1: Fix Package Phase 2 — the six-services
           selector (display model) with in-place expansion. Ordering
           still runs on the technical services via the drawer. */}
-      <div>
+      <Reveal>
         <ServicesSection
           lang={lang}
           openSlug={openSixSlug}
@@ -1783,7 +1785,7 @@ export default function App() {
             />
           }
         />
-      </div>
+      </Reveal>
 
       {/* Main Content Part 3: Fix Package Phase 3 — the persuasion
           staircase (plan §5): why ASA, the four steps, for-whom, the
@@ -1791,12 +1793,15 @@ export default function App() {
           supermarket and packages keep their Phase 2 positions below;
           their demotion (Phase 7) and presentation (Phase 5) are
           separate phases. */}
-      <WhyAsaSection lang={lang} />
-      <HowItWorksSection
-        lang={lang}
-        onRequest={() => goToRequest()}
-      />
-      <ForWhomSection lang={lang} onOpenService={openSixService} />
+      <Reveal><WhyAsaSection lang={lang} /></Reveal>
+      <Reveal delay={60}>
+        <HowItWorksSection
+          lang={lang}
+          onRequest={() => goToRequest()}
+        />
+      </Reveal>
+      <Reveal><ForWhomSection lang={lang} onOpenService={openSixService} /></Reveal>
+      <Reveal delay={60}>
       <CoverageCheckerSection
         lang={lang}
         neighborhoodQuery={neighborhoodQuery}
@@ -1810,16 +1815,20 @@ export default function App() {
           setIsWaitlistModalOpen(true);
         }}
       />
+      </Reveal>
+      <Reveal>
       <FamilyUpdateProofSection
         lang={lang}
         onOpenTracker={() => setIsTrackingModalOpen(true)}
       />
+      </Reveal>
 
       {/* Phase 7: the Khoraak catalogue no longer sits on the
           homepage body — it lives inside the آسا غذا expansion
           above (ghazaExtra), per plan §9. */}
 
       {/* Main Content Part 2.5: Monthly Peace-of-Mind Subscriptions, Zero-Markup Calculator, Occasions & Receipt Proof Lightbox */}
+      <Reveal>
       <FamilyPeaceSuite
         lang={lang}
         currency={currency}
@@ -1837,6 +1846,7 @@ export default function App() {
         }}
         onOpenParentProfile={() => setIsParentProfileOpen(true)}
       />
+      </Reveal>
 
 
       {/* Main Content Part 4: Fix Package Phase 3 — family stories
@@ -1844,8 +1854,9 @@ export default function App() {
           testimonial is published) and FAQs. */}
       {/* Phase 6: real team biographies (Admin -> Team); renders
           nothing while no member is published. */}
-      <TeamSection lang={lang} />
-      <TestimonialsSection lang={lang} />
+      <Reveal><TeamSection lang={lang} /></Reveal>
+      <Reveal delay={60}><TestimonialsSection lang={lang} /></Reveal>
+      <Reveal>
       <section
         id="faq"
         className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10"
@@ -1893,12 +1904,15 @@ export default function App() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Main Content Part 5: Fix Package Phase 3 — closing contact. */}
+      <Reveal delay={60}>
       <ContactEndingSection
         lang={lang}
         onRequest={() => goToRequest()}
       />
+      </Reveal>
         </>
       )}
 
@@ -2137,5 +2151,6 @@ export default function App() {
         />
       )}
     </div>
+    </MotionConfig>
   );
 }

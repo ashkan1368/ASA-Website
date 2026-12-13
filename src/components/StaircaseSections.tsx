@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   CalendarCheck,
@@ -27,6 +27,7 @@ import {
 } from '../data/staircaseContent';
 import { useSiteContent } from '../lib/useSiteContent';
 import { useSiteList } from '../lib/siteLists';
+import { usePrefersReducedMotion } from './Reveal';
 
 /**
  * ASA — Fix Package Phase 3: the persuasion staircase sections.
@@ -179,6 +180,40 @@ export const HowItWorksSection: React.FC<{
 }> = ({ lang, onRequest }) => {
   const { isFa, txt } = useTxt(lang);
   const S = STEPS_SECTION_CONTENT;
+  // Phase 8: the step line draws in with scroll (progress 0→1 as the
+  // section crosses the viewport). Reduced-motion: line shown complete.
+  const reducedMotion = usePrefersReducedMotion();
+  const stepsRef = useRef<HTMLElement | null>(null);
+  const [lineProgress, setLineProgress] = useState(0);
+  useEffect(() => {
+    if (reducedMotion) {
+      setLineProgress(1);
+      return;
+    }
+    let raf = 0;
+    const update = () => {
+      const el = stepsRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const start = vh * 0.9;
+      const end = vh * 0.35;
+      const p = (start - rect.top) / Math.max(1, start - end + rect.height * 0.4);
+      setLineProgress(Math.min(1, Math.max(0, p)));
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [reducedMotion]);
   const liveSteps = useSiteList('steps', lang);
   const steps =
     liveSteps ??
@@ -193,6 +228,7 @@ export const HowItWorksSection: React.FC<{
   return (
     <section
       id="steps"
+      ref={stepsRef}
       className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto"
     >
       <SectionHeader
@@ -200,6 +236,19 @@ export const HowItWorksSection: React.FC<{
         title={txt('steps.title', S.titleFa, S.titleEn)}
         intro={txt('steps.subtitle', S.subtitleFa, S.subtitleEn)}
       />
+      <div
+        aria-hidden="true"
+        data-asa-step-line={lineProgress.toFixed(3)}
+        className="relative h-[3px] bg-white/10 mb-8 overflow-hidden"
+      >
+        <div
+          className="asa-step-line-fill absolute inset-0 bg-gradient-to-l from-[var(--asa-gold)] to-[var(--asa-green)]"
+          style={{
+            transform: `scaleX(${lineProgress})`,
+            transformOrigin: isFa ? 'right center' : 'left center',
+          }}
+        />
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-4">
         {steps.map((step, i) => {
           const Icon = STEP_ICONS[i % STEP_ICONS.length];
