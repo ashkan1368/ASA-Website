@@ -74,7 +74,17 @@ const FALLBACK_CATEGORY: RealCategory = 'Fresh Tehran Orchard Produce';
 export function mergeDbProducts(rows: DbProduct[]): GroceryProduct[] {
   const localById = new Map(GROCERY_PRODUCTS.map((p) => [p.id, p]));
 
-  return rows.map((row) => {
+  // Phase 7: one catalogue entry per slug, even if the table ever
+  // gains a duplicated row.
+  const seenSlugs = new Set<string>();
+  const uniqueRows = rows.filter((row) => {
+    const slug = (row.slug ?? '').trim() || row.id;
+    if (seenSlugs.has(slug)) return false;
+    seenSlugs.add(slug);
+    return true;
+  });
+
+  return uniqueRows.map((row) => {
     const slug = (row.slug ?? '').trim() || row.id;
     const local = localById.get(slug);
 

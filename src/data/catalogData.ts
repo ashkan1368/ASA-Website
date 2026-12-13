@@ -1684,11 +1684,11 @@ export const CURRENCY_META: Record<
     rateNoteFa: 'معادل تقریبی یورو (۱ دلار ≈ ۰.۹۲ یورو)',
   },
   IRR: {
-    labelEn: 'IRR (Rial)',
-    labelFa: 'ریال ایران (IRR)',
-    symbol: 'IRR',
-    rateNoteEn: '1 USD ≈ 600,000 IRR (Tehran Pass-Through Est.)',
-    rateNoteFa: 'معادل تقریبی ریال در تهران (۱ دلار ≈ ۶۰۰,۰۰۰ ریال)',
+    labelEn: 'Toman',
+    labelFa: 'تومان',
+    symbol: 'Toman',
+    rateNoteEn: '1 USD ≈ 60,000 Toman (Tehran Pass-Through Est.)',
+    rateNoteFa: 'معادل تقریبی تومان در تهران (۱ دلار ≈ ۶۰٬۰۰۰ تومان)',
   },
 };
 
@@ -1721,15 +1721,19 @@ export function formatPrice(
   const unit = isFa ? unitFa || '' : unitEn || '';
 
   if (currency === 'IRR') {
-    const rialValue = Math.round(usdAmount * 600000);
+    // Phase 7: Toman-first display (plan §9). The products table
+    // stores approximate Toman and the display base converts at
+    // 1 USD ≈ 60,000 Toman, so this is the native price, not a
+    // conversion of a conversion.
+    const tomanValue = Math.round(usdAmount * 60000);
     if (isFa) {
       return {
-        amount: `${rialValue.toLocaleString('fa-IR')} ریال`,
+        amount: `${tomanValue.toLocaleString('fa-IR')} تومان`,
         unit,
       };
     }
     return {
-      amount: `${rialValue.toLocaleString('en-US')} IRR`,
+      amount: `${tomanValue.toLocaleString('en-US')} Toman`,
       unit,
     };
   }

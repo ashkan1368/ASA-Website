@@ -752,7 +752,9 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
                 </div>
                 <div className="flex justify-between text-[var(--asa-green-mid)] font-semibold">
                   <span>{isFa ? 'سود پنهان روی اقلام خرید:' : 'Grocery Item Markup:'}</span>
-                  <span className="font-mono">$0 (0%)</span>
+                  <span className="font-mono">
+                    {formatPrice(0, lang, '', '', currency).amount} (0%)
+                  </span>
                 </div>
                 <div className="flex justify-between text-[var(--asa-gold)]">
                   <span>{isFa ? 'کارمزد ثابت هماهنگی و چیدمان:' : 'Flat Asa Stewardship Fee:'}</span>
@@ -776,6 +778,14 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {activeTab === 'calculator' && (
+        <p className="text-[11px] text-[var(--asa-muted)] mt-3 leading-relaxed">
+          {isFa
+            ? 'ارقام این ماشین‌حساب برآوردی و برای مقایسه است؛ مبلغ نهایی خرید دقیقاً طبق فاکتور رسمی فروشگاه و بدون سود روی کالاها محاسبه می‌شود.'
+            : 'Calculator figures are illustrative estimates for comparison; the final grocery amount is exactly the official store receipt, with 0% markup on goods.'}
+        </p>
       )}
 
       {/* TAB 3: FAMILY OCCASIONS & REMINDERS CALENDAR */}

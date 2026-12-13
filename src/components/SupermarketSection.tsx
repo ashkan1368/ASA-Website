@@ -28,6 +28,8 @@ import { useSiteContent } from '../lib/useSiteContent';
 import { useLiveProducts } from '../lib/useLiveProducts';
 
 interface SupermarketSectionProps {
+  /** Phase 7: rendered inside the آسا غذا expansion (no section chrome). */
+  embedded?: boolean;
   lang: Language;
   currency: CurrencyCode;
   products?: GroceryProduct[];
@@ -60,6 +62,7 @@ const COMPLEMENTARY_PAIRING_MAP: Record<string, string[]> = {
 const DEFAULT_FAMILY_FAVORITE_IDS = ['prd-06', 'prd-10', 'prd-11', 'prd-05', 'prd-03', 'prd-15'];
 
 export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
+  embedded = false,
   lang,
   currency,
   products = GROCERY_PRODUCTS,
@@ -133,7 +136,16 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
   // the built-in catalogue — exactly as before. Live items carry
   // id === slug, so cart keys and pairing maps keep working.
   const { products: liveProducts } = useLiveProducts();
-  const catalogue = liveProducts ?? products;
+  // Phase 7 catalogue clean-up: one row per product id, whatever the
+  // source — duplicated products never render twice.
+  const catalogue = useMemo(() => {
+    const seen = new Set<string>();
+    return (liveProducts ?? products).filter((p) => {
+      if (seen.has(p.id)) return false;
+      seen.add(p.id);
+      return true;
+    });
+  }, [liveProducts, products]);
 
   // Compute dynamic Complementary / Family Favorites recommendations
   const complementaryRecommendation = useMemo(() => {
@@ -243,7 +255,11 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
   return (
     <section
       id="supermarket"
-      className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10"
+      className={
+        embedded
+          ? 'relative px-4 sm:px-8 py-10'
+          : 'relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10'
+      }
     >
       {/* Clean, Scannable Section Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
@@ -255,7 +271,11 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
               'Asa Khoraak & Family Supermarket · Exact Store Receipt Pricing'
             )}
           </p>
-          <h2 className="font-serif text-3xl sm:text-5xl text-[var(--asa-ink)] leading-tight">
+          <h2
+            className={`font-serif ${
+              embedded ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'
+            } text-[var(--asa-ink)] leading-tight`}
+          >
             {c('supermarket.title', 'سوپرمارکت خانواده و', 'Asa Khoraak &')}{' '}
             <span className="italic font-normal text-[var(--asa-gold)]">
               {c('supermarket.titleHighlight', 'آسا خوراک', 'Family Market')}
