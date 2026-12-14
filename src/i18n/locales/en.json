@@ -25,7 +25,6 @@
     "orderDrawerButton": "Asa Order",
     "myAccountPrefix": "Profile",
     "signInOrJoin": "Sign In / Join",
-    "livePricesConnected": "Live Prices ({count} Stores)",
     "logoMotion": "Logo Motion",
     "switchLanguageLabel": "فارسی",
     "themeToggleLabel": "Switch light / dark theme",
@@ -63,10 +62,9 @@
     "resetDefaults": "Reset All to Defaults",
     "closeAndApply": "Close & Apply Live",
     "tabs": {
-      "analytics": "1. Sales & Demand Analytics",
+      "analytics": "1. Operations Overview",
       "ordersAndChat": "2. Backdoor Orders & Chat ({count})",
       "customerProfiles": "3. Customer & Parent Profiles ({count})",
-      "liveSupermarketSync": "4. Live Supermarket API",
       "services": "5. Edit Services ({count})",
       "products": "6. Edit Supermarket ({count})",
       "gateways": "7. Payment Gateways (coming soon)",
@@ -179,7 +177,7 @@
         "live": "Every save goes live immediately: the new text is visible to all visitors on the next homepage load. Read both languages once before saving.",
         "fallback": "If you clear a field completely and save, the site automatically shows its built-in default text — clearing a field means 'back to the default text'.",
         "structure": "Some headlines are built from several parts (first part, gold highlight, final part) so the gold styling is preserved; edit each part separately.",
-        "lists": "Repeatable lists (capabilities, advantages, steps, cards, family stories, FAQ) are managed in the 'Repeatable Lists' tab and team biographies in the 'Team Biographies' tab; here you edit fixed texts and section photos (hero, services, sample report)."
+        "lists": "Repeatable lists (advantages, steps, cards, family stories, FAQ) are managed in the 'Repeatable Lists' tab and team biographies in the 'Team Biographies' tab; here you edit fixed texts and section photos (hero, services, sample report)."
       },
       "sections": {
         "brand": "Brand & Motto",
@@ -440,7 +438,7 @@
     },
     "lists": {
       "title": "Repeatable Homepage Lists (Live Data)",
-      "subtitle": "Every homepage list — capabilities, advantages, steps, for-whom cards, family stories and FAQ — is added, removed and edited here. Saving is visible on the next site visit.",
+      "subtitle": "Every homepage list — advantages, steps, for-whom cards, family stories and FAQ — is added, removed and edited here. Saving is visible on the next site visit.",
       "loading": "Loading lists from the database...",
       "loadError": "Could not load the lists. Check the connection and try again.",
       "retry": "Retry",
@@ -475,11 +473,6 @@
         "fallback": "If a list has no active items, or the database is unreachable, the site silently shows its built-in default texts."
       },
       "collections": {
-        "capabilities": {
-          "label": "Capabilities",
-          "hint": "The eight capabilities under the six-services introduction.",
-          "title": "Capability"
-        },
         "advantages": {
           "label": "Why ASA advantages",
           "hint": "The four advantages in the Why ASA section.",

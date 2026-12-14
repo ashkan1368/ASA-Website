@@ -74,35 +74,9 @@ export const SIX_SECTION_CONTENT = {
   titleFa: 'شش خدمت آسا',
   titleEn: "ASA's Six Services",
   positioningFa:
-    'خدمات همراهی، توجه و مراقبت انسانی از عزیزان، به نمایندگی از خانواده‌هایی که دور از آن‌ها زندگی می‌کنند. یک همراه قابل اعتماد برای خانواده‌هایی که از عزیزانشون دور زندگی میکنند',
+    'همراهی، توجه و حضور کنار عزیزان شما در تهران، به نمایندگی از خانواده‌ای که دور از آن‌ها زندگی می‌کند؛ یک همراه قابل اعتماد برای روزهایی که خودتان نمی‌توانید کنارشان باشید.',
   positioningEn:
-    'Companionship, attention and human care for your loved ones, on behalf of the families who live far away from them. A trusted companion for families who live far from their loved ones.',
-  definitionFa:
-    'آسا، خدمات همراهی و حمایت انسانی از عزیزان شما؛ برای روزهایی که نمی‌توانید کنارشان باشید.',
-  definitionEn:
-    'ASA is companionship and human support for your loved ones — for the days you cannot be by their side.',
-  capabilitiesTitleFa: 'خدماتی که آسا ارائه می‌دهد',
-  capabilitiesTitleEn: 'What ASA Provides',
-  capabilitiesFa: [
-    'هم‌صحبتی و ملاقات منظم',
-    'همراهی در پیاده‌روی و تفریح',
-    'همراهی برای خرید و امور اداری',
-    'همراهی در مراجعه به پزشک، بدون انجام خدمات درمانی',
-    'خرید و تهیه مایحتاج',
-    'تماس تصویری و ارتباط با خانواده',
-    'ارسال هدیه و برنامه‌ریزی مناسبت‌ها',
-    'گزارش ملاقات‌ها به خانواده',
-  ],
-  capabilitiesEn: [
-    'Regular companionship and visits',
-    'Accompaniment on walks and outings',
-    'Accompaniment for shopping and errands',
-    'Accompaniment to doctor visits, without providing any medical services',
-    'Buying and preparing household essentials',
-    'Video calls and staying connected with the family',
-    'Sending gifts and planning special occasions',
-    'Visit reports sent to the family',
-  ],
+    'Companionship, attention and a trusted presence beside your loved ones in Tehran, on behalf of the family who lives far away — for the days you cannot be by their side yourself.',
   selectHintFa:
     'برای دیدن توضیح هر خدمت، روی آن کلیک کنید؛ توضیح کاملش همین‌جا، زیر همین ردیف باز می‌شود.',
   selectHintEn:

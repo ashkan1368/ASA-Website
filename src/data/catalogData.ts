@@ -1024,7 +1024,7 @@ export const GROCERY_PRODUCTS: GroceryProduct[] = [
     provenanceNote: 'Bought fresh the same morning by ASA and packed in ASA packaging; includes full allergen & sodium label.',
     provenanceNoteFa: 'خرید تازه همان صبح توسط آسا و بسته‌بندی در بسته‌بندی آسا؛ همراه با برچسب تاریخ، میزان نمک و راهنمای گرم‌کردن.',
     dietaryMeta: 'Low-Sodium · Zero Seed Oils · Pass-Through Price',
-    dietaryMetaFa: 'کم‌نمک · بدون روغن صنعتی · قیمت روز بازار',
+    dietaryMetaFa: 'کم‌نمک · بدون روغن صنعتی · قیمت تقریبی بازار',
     harvestAvailability: 'Fresh Daily Batch · Delivery Window 11:30–14:00',
     harvestAvailabilityFa: 'پخت روزانه · تحویل در بازه ۱۱:۳۰ تا ۱۴:۰۰',
     image: BRAND_IMAGES.heroEstate,

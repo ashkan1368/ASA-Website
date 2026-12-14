@@ -33,17 +33,6 @@ import {
   Tags,
 } from 'lucide-react';
 import {
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-} from 'recharts';
-import {
   EstateService,
   GroceryProduct,
   ServiceDepartment,
@@ -59,13 +48,7 @@ import {
   RegisteredFamilyUser,
   BackdoorOrderRecord,
 } from './AuthProfileModal';
-import {
-  fetchLiveSupermarketPricing,
-  DEFAULT_SUPERMARKET_APIS,
-  ExternalSupermarketApiConfig,
-  PriceSyncStrategy,
-  SupermarketSyncReport,
-} from '../services/supermarketPriceSyncService';
+import { supabase } from '../lib/supabase';
 import { useLocalization } from '../i18n/LocalizationContext';
 import { AdminPricingSection } from './AdminPricingSection';
 import { AdminProductsSection } from './AdminProductsSection';
@@ -109,34 +92,6 @@ export interface SiteContentConfig {
   heroSubtitleEn: string;
 }
 
-// Recharts Datasets for Management Sales Analytics
-const ORDER_TRENDS_DATA = [
-  { periodFa: 'هفته ۱', periodEn: 'Wk 1', orders: 28, serviceRevenueUsd: 820, passThroughGoodsUsd: 1340 },
-  { periodFa: 'هفته ۲', periodEn: 'Wk 2', orders: 39, serviceRevenueUsd: 1150, passThroughGoodsUsd: 1890 },
-  { periodFa: 'هفته ۳', periodEn: 'Wk 3', orders: 52, serviceRevenueUsd: 1580, passThroughGoodsUsd: 2460 },
-  { periodFa: 'هفته ۴', periodEn: 'Wk 4', orders: 68, serviceRevenueUsd: 2120, passThroughGoodsUsd: 3190 },
-  { periodFa: 'هفته ۵', periodEn: 'Wk 5', orders: 84, serviceRevenueUsd: 2690, passThroughGoodsUsd: 3980 },
-  { periodFa: 'هفته ۶ (جاری)', periodEn: 'Wk 6', orders: 106, serviceRevenueUsd: 3420, passThroughGoodsUsd: 4950 },
-];
-
-const HIGH_DEMAND_CATEGORIES_DATA = [
-  { categoryFa: 'آسا خوراک (غذای کم‌نمک)', categoryEn: 'Asa Khoraak Meals', ordersCount: 142, sharePct: 31 },
-  { categoryFa: 'میوه و سبزی دست‌چین', categoryEn: 'Fresh Orchard Produce', ordersCount: 118, sharePct: 26 },
-  { categoryFa: 'نان سنگک و لبنیات سنتی', categoryEn: 'Sangak & Dairy', ordersCount: 96, sharePct: 21 },
-  { categoryFa: 'آسا سلامت (همراهی مطب)', categoryEn: 'Asa Salamat Accompaniment', ordersCount: 64, sharePct: 14 },
-  { categoryFa: 'زعفران، برنج و روغن سالم', categoryEn: 'Persian Pantry', ordersCount: 38, sharePct: 8 },
-];
-
-const PEAK_SERVICE_HOURS_DATA = [
-  { hour: '08:00', activeDispatches: 14, labelFa: '۸ صبح (نان سنگک و صبحانه)' },
-  { hour: '10:00', activeDispatches: 38, labelFa: '۱۰ صبح (اوج خرید منزل و کلینیک)' },
-  { hour: '12:00', activeDispatches: 44, labelFa: '۱۲ ظهر (تحویل ناهار آسا خوراک)' },
-  { hour: '14:00', activeDispatches: 29, labelFa: '۱۴ ظهر (چیدمان یخچال و امور روزمره)' },
-  { hour: '16:00', activeDispatches: 36, labelFa: '۱۶ عصر (نوبت پزشک متخصص بعدازظهر)' },
-  { hour: '18:00', activeDispatches: 25, labelFa: '۱۸ عصر (تحویل شام سبک و میوه)' },
-  { hour: '20:00', activeDispatches: 12, labelFa: '۲۰ شب (ارسال گزارش‌های خانواده)' },
-];
-
 interface AdminDashboardModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -155,13 +110,6 @@ interface AdminDashboardModalProps {
   onUpdateRegisteredUser?: (updated: RegisteredFamilyUser) => void;
   backdoorOrders?: BackdoorOrderRecord[];
   onUpdateBackdoorOrder?: (updated: BackdoorOrderRecord) => void;
-  latestSyncReport?: SupermarketSyncReport | null;
-  onTriggerLivePriceSync?: (
-    apis: ExternalSupermarketApiConfig[],
-    strategy: PriceSyncStrategy
-  ) => Promise<void>;
-  autoPriceSyncEnabled?: boolean;
-  onToggleAutoPriceSync?: (enabled: boolean) => void;
 }
 
 type AdminTab =
@@ -172,7 +120,6 @@ type AdminTab =
   | 'reports-qa'
   | 'companions'
   | 'users'
-  | 'market-sync'
   | 'services'
   | 'pricing'
   | 'content'
@@ -181,6 +128,120 @@ type AdminTab =
   | 'products'
   | 'gateways'
   | 'pages';
+
+/**
+ * Admin → Operations overview. Real counts only, read live from
+ * Supabase (orders, leads, concierge messages, reports). The old
+ * analytics tab showed invented revenue/growth figures — removed
+ * 2026-12-14 at Ashkan's review; nothing here is estimated.
+ */
+const AdminOverviewSection: React.FC<{ lang: Language }> = ({ lang }) => {
+  const isFa = lang === 'fa';
+  const [counts, setCounts] = useState<Record<string, number | null>>({});
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const tables: [string, string][] = [
+        ['newRequests', 'orders'],
+        ['leads', 'leads'],
+        ['unreadMessages', 'concierge_messages'],
+        ['reportsAwaitingQa', 'reports'],
+      ];
+      const out: Record<string, number | null> = {};
+      for (const [key, table] of tables) {
+        let q = supabase.from(table).select('id', { count: 'exact', head: true });
+        if (key === 'newRequests') q = q.eq('status', 'request');
+        if (key === 'unreadMessages') q = q.eq('status', 'unread');
+        if (key === 'reportsAwaitingQa') q = q.eq('status', 'submitted');
+        const { count, error } = await q;
+        out[key] = error ? null : count ?? 0;
+        if (error) setFailed(true);
+      }
+      if (!cancelled) setCounts(out);
+    })();
+    return () => { cancelled = true; };
+  }, []);
+  const cards: [string, string, string][] = [
+    ['newRequests', 'درخواست‌های جدید در انتظار بررسی', 'New requests awaiting review'],
+    ['leads', 'سرنخ‌های CRM', 'CRM leads'],
+    ['unreadMessages', 'پیام‌های خوانده‌نشده میز هماهنگی', 'Unread concierge messages'],
+    ['reportsAwaitingQa', 'گزارش‌های در انتظار بررسی کیفیت', 'Reports awaiting QA'],
+  ];
+  return (
+    <div className="space-y-4">
+      <p className="text-xs text-[var(--asa-muted)]">
+        {isFa
+          ? 'عددهای واقعی و زنده از پایگاه داده؛ هیچ برآورد یا عدد ساختگی در این بخش نیست. جزئیات هر مورد در زبانه خودش است.'
+          : 'Real, live counts from the database — no estimates or invented figures. Details live in each tab.'}
+      </p>
+      {failed && (
+        <p className="text-xs text-[#C85A5A]">
+          {isFa ? 'خواندن برخی شمارش‌ها ناموفق بود؛ دسترسی مدیر را بررسی کنید.' : 'Some counts could not be read; check admin access.'}
+        </p>
+      )}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {cards.map(([key, fa, en]) => (
+          <div key={key} className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-4">
+            <span className="text-xs text-[var(--asa-muted)] block mb-1">{isFa ? fa : en}</span>
+            <span className="font-mono text-2xl text-[var(--asa-gold)] font-bold block">
+              {counts[key] === undefined ? '…' : counts[key] === null ? '—' : counts[key]}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Admin → Customer profiles. Real rows from public.profiles
+ * (staff-read RLS). Read-only here; role changes are deliberately
+ * not offered in the UI — they are done in the Supabase dashboard.
+ */
+const AdminUsersSection: React.FC<{ lang: Language }> = ({ lang }) => {
+  const isFa = lang === 'fa';
+  const [rows, setRows] = useState<Record<string, string | null>[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id, role, full_name, email, whatsapp, country_of_residence, created_at')
+        .order('created_at', { ascending: false });
+      if (cancelled) return;
+      if (error) setFailed(true);
+      else setRows(data ?? []);
+    })();
+    return () => { cancelled = true; };
+  }, []);
+  if (failed)
+    return <p className="text-xs text-[#C85A5A]">{isFa ? 'خواندن پروفایل‌ها ناموفق بود.' : 'Could not read profiles.'}</p>;
+  if (rows === null)
+    return <p className="text-xs text-[var(--asa-muted)]">{isFa ? 'در حال بارگذاری…' : 'Loading…'}</p>;
+  if (rows.length === 0)
+    return (
+      <p className="text-xs text-[var(--asa-muted)]">
+        {isFa
+          ? 'هنوز هیچ حساب کاربری ثبت نشده است. اولین حساب، حساب مدیر است که با ثبت‌نام و تعیین نقش مدیر در داشبورد Supabase ساخته می‌شود.'
+          : 'No user accounts yet. The first account is the admin account, created by signing up and setting the admin role in the Supabase dashboard.'}
+      </p>
+    );
+  return (
+    <div className="space-y-3">
+      {rows.map((u) => (
+        <div key={u.id ?? ''} className="bg-[var(--asa-surface)] border border-white/15 p-4 text-xs flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="font-serif text-base text-[var(--asa-ink)] font-semibold block">{u.full_name || '—'}</span>
+            <span className="font-mono text-[var(--asa-gold)]">{u.email || ''} · {u.whatsapp || ''} · {u.country_of_residence || ''}</span>
+          </div>
+          <span className="px-3 py-1 bg-[var(--asa-gold)]/20 border border-[var(--asa-gold)] text-[var(--asa-gold)] font-semibold">{u.role}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   isOpen,
@@ -199,10 +260,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   onUpdateRegisteredUser,
   backdoorOrders = [],
   onUpdateBackdoorOrder,
-  latestSyncReport,
-  onTriggerLivePriceSync,
-  autoPriceSyncEnabled = true,
-  onToggleAutoPriceSync,
 }) => {
   const {
     t,
@@ -212,7 +269,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     exportActiveLocaleJson,
   } = useLocalization();
   const isFa = lang === 'fa';
-  const [activeTab, setActiveTab] = useState<AdminTab>('analytics');
+  const [activeTab, setActiveTab] = useState<AdminTab>('live-ops');
   const [savedToast, setSavedToast] = useState<string | null>(null);
   const [i18nSearchQuery, setI18nSearchQuery] = useState<string>('');
 
@@ -231,48 +288,9 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   const [newProdPrice, setNewProdPrice] = useState('12');
   const [newProdUnitFa, setNewProdUnitFa] = useState('بسته ۱ کیلوگرمی');
 
-  // External Online Supermarket Auto-Sync state
-  const [apis, setApis] = useState<ExternalSupermarketApiConfig[]>(
-    DEFAULT_SUPERMARKET_APIS
-  );
-  const [syncStrategy, setSyncStrategy] =
-    useState<PriceSyncStrategy>('lowest-receipt');
-  const [isSyncingPrices, setIsSyncingPrices] = useState(false);
-  const [localSyncReport, setLocalSyncReport] =
-    useState<SupermarketSyncReport | null>(latestSyncReport || null);
-
-  useEffect(() => {
-    if (latestSyncReport) {
-      setLocalSyncReport(latestSyncReport);
-    }
-  }, [latestSyncReport]);
-
   const triggerSavedToast = (msgFa: string, msgEn: string) => {
     setSavedToast(isFa ? msgFa : msgEn);
     setTimeout(() => setSavedToast(null), 2600);
-  };
-
-  const handleRunSupermarketPriceSync = async () => {
-    setIsSyncingPrices(true);
-    try {
-      if (onTriggerLivePriceSync) {
-        await onTriggerLivePriceSync(apis, syncStrategy);
-      } else {
-        const report = await fetchLiveSupermarketPricing(
-          products,
-          apis,
-          syncStrategy
-        );
-        onUpdateProducts(report.updatedProducts);
-        setLocalSyncReport(report);
-      }
-      triggerSavedToast(
-        'قیمت‌های کاتالوگ به‌صورت زنده از API سوپرمارکت‌های آنلاین بروزرسانی شد!',
-        'productsCatalog automatically updated from live supermarket APIs!'
-      );
-    } finally {
-      setIsSyncingPrices(false);
-    }
   };
 
   const handleAddService = (e: React.FormEvent) => {
@@ -438,11 +456,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       icon: <Users className="w-4 h-4" />,
     },
     {
-      id: 'market-sync',
-      label: t('admin.tabs.liveSupermarketSync'),
-      icon: <Link2 className="w-4 h-4" />,
-    },
-    {
       id: 'services',
       label: t('admin.tabs.services', { count: services.length }),
       icon: <Layers className="w-4 h-4" />,
@@ -600,239 +613,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             {/* Scrollable Tab Content */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
               {/* TAB 1: RECHARTS SALES ANALYTICS */}
-              {activeTab === 'analytics' && (
-                <div className="space-y-6">
-                  {/* Top KPI Summary Cards */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 p-4">
-                      <span className="text-xs text-[var(--asa-muted)] block mb-1">
-                        {isFa ? 'درآمد خالص کارمزد خدمات آسا (۶ هفته)' : 'Net Asa Service Fee Revenue (6 Wks)'}
-                      </span>
-                      <span className="font-mono text-2xl text-[var(--asa-gold)] font-bold block">
-                        $11,780
-                      </span>
-                      <span className="text-[11px] text-[var(--asa-green-mid)] mt-1 block">
-                        {isFa ? '+۲۸٪ رشد هفتگی مستمر' : '+28% WoW Growth'}
-                      </span>
-                    </div>
+              {activeTab === 'analytics' && <AdminOverviewSection lang={lang} />}
 
-                    <div className="bg-[var(--asa-surface)] border border-white/10 p-4">
-                      <span className="text-xs text-[var(--asa-muted)] block mb-1">
-                        {isFa ? 'گردش مالی کالای سوپرمارکتی (۰٪ سود)' : 'Pass-Through Store Goods Volume'}
-                      </span>
-                      <span className="font-mono text-2xl text-[var(--asa-ink)] font-bold block">
-                        $17,810
-                      </span>
-                      <span className="text-[11px] text-[var(--asa-gold)] mt-1 block">
-                        {isFa ? '۱۰۰٪ منطبق با فاکتور رسمی فروشگاه' : '100% Store-Receipt Reconciled'}
-                      </span>
-                    </div>
-
-                    <div className="bg-[var(--asa-surface)] border border-white/10 p-4">
-                      <span className="text-xs text-[var(--asa-muted)] block mb-1">
-                        {isFa ? 'پرتقاضاترین دسته ماه' : 'Top Performing Category'}
-                      </span>
-                      <span className="font-serif text-lg text-[var(--asa-ink)] font-semibold block">
-                        {isFa ? 'آسا خوراک (غذای کم‌نمک)' : 'Asa Khoraak Prepared Meals'}
-                      </span>
-                      <span className="text-[11px] text-[var(--asa-green-mid)] mt-1 block">
-                        {isFa ? '۳۱٪ از کل سفارش‌های خانواده‌ها' : '31% of total family orders'}
-                      </span>
-                    </div>
-
-                    <div className="bg-[var(--asa-surface)] border border-white/10 p-4">
-                      <span className="text-xs text-[var(--asa-muted)] block mb-1">
-                        {isFa ? 'ساعت اوج عملیات تهران' : 'Peak Tehran Dispatch Window'}
-                      </span>
-                      <span className="font-mono text-xl text-[var(--asa-gold)] font-bold block">
-                        10:00 – 12:30 IRST
-                      </span>
-                      <span className="text-[11px] text-[var(--asa-muted)] mt-1 block">
-                        {isFa ? 'خرید صبحگاهی، سنگک داغ و نوبت کلینیک' : 'Morning produce, Sangak & clinic visits'}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Chart 1: Order & Revenue Trends AreaChart */}
-                  <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/40 p-5 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
-                      <div>
-                        <span className="text-xs uppercase tracking-[0.15em] text-[var(--asa-gold)] font-semibold block">
-                          {isFa
-                            ? 'نمودار ۱: روند رشد سفارش‌ها و تفکیک کارمزد آسا از هزینه کالا (Recharts AreaChart)'
-                            : 'Chart 1: Weekly Order Growth & Service Fee vs. Pass-Through Goods ($ USD)'}
-                        </span>
-                        <h3 className="font-serif text-xl text-[var(--asa-ink)]">
-                          {isFa
-                            ? 'روند ۶ هفته‌ای درآمد خدمات آسا در مقایسه با حجم خرید فاکتور رسمی'
-                            : '6-Week Revenue & Pass-Through Grocery Volume Trend'}
-                        </h3>
-                      </div>
-                      <div className="flex items-center gap-4 text-xs">
-                        <span className="flex items-center gap-1.5 text-[var(--asa-gold)]">
-                          <span className="w-3 h-3 bg-[var(--asa-gold)] inline-block" />
-                          {isFa ? 'کارمزد خدمات آسا ($)' : 'Asa Service Fee ($)'}
-                        </span>
-                        <span className="flex items-center gap-1.5 text-[var(--asa-green-mid)]">
-                          <span className="w-3 h-3 bg-[var(--asa-green-mid)] inline-block" />
-                          {isFa ? 'کالای فاکتور فروشگاه ($)' : 'Pass-Through Goods ($)'}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="h-64 w-full" dir="ltr">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={ORDER_TRENDS_DATA} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-                          <defs>
-                            <linearGradient id="asaGoldGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="var(--asa-gold)" stopOpacity={0.65} />
-                              <stop offset="95%" stopColor="var(--asa-gold)" stopOpacity={0.05} />
-                            </linearGradient>
-                            <linearGradient id="asaEmeraldGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="var(--asa-green-mid)" stopOpacity={0.55} />
-                              <stop offset="95%" stopColor="var(--asa-green-mid)" stopOpacity={0.05} />
-                            </linearGradient>
-                          </defs>
-                          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-                          <XAxis
-                            dataKey={isFa ? 'periodFa' : 'periodEn'}
-                            stroke="var(--asa-muted)"
-                            fontSize={11}
-                          />
-                          <YAxis stroke="var(--asa-muted)" fontSize={11} />
-                          <Tooltip
-                            contentStyle={{
-                              backgroundColor: 'var(--asa-bg)',
-                              borderColor: 'var(--asa-gold)',
-                              color: 'var(--asa-ink)',
-                              fontSize: '12px',
-                            }}
-                          />
-                          <Area
-                            type="monotone"
-                            dataKey="passThroughGoodsUsd"
-                            name={isFa ? 'کالای فاکتور رسمی ($)' : 'Pass-Through Goods ($)'}
-                            stroke="var(--asa-green-mid)"
-                            fillOpacity={1}
-                            fill="url(#asaEmeraldGrad)"
-                            strokeWidth={2}
-                          />
-                          <Area
-                            type="monotone"
-                            dataKey="serviceRevenueUsd"
-                            name={isFa ? 'کارمزد خدمات آسا ($)' : 'Asa Service Fee ($)'}
-                            stroke="var(--asa-gold)"
-                            fillOpacity={1}
-                            fill="url(#asaGoldGrad)"
-                            strokeWidth={2.5}
-                          />
-                        </AreaChart>
-                      </ResponsiveContainer>
-                    </div>
-                  </div>
-
-                  {/* Charts 2 & 3 Side-by-Side: High-Demand Categories & Peak Service Hours */}
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {/* Chart 2: High-Demand Categories */}
-                    <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-4">
-                      <div>
-                        <span className="text-xs uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold block">
-                          {isFa
-                            ? 'نمودار ۲: دسته‌های پرتقاضای سوپرمارکت و خدمات'
-                            : 'Chart 2: High-Demand Product & Service Categories'}
-                        </span>
-                        <h4 className="font-serif text-lg text-[var(--asa-ink)]">
-                          {isFa
-                            ? 'تعداد سفارش به تفکیک دسته‌بندی تخصصی'
-                            : 'Order Volume by Category'}
-                        </h4>
-                      </div>
-
-                      <div className="h-60 w-full" dir="ltr">
-                        <ResponsiveContainer width="100%" height="100%">
-                          <BarChart
-                            data={HIGH_DEMAND_CATEGORIES_DATA}
-                            layout="vertical"
-                            margin={{ top: 5, right: 20, left: 25, bottom: 5 }}
-                          >
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-                            <XAxis type="number" stroke="var(--asa-muted)" fontSize={11} />
-                            <YAxis
-                              dataKey={isFa ? 'categoryFa' : 'categoryEn'}
-                              type="category"
-                              stroke="var(--asa-ink)"
-                              fontSize={11}
-                              width={125}
-                            />
-                            <Tooltip
-                              contentStyle={{
-                                backgroundColor: 'var(--asa-bg)',
-                                borderColor: 'var(--asa-gold)',
-                                color: 'var(--asa-ink)',
-                                fontSize: '12px',
-                              }}
-                            />
-                            <Bar
-                              dataKey="ordersCount"
-                              name={isFa ? 'تعداد سفارش' : 'Orders'}
-                              fill="var(--asa-gold)"
-                              radius={[0, 3, 3, 0]}
-                            />
-                          </BarChart>
-                        </ResponsiveContainer>
-                      </div>
-                    </div>
-
-                    {/* Chart 3: Peak Service Hours in Tehran */}
-                    <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-4">
-                      <div>
-                        <span className="text-xs uppercase tracking-[0.14em] text-[var(--asa-gold)] font-semibold flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>
-                            {isFa
-                              ? 'نمودار ۳: ساعات اوج اعزام همراهان در تهران (IRST)'
-                              : 'Chart 3: Peak Service Hours in Tehran (IRST)'}
-                          </span>
-                        </span>
-                        <h4 className="font-serif text-lg text-[var(--asa-ink)]">
-                          {isFa
-                            ? 'توزیع ساعتی عملیات برای برنامه‌ریزی شیفت همراهان'
-                            : 'Hourly Dispatch Load for Steward Shift Planning'}
-                        </h4>
-                      </div>
-
-                      <div className="h-60 w-full" dir="ltr">
-                        <ResponsiveContainer width="100%" height="100%">
-                          <BarChart
-                            data={PEAK_SERVICE_HOURS_DATA}
-                            margin={{ top: 5, right: 15, left: 0, bottom: 5 }}
-                          >
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-                            <XAxis dataKey="hour" stroke="var(--asa-muted)" fontSize={11} />
-                            <YAxis stroke="var(--asa-muted)" fontSize={11} />
-                            <Tooltip
-                              contentStyle={{
-                                backgroundColor: 'var(--asa-bg)',
-                                borderColor: 'var(--asa-green-mid)',
-                                color: 'var(--asa-ink)',
-                                fontSize: '12px',
-                              }}
-                            />
-                            <Bar
-                              dataKey="activeDispatches"
-                              name={isFa ? 'اعزام فعال در این ساعت' : 'Active Dispatches'}
-                              fill="var(--asa-green-mid)"
-                              radius={[3, 3, 0, 0]}
-                            />
-                          </BarChart>
-                        </ResponsiveContainer>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 2: LIVE ORDERS BOARD, REVIEWS & CONCIERGE INBOX */}
               {activeTab === 'live-ops' && (
                 <div className="space-y-6">
                   {/* Live orders board (Phase A — Supabase public.orders) */}
@@ -857,302 +639,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               )}
 
               {/* TAB 3: CUSTOMER PROFILES & PARENT CARE DOSSIERS MANAGEMENT */}
-              {activeTab === 'users' && (
-                <div className="space-y-5">
-                  <div className="bg-[var(--asa-surface)] border border-[var(--asa-gold)]/40 p-4 text-xs text-[var(--asa-muted)]">
-                    {isFa
-                      ? 'تمامی حساب‌های کاربری ثبت‌نام‌شده به همراه «پرونده اختصاصی والدین در تهران» (نشانی، فروشگاه‌های محبوب، محدودیت نمک/قند و پزشکان) در این بخش قابل بررسی، تایید و ویرایش توسط مدیر هستند.'
-                      : 'All registered family members and their Parents’ Tehran Care Profiles (addresses, grocers, dietary restrictions, doctors) can be audited and updated here.'}
-                  </div>
+              {activeTab === 'users' && <AdminUsersSection lang={lang} />}
 
-                  <div className="space-y-4">
-                    {registeredUsers.map((usr) => (
-                      <div
-                        key={usr.id}
-                        className="bg-[var(--asa-surface)] border border-white/15 p-5 space-y-4 text-xs"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-                          <div>
-                            <h4 className="font-serif text-lg text-[var(--asa-ink)] font-semibold">
-                              {usr.fullName}
-                            </h4>
-                            <span className="font-mono text-[var(--asa-gold)]">
-                              {usr.email} · {usr.phoneOrWhatsapp} · {usr.countryOfResidence}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-2">
-
-                            <button
-                              type="button"
-                              onClick={() => {
-                                if (!onUpdateRegisteredUser) return;
-                                onUpdateRegisteredUser({
-                                  ...usr,
-                                  verifiedStatus:
-                                    usr.verifiedStatus === 'verified'
-                                      ? 'pending_review'
-                                      : 'verified',
-                                });
-                              }}
-                              className={`px-3 py-1.5 border font-semibold cursor-pointer ${
-                                usr.verifiedStatus === 'verified'
-                                  ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-green-bright)]'
-                                  : 'bg-[#C85A5A]/20 border-[#C85A5A] text-[var(--asa-ink)]'
-                              }`}
-                            >
-                              {usr.verifiedStatus === 'verified'
-                                ? isFa
-                                  ? '✓ هویت و رضایت والدین تاییدشده'
-                                  : '✓ Verified Profile'
-                                : isFa
-                                ? 'در انتظار تایید تلفنی'
-                                : 'Pending Verification'}
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 bg-[var(--asa-bg)] p-3.5 border border-white/10">
-                          <div>
-                            <span className="text-[var(--asa-muted)] block mb-0.5">
-                              {isFa ? 'والدین و نشانی تهران:' : 'Parents & Tehran Address:'}
-                            </span>
-                            <p className="text-[var(--asa-ink)] font-medium">
-                              {usr.parentProfile.parentNames}
-                            </p>
-                            <p className="text-[var(--asa-muted)] mt-0.5">
-                              {usr.parentProfile.residenceAddress}
-                            </p>
-                          </div>
-                          <div>
-                            <span className="text-[var(--asa-muted)] block mb-0.5">
-                              {isFa ? 'رژیم غذایی و فروشگاه‌های محبوب:' : 'Diet & Preferred Grocers:'}
-                            </span>
-                            <p className="text-[var(--asa-gold)]">
-                              {usr.parentProfile.dietarySodiumSugarLimits.join(' · ')}
-                            </p>
-                            <p className="text-[var(--asa-ink)]/90 mt-0.5">
-                              {usr.parentProfile.preferredLocalGrocers}
-                            </p>
-                          </div>
-                          <div>
-                            <span className="text-[var(--asa-muted)] block mb-0.5">
-                              {isFa ? 'پزشکان و یادداشت مدیریت:' : 'Doctors & Admin Notes:'}
-                            </span>
-                            <p className="text-[var(--asa-ink)]/90">
-                              {usr.parentProfile.preferredDoctorsAndClinics}
-                            </p>
-                            <p className="text-[var(--asa-green-bright)] mt-0.5">{usr.adminNotes}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 4: LIVE EXTERNAL SUPERMARKET API PRICE SYNC SERVICE */}
-              {activeTab === 'market-sync' && (
-                <div className="space-y-6">
-                  <div className="bg-gradient-to-r from-[var(--asa-surface-2)] to-[var(--asa-surface-2)] border-2 border-[var(--asa-gold)] p-5 sm:p-6 space-y-4">
-                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                      <div>
-                        <span className="text-xs uppercase tracking-[0.16em] text-[var(--asa-gold)] font-semibold block mb-1">
-                          {isFa
-                            ? 'سرویس استعلام زنده قیمت از API سوپرمارکت‌های آنلاین تهران (supermarketPriceSyncService.ts)'
-                            : 'Live External Supermarket Pricing Service (supermarketPriceSyncService.ts)'}
-                        </span>
-                        <h3 className="font-serif text-xl sm:text-2xl text-[var(--asa-ink)]">
-                          {isFa
-                            ? 'بروزرسانی خودکار `productsCatalog` از اسنپ‌مارکت، دیجی‌کالا جت، هایپراستار و شهروند'
-                            : 'Automatically Update `productsCatalog` from Live Supermarket APIs'}
-                        </h3>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-3">
-                        {onToggleAutoPriceSync && (
-                          <label className="px-3.5 py-2.5 bg-[var(--asa-bg)] border border-[var(--asa-green-mid)] text-xs text-[var(--asa-ink)] flex items-center gap-2 cursor-pointer">
-                            <input
-                              type="checkbox"
-                              checked={autoPriceSyncEnabled}
-                              onChange={(e) => onToggleAutoPriceSync(e.target.checked)}
-                              className="accent-[var(--asa-gold)]"
-                            />
-                            <span>
-                              {isFa
-                                ? 'همگام‌سازی خودکار پس‌زمینه (Auto-Sync)'
-                                : 'Background Auto-Sync Active'}
-                            </span>
-                          </label>
-                        )}
-
-                        <button
-                          type="button"
-                          onClick={handleRunSupermarketPriceSync}
-                          disabled={isSyncingPrices}
-                          className="px-5 py-3 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.14em] font-bold flex items-center gap-2 cursor-pointer shrink-0 shadow-[0_0_25px_rgba(200,169,106,0.35)]"
-                        >
-                          <RefreshCw
-                            className={`w-4 h-4 ${isSyncingPrices ? 'animate-spin' : ''}`}
-                          />
-                          <span>
-                            {isSyncingPrices
-                              ? isFa
-                                ? 'در حال دریافت قیمت از API...'
-                                : 'Fetching Live API Quotes...'
-                              : isFa
-                              ? 'استعلام و بروزرسانی آنی قیمت‌ها'
-                              : 'Fetch & Update Catalog Prices Now'}
-                          </span>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Strategy Selector */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setSyncStrategy('lowest-receipt')}
-                        className={`p-3 text-xs border text-start cursor-pointer ${
-                          syncStrategy === 'lowest-receipt'
-                            ? 'bg-[var(--asa-gold)]/20 border-[var(--asa-gold)] text-[var(--asa-ink)] font-semibold'
-                            : 'bg-[var(--asa-bg)] border-white/10 text-[var(--asa-muted)]'
-                        }`}
-                      >
-                        {isFa
-                          ? '۱. انتخاب خودکار کمترین قیمت فاکتور بین ۴ سوپرمارکت'
-                          : '1. Lowest Receipt Price Across Connected Supermarkets'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSyncStrategy('primary-store')}
-                        className={`p-3 text-xs border text-start cursor-pointer ${
-                          syncStrategy === 'primary-store'
-                            ? 'bg-[var(--asa-gold)]/20 border-[var(--asa-gold)] text-[var(--asa-ink)] font-semibold'
-                            : 'bg-[var(--asa-bg)] border-white/10 text-[var(--asa-muted)]'
-                        }`}
-                      >
-                        {isFa
-                          ? '۲. اولویت با فروشگاه منتخب محله والدین'
-                          : '2. Primary Neighborhood Supermarket Priority'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSyncStrategy('average-market')}
-                        className={`p-3 text-xs border text-start cursor-pointer ${
-                          syncStrategy === 'average-market'
-                            ? 'bg-[var(--asa-gold)]/20 border-[var(--asa-gold)] text-[var(--asa-ink)] font-semibold'
-                            : 'bg-[var(--asa-bg)] border-white/10 text-[var(--asa-muted)]'
-                        }`}
-                      >
-                        {isFa
-                          ? '۳. میانگین موزون قیمت روز بازار تهران'
-                          : '3. Weighted Average Tehran Market Price'}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Connected APIs Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    {apis.map((api) => (
-                      <div
-                        key={api.id}
-                        className={`bg-[var(--asa-surface)] border p-4 space-y-2 ${
-                          api.enabled ? 'border-[var(--asa-gold)]/55' : 'border-white/10 opacity-60'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono text-[var(--asa-green-mid)]">
-                            {api.syncMethod}
-                          </span>
-                          <input
-                            type="checkbox"
-                            checked={api.enabled}
-                            onChange={(e) =>
-                              setApis((prev) =>
-                                prev.map((a) =>
-                                  a.id === api.id
-                                    ? { ...a, enabled: e.target.checked }
-                                    : a
-                                )
-                              )
-                            }
-                            className="accent-[var(--asa-gold)] cursor-pointer"
-                          />
-                        </div>
-                        <h4 className="font-serif text-sm text-[var(--asa-ink)] font-semibold">
-                          {isFa ? api.nameFa : api.nameEn}
-                        </h4>
-                        <p className="font-mono text-[10px] text-[var(--asa-gold)] truncate">
-                          {api.apiEndpoint}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Live Multi-Store Price Comparison Table */}
-                  {localSyncReport && (
-                    <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="font-serif text-lg text-[var(--asa-gold)]">
-                          {isFa
-                            ? `جدول مقایسه زنده قیمت‌های دریافت‌شده (${localSyncReport.syncId} · ${localSyncReport.timestampFa})`
-                            : `Live Multi-Supermarket SKU Quote Comparison (${localSyncReport.syncId})`}
-                        </h4>
-                        <span className="text-xs text-[var(--asa-green-mid)] font-mono">
-                          {isFa
-                            ? `${localSyncReport.totalSkusUpdated} کالا در productsCatalog بروزرسانی شد`
-                            : `${localSyncReport.totalSkusUpdated} SKUs updated in productsCatalog`}
-                        </span>
-                      </div>
-
-                      <div className="overflow-x-auto">
-                        <table className="w-full text-xs border-collapse">
-                          <thead>
-                            <tr className="bg-[var(--asa-bg)] text-[var(--asa-gold)] border-b border-white/15">
-                              <th className="p-2.5 text-start">
-                                {isFa ? 'نام کالای سوپرمارکتی' : 'Product'}
-                              </th>
-                              <th className="p-2.5 text-start">
-                                {isFa ? 'قیمت قبلی' : 'Prev Price'}
-                              </th>
-                              <th className="p-2.5 text-start">
-                                {isFa ? 'قیمت جدید کاتالوگ' : 'Synced Price'}
-                              </th>
-                              <th className="p-2.5 text-start">
-                                {isFa ? 'فروشگاه مرجع منتخب' : 'Winning Store Feed'}
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {localSyncReport.itemQuotes.slice(0, 8).map((q) => (
-                              <tr
-                                key={q.productId}
-                                className="border-b border-white/5 hover:bg-white/[0.02]"
-                              >
-                                <td className="p-2.5 text-[var(--asa-ink)]">
-                                  {isFa ? q.productNameFa : q.productNameEn}
-                                </td>
-                                <td className="p-2.5 font-mono text-[var(--asa-muted)]">
-                                  ${q.previousPriceUsd}
-                                </td>
-                                <td className="p-2.5 font-mono text-[var(--asa-gold)] font-bold">
-                                  ${q.syncedPriceUsd}
-                                </td>
-                                <td className="p-2.5 text-[var(--asa-green-bright)]">
-                                  {isFa ? q.winningStoreFa : q.winningStoreEn}
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* TAB 5: MANAGE SERVICES */}
               {activeTab === 'services' && (
                 <div className="space-y-6">
                   <form
