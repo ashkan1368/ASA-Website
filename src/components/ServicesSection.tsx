@@ -203,14 +203,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   return (
     <section
       id="services"
-      className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto"
+      className="relative py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto"
     >
       {/* Section header + ASA positioning (colleague texts) */}
-      <div className="max-w-3xl mb-10">
+      <div className="max-w-3xl mb-6">
         <p className="text-xs uppercase tracking-[0.2em] text-[var(--asa-gold)] mb-2 font-semibold">
           {txt('six.eyebrow', S.eyebrowFa, S.eyebrowEn)}
         </p>
-        <h2 className="font-serif text-3xl sm:text-5xl text-[var(--asa-ink)] leading-tight mb-5">
+        <h2 className="font-serif text-2xl sm:text-4xl text-[var(--asa-ink)] leading-tight mb-3">
           {txt('six.title', S.titleFa, S.titleEn)}
         </h2>
         <p className="text-sm sm:text-base text-[var(--asa-muted)] leading-relaxed">

@@ -92,11 +92,11 @@ function SectionHeader({
   intro?: string;
 }) {
   return (
-    <div className="max-w-3xl mb-10">
+    <div className="max-w-3xl mb-6">
       <p className="text-xs uppercase tracking-[0.2em] text-[var(--asa-gold)] mb-2 font-semibold">
         {eyebrow}
       </p>
-      <h2 className="font-serif text-3xl sm:text-5xl text-[var(--asa-ink)] leading-tight mb-5">
+      <h2 className="font-serif text-2xl sm:text-4xl text-[var(--asa-ink)] leading-tight mb-3">
         {title}
       </h2>
       {intro ? (
@@ -130,12 +130,12 @@ export const WhyAsaSection: React.FC<{ lang: Language }> = ({ lang }) => {
     }));
   return (
     <section id="why" className="bg-[var(--asa-surface-2)]">
-      <div className="py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto">
+      <div className="py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto">
         <SectionHeader
           eyebrow={txt('why.eyebrow', W.eyebrowFa, W.eyebrowEn)}
           title={txt('why.title', W.titleFa, W.titleEn)}
         />
-        <p className="max-w-3xl text-base sm:text-lg text-[var(--asa-ink)] leading-relaxed mb-10">
+        <p className="max-w-3xl text-base sm:text-lg text-[var(--asa-ink)] leading-relaxed mb-6">
           {txt('why.belief', W.beliefFa, W.beliefEn)}
         </p>
         <h3 className="text-sm font-semibold tracking-wide text-[var(--asa-ink)] mb-4">
@@ -229,7 +229,7 @@ export const HowItWorksSection: React.FC<{
     <section
       id="steps"
       ref={stepsRef}
-      className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto"
+      className="relative py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto"
     >
       <SectionHeader
         eyebrow={txt('steps.eyebrow', S.eyebrowFa, S.eyebrowEn)}
@@ -308,7 +308,7 @@ export const ForWhomSection: React.FC<{
     }));
   return (
     <section id="forwhom" className="bg-[var(--asa-surface-2)]">
-      <div className="py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto">
+      <div className="py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto">
         <SectionHeader
           eyebrow={txt('forwhom.eyebrow', F.eyebrowFa, F.eyebrowEn)}
           title={txt('forwhom.title', F.titleFa, F.titleEn)}
@@ -329,7 +329,7 @@ export const ForWhomSection: React.FC<{
                 key={card.id}
                 type="button"
                 onClick={() => onOpenService(slug)}
-                className="text-start bg-[var(--asa-surface)] border border-white/10 hover:border-[var(--asa-gold)]/60 px-5 py-6 transition-colors cursor-pointer"
+                className="text-start bg-[var(--asa-surface)] border border-white/10 hover:border-[var(--asa-gold)]/60 px-5 py-4 transition-colors cursor-pointer"
               >
                 <Icon className="w-5 h-5 text-[var(--asa-gold)] mb-3" />
                 <p className="font-serif text-lg sm:text-xl text-[var(--asa-ink)] leading-snug mb-2">
@@ -380,7 +380,7 @@ export const CoverageCheckerSection: React.FC<{
   return (
     <section
       id="coverage"
-      className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto"
+      className="relative py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto"
     >
       <div className="bg-[var(--asa-surface)] border border-white/10 p-5 sm:p-8">
         <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--asa-gold)] mb-2">
@@ -535,13 +535,12 @@ export const CoverageCheckerSection: React.FC<{
 
 export const FamilyUpdateProofSection: React.FC<{
   lang: Language;
-  onOpenTracker: () => void;
-}> = ({ lang, onOpenTracker }) => {
+}> = ({ lang }) => {
   const { txt } = useTxt(lang);
   const P = PROOF_SECTION_CONTENT;
   return (
     <section id="proof" className="bg-[var(--asa-surface-2)]">
-      <div className="py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto">
+      <div className="py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto">
         <SectionHeader
           eyebrow={txt('proof.eyebrow', P.eyebrowFa, P.eyebrowEn)}
           title={txt('proof.title', P.titleFa, P.titleEn)}
@@ -651,16 +650,6 @@ export const FamilyUpdateProofSection: React.FC<{
                 'Sent via Portal, WhatsApp & Email'
               )}
             </span>
-            <button
-              onClick={onOpenTracker}
-              className="text-[var(--asa-gold)] hover:underline font-medium cursor-pointer"
-            >
-              {txt(
-                'familyUpdate.trackerCta',
-                'مشاهده رهگیری زنده ←',
-                'Open Live Tracker →'
-              )}
-            </button>
           </div>
         </div>
       </div>
@@ -703,7 +692,7 @@ export const TestimonialsSection: React.FC<{ lang: Language }> = ({
   return (
     <section
       id="stories"
-      className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto"
+      className="relative py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto"
     >
       <h3 className="font-serif text-2xl sm:text-3xl text-[var(--asa-ink)] mb-8 flex items-center gap-2.5">
         <Quote className="w-5 h-5 text-[var(--asa-gold)]" />
@@ -763,8 +752,8 @@ export const ContactEndingSection: React.FC<{
   const C = CONTACT_SECTION_CONTENT;
   return (
     <section id="contact" className="bg-[var(--asa-green-deep)]">
-      <div className="py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto text-center">
-        <h2 className="font-serif text-3xl sm:text-5xl text-[#F5F2EB] leading-tight mb-4 max-w-3xl mx-auto">
+      <div className="py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto text-center">
+        <h2 className="font-serif text-2xl sm:text-4xl text-[#F5F2EB] leading-tight mb-4 max-w-3xl mx-auto">
           {txt('contact.title', C.titleFa, C.titleEn)}
         </h2>
         <p className="text-sm sm:text-base text-[#F5F2EB]/75 leading-relaxed mb-8 max-w-2xl mx-auto">

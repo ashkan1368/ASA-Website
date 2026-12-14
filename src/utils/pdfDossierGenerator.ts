@@ -32,7 +32,7 @@ export function downloadOfficialAsaDossier(payload: OfficialDossierPayload): voi
     .map(
       (item, idx) => `
       <tr>
-        <td style="padding: 10px 12px; border-bottom: 1px solid #2A302C; font-family: monospace; color: #C8A96A;">${
+        <td style="padding: 10px 12px; border-bottom: 1px solid #2A302C; font-family: Vazirmatn, sans-serif; color: #C8A96A;">${
           idx + 1
         }</td>
         <td style="padding: 10px 12px; border-bottom: 1px solid #2A302C; color: #F5F2EB;">${
@@ -41,7 +41,7 @@ export function downloadOfficialAsaDossier(payload: OfficialDossierPayload): voi
         <td style="padding: 10px 12px; border-bottom: 1px solid #2A302C; color: #9E988E;">${
           item.qtyOrType
         }</td>
-        <td style="padding: 10px 12px; border-bottom: 1px solid #2A302C; font-family: monospace; color: #C8A96A; text-align: left;">${
+        <td style="padding: 10px 12px; border-bottom: 1px solid #2A302C; font-family: Vazirmatn, sans-serif; color: #C8A96A; text-align: left;">${
           item.priceFormatted
         }</td>
       </tr>`
@@ -53,7 +53,7 @@ export function downloadOfficialAsaDossier(payload: OfficialDossierPayload): voi
 <head>
   <meta charset="UTF-8" />
   <title>ASA Official Receipt & Family Dossier — ${payload.referenceCode}</title>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     @page { size: A4; margin: 14mm; }
     body {
@@ -179,7 +179,7 @@ export function downloadOfficialAsaDossier(payload: OfficialDossierPayload): voi
       </div>
       <div style="text-align: end;">
         <div class="badge">${payload.stageLabel}</div>
-        <div style="font-family: monospace; color: #C8A96A; margin-top: 8px; font-size: 14px;">
+        <div style="font-family: Vazirmatn, sans-serif; color: #C8A96A; margin-top: 8px; font-size: 14px;">
           REF: ${payload.referenceCode}
         </div>
       </div>
@@ -221,15 +221,15 @@ export function downloadOfficialAsaDossier(payload: OfficialDossierPayload): voi
     <div class="summary-box">
       <div class="summary-row">
         <span>${isFa ? 'بهای خالص کالاها (دقیقاً طبق فاکتور رسمی فروشگاه - ۰٪ سود پنهان):' : 'Pass-Through Store Receipt Goods (0% Markup):'}</span>
-        <strong style="font-family: monospace;">${passFmt}</strong>
+        <strong style="font-family: Vazirmatn, sans-serif;">${passFmt}</strong>
       </div>
       <div class="summary-row">
         <span>${isFa ? 'کارمزد خدمات، هماهنگی و اعزام همراه آسا:' : 'Asa Service & Stewardship Coordination Fee:'}</span>
-        <strong style="font-family: monospace; color: #C8A96A;">${feeFmt}</strong>
+        <strong style="font-family: Vazirmatn, sans-serif; color: #C8A96A;">${feeFmt}</strong>
       </div>
       <div class="summary-row summary-total">
         <span>${isFa ? 'مجموع کل تسویه‌شده:' : 'Total Settled Amount:'}</span>
-        <span style="font-family: monospace;">${grandFmt}</span>
+        <span style="font-family: Vazirmatn, sans-serif;">${grandFmt}</span>
       </div>
     </div>
 
@@ -367,7 +367,7 @@ export function renderOfficialStoreReceiptCanvas(
 
   // Brand Title Left / Right
   ctx.fillStyle = '#C8A96A';
-  ctx.font = 'bold 28px Vazirmatn, Georgia, serif';
+  ctx.font = 'bold 28px Vazirmatn, sans-serif';
   ctx.textAlign = isFa ? 'right' : 'left';
   ctx.fillText(
     isFa ? 'آسـا | ASA' : 'ASA FAMILY STEWARDSHIP',
@@ -398,7 +398,7 @@ export function renderOfficialStoreReceiptCanvas(
   // Reference Code Badge on opposite side
   ctx.textAlign = isFa ? 'left' : 'right';
   ctx.fillStyle = '#C8A96A';
-  ctx.font = 'bold 18px monospace';
+  ctx.font = 'bold 18px Vazirmatn, sans-serif';
   ctx.fillText(
     `REF: ${input.referenceCode}`,
     isFa ? slipX + 32 : slipX + slipW - 32,
@@ -519,7 +519,7 @@ export function renderOfficialStoreReceiptCanvas(
       ctx.textAlign = 'center';
       ctx.fillText(item.qtyLabelFa, slipX + 280, rowY + lineHeight / 2);
       ctx.fillStyle = '#151816';
-      ctx.font = 'bold 14px monospace';
+      ctx.font = 'bold 14px Vazirmatn, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(formattedItemPrice, slipX + 44, rowY + lineHeight / 2);
     } else {
@@ -533,7 +533,7 @@ export function renderOfficialStoreReceiptCanvas(
       ctx.textAlign = 'center';
       ctx.fillText(item.qtyLabelEn, slipX + slipW - 240, rowY + lineHeight / 2);
       ctx.fillStyle = '#151816';
-      ctx.font = 'bold 14px monospace';
+      ctx.font = 'bold 14px Vazirmatn, sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(formattedItemPrice, slipX + slipW - 44, rowY + lineHeight / 2);
     }
@@ -583,7 +583,7 @@ export function renderOfficialStoreReceiptCanvas(
     ctx.fillText(label, isFa ? slipX + slipW - 48 : slipX + 48, yPos);
 
     ctx.fillStyle = highlight ? '#C8A96A' : '#F5F2EB';
-    ctx.font = highlight ? 'bold 19px monospace' : 'bold 15px monospace';
+    ctx.font = highlight ? 'bold 19px Vazirmatn, sans-serif' : 'bold 15px Vazirmatn, sans-serif';
     ctx.textAlign = isFa ? 'left' : 'right';
     ctx.fillText(val, isFa ? slipX + 48 : slipX + slipW - 48, yPos);
   };
@@ -655,7 +655,7 @@ export function renderOfficialStoreReceiptCanvas(
     bx += bw + ((i % 2) + 2);
   }
   ctx.fillStyle = '#5F5B52';
-  ctx.font = '12px monospace';
+  ctx.font = '12px Vazirmatn, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText(`${input.referenceCode}-THR-VERIFIED`, barStartX, footerY + 82);
 

@@ -5,7 +5,7 @@
  * not a drawer or a modal. The form follows the colleague's structure
  * exactly (plan §6): requester details, the loved one's details, a
  * multi-select of the six display services, free-text notes, and the
- * «ارسال درخواست به اسا» submit. Copy comes from the CMS
+ * «ارسال درخواست به آسا» submit. Copy comes from the CMS
  * (section «فرم درخواست», keys request.*) with the built-in text in
  * src/data/requestFormContent.ts as fallback.
  *

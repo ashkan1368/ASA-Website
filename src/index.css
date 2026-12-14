@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", "Vazirmatn", Georgia, serif;
-  --font-sans: "Vazirmatn", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", "Vazirmatn", monospace;
+  --font-serif: "Vazirmatn", sans-serif;
+  --font-sans: "Vazirmatn", sans-serif;
+  --font-mono: "Vazirmatn", sans-serif;
   --font-farsi: "Vazirmatn", sans-serif;
 }
 
@@ -70,17 +70,25 @@
   }
 
   body {
+    font-family: "Vazirmatn", sans-serif;
     background-color: var(--asa-bg);
     color: var(--asa-ink);
     overflow-x: hidden;
   }
 
   [dir="rtl"] {
-    font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Vazirmatn", sans-serif;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: "Vazirmatn", sans-serif;
   }
 
   [dir="rtl"] .font-serif {
-    font-family: "Vazirmatn", Georgia, serif;
+    font-family: "Vazirmatn", sans-serif;
     font-weight: 700;
     letter-spacing: -0.01em;
   }

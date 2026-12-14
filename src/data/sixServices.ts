@@ -78,10 +78,10 @@ export const SIX_SECTION_CONTENT = {
   positioningEn:
     'Companionship, attention and human care for your loved ones, on behalf of the families who live far away from them. A trusted companion for families who live far from their loved ones.',
   definitionFa:
-    'اسا، خدمات همراهی و حمایت انسانی از عزیزان شما؛ برای روزهایی که نمی‌توانید کنارشان باشید.',
+    'آسا، خدمات همراهی و حمایت انسانی از عزیزان شما؛ برای روزهایی که نمی‌توانید کنارشان باشید.',
   definitionEn:
     'ASA is companionship and human support for your loved ones — for the days you cannot be by their side.',
-  capabilitiesTitleFa: 'خدماتی که اسا ارائه می‌دهد',
+  capabilitiesTitleFa: 'خدماتی که آسا ارائه می‌دهد',
   capabilitiesTitleEn: 'What ASA Provides',
   capabilitiesFa: [
     'هم‌صحبتی و ملاقات منظم',
@@ -205,7 +205,7 @@ export const SIX_SERVICES_CONTENT = [
     priceBasisEn:
       'Covers coordination and accompaniment for medical visits; doctor, laboratory and transport costs are separate.',
     noteFa:
-      'اسا خدمات درمانی یا پرستاری ارائه نمی‌کند و نقش آن هماهنگی و همراهی است.',
+      'آسا خدمات درمانی یا پرستاری ارائه نمی‌کند و نقش آن هماهنگی و همراهی است.',
     noteEn:
       "ASA does not provide treatment or nursing services; ASA's role is coordination and accompaniment.",
   },

@@ -278,9 +278,9 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
   };
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10">
+    <section className="py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-[var(--asa-gold)] mb-2 font-semibold flex items-center gap-2">
             <Sparkles className="w-4 h-4" />
@@ -292,7 +292,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
               )}
             </span>
           </p>
-          <h2 className="font-serif text-3xl sm:text-5xl text-[var(--asa-ink)] leading-tight">
+          <h2 className="font-serif text-2xl sm:text-4xl text-[var(--asa-ink)] leading-tight">
             {c(
               'packages.title',
               'اشتراک ماهانه، تقویم مناسبت‌ها و',

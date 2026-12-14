@@ -8,14 +8,12 @@ import {
   Sparkles,
   Plus,
   Minus,
-  Activity,
   Mic,
   MicOff,
   Wand2,
   Volume2,
   Check,
   Coins,
-  RotateCcw,
   CreditCard,
   FileText,
   ShieldCheck,
@@ -44,18 +42,6 @@ import {
   tomanToUsdDisplayBase,
 } from '../lib/createOrder';
 import type { LivePackage } from './FamilyPeaceSuite';
-
-export interface LastOrderSnapshot {
-  referenceCode: string;
-  dateLabelFa: string;
-  dateLabelEn: string;
-  serviceIds: string[];
-  productQuantities: Record<string, number>;
-  specialInstructions: string;
-  recipientName: string;
-  residenceAddress: string;
-  personalMessageCard?: string;
-}
 
 export interface OrderDispatchDetails {
   referenceCode: string;
@@ -94,8 +80,6 @@ interface OrderDrawerProps {
   cartProducts: { product: GroceryProduct; quantity: number }[];
   onUpdateProductQuantity: (product: GroceryProduct, delta: number) => void;
   onClearAll: () => void;
-  lastOrder?: LastOrderSnapshot | null;
-  onReorderFromLast?: () => void;
   paymentGateways?: PaymentGatewayConfig[];
   parentProfile?: ParentCareProfile;
   /**
@@ -108,8 +92,6 @@ interface OrderDrawerProps {
   onCreateOrder?: (
     details: OrderDispatchDetails
   ) => Promise<{ referenceCode: string; referenceCodes?: string[] }>;
-  onOrderDispatched?: (details: OrderDispatchDetails) => void;
-  onOpenTracking?: () => void;
   onOpenWaitlistModal?: (districtCode?: string) => void;
 }
 
@@ -161,13 +143,9 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   cartProducts,
   onUpdateProductQuantity,
   onClearAll,
-  lastOrder,
-  onReorderFromLast,
   paymentGateways = [],
   parentProfile,
   onCreateOrder,
-  onOrderDispatched,
-  onOpenTracking,
   onOpenWaitlistModal,
 }) => {
   const { t } = useLocalization();
@@ -200,7 +178,6 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
   const [selectedGatewayId, setSelectedGatewayId] = useState<string>(
     paymentGateways.find((g) => g.enabled)?.id || 'gateway-intl-card'
   );
-  const [reorderFeedback, setReorderFeedback] = useState(false);
   const [orderSubmitted, setOrderSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [referenceCode, setReferenceCode] = useState('');
@@ -304,25 +281,6 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
       stopMicrophoneAnalyzer();
     };
   }, []);
-
-  const handleTriggerReorder = () => {
-    if (onReorderFromLast) {
-      onReorderFromLast();
-    }
-    if (lastOrder) {
-      if (lastOrder.specialInstructions) {
-        setSpecialInstructions(lastOrder.specialInstructions);
-      }
-      if (lastOrder.recipientName) {
-        setRecipientName(lastOrder.recipientName);
-      }
-      if (lastOrder.residenceAddress) {
-        setResidenceAddress(lastOrder.residenceAddress);
-      }
-    }
-    setReorderFeedback(true);
-    setTimeout(() => setReorderFeedback(false), 2400);
-  };
 
   const processSpokenOrderText = (rawText: string) => {
     const text = rawText.trim().toLowerCase();
@@ -631,9 +589,6 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
           : [created.referenceCode];
       setReferenceCode(allRefs.join(' · '));
       setOrderSubmitted(true);
-      if (onOrderDispatched) {
-        onOrderDispatched({ ...details, referenceCode: created.referenceCode });
-      }
     } catch (err) {
       setOrderError(
         err instanceof Error && err.message === SIGN_IN_REQUIRED_ERROR
@@ -685,7 +640,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
     ];
 
     downloadOfficialAsaDossier({
-      referenceCode: referenceCode || 'ASA-849201',
+      referenceCode: referenceCode || '—',
       recipientName: recipientName || (isFa ? 'والدین گرامی' : 'Family Recipient'),
       residenceAddress: fullLocation,
       deliveryWindow,
@@ -747,7 +702,7 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
               isFa ? 'left-0 border-r' : 'right-0 border-l'
             } z-50 h-full w-full max-w-xl bg-[var(--asa-surface-2)] border-[var(--asa-gold)]/35 shadow-2xl flex flex-col justify-between overflow-hidden`}
           >
-            {/* Drawer Header with Brand Motto, Reorder from Last & Currency Switcher */}
+            {/* Drawer Header with Brand Motto & Currency Switcher */}
             <div className="p-4 sm:p-6 border-b border-white/10 bg-[var(--asa-surface)] space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -760,31 +715,6 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  {/* Reorder from Last Button inside Order Drawer */}
-                  {lastOrder && (
-                    <button
-                      type="button"
-                      onClick={handleTriggerReorder}
-                      className={`px-3 py-1.5 text-xs border flex items-center gap-1.5 transition-all cursor-pointer ${
-                        reorderFeedback
-                          ? 'bg-[var(--asa-green-mid)] text-[#FFFFFF] border-[var(--asa-green-mid)]'
-                          : 'bg-[var(--asa-bg)] text-[var(--asa-gold)] border-[var(--asa-gold)]/45 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)]'
-                      }`}
-                    >
-                      {reorderFeedback ? (
-                        <>
-                          <Check className="w-3.5 h-3.5" />
-                          <span>{isFa ? 'سفارش قبلی بازیابی شد' : 'Restored!'}</span>
-                        </>
-                      ) : (
-                        <>
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          <span>{isFa ? 'تکرار آخرین سفارش' : 'Reorder from Last'}</span>
-                        </>
-                      )}
-                    </button>
-                  )}
-
                   <button
                     onClick={onClose}
                     aria-label="Close ledger"
@@ -1023,19 +953,6 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                     </button>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {onOpenTracking && (
-                        <button
-                          onClick={() => {
-                            setOrderSubmitted(false);
-                            onClearAll();
-                            onOpenTracking();
-                          }}
-                          className="w-full py-3 bg-[var(--asa-green-deep)] text-[var(--asa-ink)] border border-[var(--asa-green-mid)] text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                        >
-                          <Activity className="w-4 h-4" />
-                          <span>{isFa ? 'رهگیری زنده سفارش' : 'Live Tracker'}</span>
-                        </button>
-                      )}
                       <button
                         onClick={handleResetAndClose}
                         className="w-full py-3 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
@@ -1053,23 +970,9 @@ export const OrderDrawer: React.FC<OrderDrawerProps> = ({
                   </h4>
                   <p className="text-xs text-[var(--asa-muted)] max-w-xs mx-auto">
                     {isFa
-                      ? 'با میکروفون بالا سفارش خود را بگویید، از صفحه انتخاب کنید، یا آخرین سفارش خود را با یک کلیک تکرار نمایید.'
-                      : 'Speak your order above, select items from the page, or reorder your previous basket in one click.'}
+                      ? 'با میکروفون بالا سفارش خود را بگویید یا از صفحه انتخاب کنید. سفارش‌های قبلی از بخش حساب کاربری قابل تکرارند.'
+                      : 'Speak your order above or select items from the page. Past orders can be reordered from your account.'}
                   </p>
-                  {lastOrder && (
-                    <button
-                      type="button"
-                      onClick={handleTriggerReorder}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>
-                        {isFa
-                          ? `تکرار آخرین سفارش (${lastOrder.referenceCode})`
-                          : `Reorder Last Basket (${lastOrder.referenceCode})`}
-                      </span>
-                    </button>
-                  )}
                 </div>
               ) : (
                 <>

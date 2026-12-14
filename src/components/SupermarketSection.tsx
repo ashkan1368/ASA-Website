@@ -258,7 +258,7 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
       className={
         embedded
           ? 'relative px-4 sm:px-8 py-10'
-          : 'relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10'
+          : 'relative py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10'
       }
     >
       {/* Clean, Scannable Section Header */}

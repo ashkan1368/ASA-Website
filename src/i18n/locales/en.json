@@ -10,8 +10,7 @@
     "headline": "Comfort, Ease & Peace of Mind for Your Family",
     "enterButton": "Click to Enter Asa Website",
     "clickHint": "Click the button above or anywhere on screen to enter",
-    "transitioning": "Transitioning...",
-    "downloadStandalone": "Download Standalone HTML"
+    "transitioning": "Transitioning..."
   },
   "header": {
     "servicesAndMarket": "ASA Services",
@@ -23,15 +22,11 @@
     "adminPanel": "Admin Panel",
     "fieldView": "Companion Field View",
     "welcomeTour": "Start Welcome Tour",
-    "reorderFromLast": "Reorder from Last",
-    "reorderRestored": "Restored!",
-    "liveTrackingPrefix": "Order:",
     "orderDrawerButton": "Asa Order",
     "myAccountPrefix": "Profile",
     "signInOrJoin": "Sign In / Join",
     "livePricesConnected": "Live Prices ({count} Stores)",
     "logoMotion": "Logo Motion",
-    "standaloneHtml": "Standalone HTML",
     "switchLanguageLabel": "فارسی",
     "themeToggleLabel": "Switch light / dark theme",
     "themeLight": "Light theme",
@@ -573,18 +568,12 @@
       "newestFirst": "Newest First",
       "oldestFirst": "Oldest First",
       "itemDetails": "Item & Service Breakdown",
+      "reorder": "Reorder",
       "passThroughGoods": "Pass-Through Goods (Store Receipt)",
       "serviceFee": "Asa Service Fee",
       "totalCost": "Total Order Cost",
       "emptyState": "No historical orders found for this logged-in account yet."
     }
-  },
-  "tracking": {
-    "receiptPreviewTitle": "Generated Official Store Receipt Preview (0% Item Markup Audit)",
-    "viewReceiptBtn": "Preview Official Store Receipt",
-    "hideReceiptBtn": "Hide Receipt Preview",
-    "downloadPngBtn": "Download Receipt Image (PNG)",
-    "downloadPdfBtn": "Download Official Receipt (PDF)"
   },
   "errors": {
     "emptyBasket": "Your Asa order basket is empty. Please select at least one service or grocery item first.",
