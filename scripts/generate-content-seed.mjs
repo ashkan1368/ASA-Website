@@ -188,7 +188,6 @@ const MANIFEST_STEP2 = [
   { key: 'header.myAccountPrefix', section: 'header', labelFa: 'پیشوند حساب من (پیش از نام کاربر)', labelEn: 'My Account prefix (before user name)', source: { kind: 'locale', path: 'header.myAccountPrefix' } },
   { key: 'header.signInOrJoin', section: 'header', labelFa: 'دکمه ورود / ثبت‌نام', labelEn: 'Sign In / Join button', source: { kind: 'locale', path: 'header.signInOrJoin' } },
   { key: 'header.logoMotion', section: 'header', labelFa: 'دکمه لوگوموشن', labelEn: 'Logo Motion button', source: { kind: 'locale', path: 'header.logoMotion' } },
-  { key: 'header.livePricesConnected', section: 'header', labelFa: 'پیام اتصال قیمت روز ({count} = تعداد فروشگاه)', labelEn: 'Live prices message ({count} = store count)', source: { kind: 'locale', path: 'header.livePricesConnected' } },
   { key: 'header.themeToggleLabel', section: 'header', labelFa: 'برچسب دکمه تغییر تم', labelEn: 'Theme toggle label', source: { kind: 'locale', path: 'header.themeToggleLabel' } },
   { key: 'header.themeLight', section: 'header', labelFa: 'دکمه تم روشن', labelEn: 'Light theme button', source: { kind: 'locale', path: 'header.themeLight' } },
   { key: 'header.themeDark', section: 'header', labelFa: 'دکمه تم تیره', labelEn: 'Dark theme button', source: { kind: 'locale', path: 'header.themeDark' } },
@@ -436,9 +435,6 @@ const MANIFEST_STEP3 = [
   sixSectionRow('six.eyebrow', 'eyebrow', 'برچسب بالای عنوان شش خدمت', 'Six services — eyebrow'),
   sixSectionRow('six.title', 'title', 'عنوان بخش شش خدمت', 'Six services — title'),
   sixSectionRow('six.positioning', 'positioning', 'متن جایگاه آسا (معرفی بخش)', 'ASA positioning (section intro)', true),
-  sixSectionRow('six.definition', 'definition', 'جمله تعریف آسا', 'ASA definition line'),
-  sixSectionRow('six.capabilitiesTitle', 'capabilitiesTitle', 'عنوان فهرست توانمندی‌ها', 'Capabilities list — title'),
-  sixSectionListRow('six.capabilities', 'capabilities', 'فهرست هشت‌گانه توانمندی‌ها (هر مورد یک خط)', 'Eight capabilities (one per line)'),
   sixSectionRow('six.selectHint', 'selectHint', 'راهنمای انتخاب خدمت', 'Service selector hint'),
   sixSectionRow('six.includesTitle', 'includesTitle', 'عنوان «شامل چه چیزهایی می‌شود»', '"What\'s included" heading'),
   sixSectionRow('six.excludesTitle', 'excludesTitle', 'عنوان «شامل چه چیزهایی نمی‌شود»', '"What\'s not included" heading'),
@@ -549,8 +545,8 @@ const sqlStep3 = `-- ===========================================================
 -- Contains ONLY the rows added in Fix Package Phase 2: the six
 -- display services (section "sixServices", keys six.*) — names,
 -- taglines, the colleague's descriptions, includes/excludes, price
--- basis, the Salamat non-medical note, ASA positioning/definition,
--- the eight capabilities, plus per-service visibility (active) and
+-- basis, the Salamat non-medical note, ASA positioning, plus
+-- per-service visibility (active) and
 -- order (sort) controls. Values are the site's rendered copy, so
 -- seeding changes nothing visible; it makes the six services
 -- editable in Admin → Content.

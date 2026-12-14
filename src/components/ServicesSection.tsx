@@ -30,15 +30,14 @@ import {
 } from '../data/sixServices';
 import { SIX_SERVICE_PHOTOS } from '../assets/sixServicePhotosData';
 import { useSiteContent } from '../lib/useSiteContent';
-import { useSiteList } from '../lib/siteLists';
 
 /**
  * ASA — Fix Package Phase 2: the six-services section.
  *
  * Replaces the old 3-pillar catalogue (fully-expanded "express" text
  * wall + per-service modal) with the plan's selector pattern
- * (plan §5.2): ASA's positioning and the colleague's eight-capability
- * list on top, a selector grid of the six display services, and the
+ * (plan §5.2): ASA's positioning on top, a selector grid of the
+ * six display services, and the
  * chosen service's full explanation opening BELOW the selector, in
  * place — no modal, no navigation.
  *
@@ -73,17 +72,6 @@ const SERVICE_ICONS: Record<SixServiceSlug, LucideIcon> = {
   khaneh: Home,
   gozaresh: FileText,
 };
-
-const CAPABILITY_ICONS: LucideIcon[] = [
-  MessagesSquare,
-  Footprints,
-  ShoppingBag,
-  CalendarCheck,
-  ShoppingBasket,
-  Video,
-  Gift,
-  FileText,
-];
 
 interface ResolvedSixService {
   slug: SixServiceSlug;
@@ -193,13 +181,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
     return () => window.clearTimeout(timer);
   }, [openSlug]);
 
-  // Phase 6: capabilities are a repeatable list (Admin -> Lists);
-  // the colleague's eight built-in items are the silent fallback.
-  const liveCapabilities = useSiteList('capabilities', lang);
-  const capabilities =
-    liveCapabilities?.map((item) => item.title) ??
-    (isFa ? S.capabilitiesFa : S.capabilitiesEn);
-
   return (
     <section
       id="services"
@@ -216,43 +197,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         <p className="text-sm sm:text-base text-[var(--asa-muted)] leading-relaxed">
           {txt('six.positioning', S.positioningFa, S.positioningEn)}
         </p>
-        <p
-          className={`mt-5 text-base sm:text-lg text-[var(--asa-ink)] font-medium leading-relaxed border-[var(--asa-gold)] ${
-            isFa ? 'border-r-2 pr-4' : 'border-l-2 pl-4'
-          }`}
-        >
-          {txt('six.definition', S.definitionFa, S.definitionEn)}
-        </p>
       </div>
 
-      {/* The colleague's eight capabilities, as a scannable icon grid */}
-      <div className="mb-14">
-        <h3 className="text-sm font-semibold tracking-wide text-[var(--asa-ink)] mb-4">
-          {txt(
-            'six.capabilitiesTitle',
-            S.capabilitiesTitleFa,
-            S.capabilitiesTitleEn
-          )}
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {capabilities.map((item, i) => {
-            const Icon = CAPABILITY_ICONS[i % CAPABILITY_ICONS.length];
-            return (
-              <div
-                key={`${i}-${item}`}
-                className="flex items-center gap-3 bg-[var(--asa-surface)] border border-white/10 px-4 py-3.5"
-              >
-                <span className="w-9 h-9 shrink-0 flex items-center justify-center bg-[var(--asa-bg)] border border-[var(--asa-gold)]/40 text-[var(--asa-gold)]">
-                  <Icon className="w-4.5 h-4.5" />
-                </span>
-                <span className="text-xs sm:text-[13px] text-[var(--asa-ink)]/90 leading-relaxed">
-                  {item}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      {/* Selector:      </div>
 
       {/* Selector: six light cards (photo + name + one benefit line) */}
       <p className="text-xs text-[var(--asa-muted)] mb-4">

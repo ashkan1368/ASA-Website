@@ -3,7 +3,7 @@
  *
  * Two live tables (see ~/workspace/ASA-fix-phase6-cms.sql):
  *   public.site_list_items — repeatable homepage lists, one row per
- *     item, grouped by `collection`: capabilities, advantages, steps,
+ *     item, grouped by `collection`: advantages, steps,
  *     forwhom, testimonials, faq. Each item is bilingual with a
  *     display order and an active flag; admins add/remove/edit them
  *     in Admin → Lists.
@@ -23,7 +23,6 @@ import { supabase } from './supabase';
 import { Language } from '../data/catalogData';
 
 export type ListCollection =
-  | 'capabilities'
   | 'advantages'
   | 'steps'
   | 'forwhom'
@@ -31,7 +30,6 @@ export type ListCollection =
   | 'faq';
 
 export const LIST_COLLECTIONS: ListCollection[] = [
-  'capabilities',
   'advantages',
   'steps',
   'forwhom',

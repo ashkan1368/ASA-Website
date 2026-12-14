@@ -25,7 +25,7 @@ import { PhotoField } from './PhotoField';
  * Admin → Lists (Phase 6): the repeatable-list CMS.
  *
  * One editor for every repeatable homepage list in
- * public.site_list_items — capabilities, why-ASA advantages, the four
+ * public.site_list_items — why-ASA advantages, the four
  * steps, for-whom cards, testimonials and FAQ. Each item is bilingual
  * with a display order and an active flag; saving publishes it on the
  * next page load, deactivating hides it without deleting, and the
@@ -42,7 +42,6 @@ interface CollectionConfig {
 }
 
 const COLLECTION_CONFIG: Record<ListCollection, CollectionConfig> = {
-  capabilities: { body: false, extra: false, photo: false, link: false },
   advantages: { body: true, extra: false, photo: false, link: false },
   steps: { body: true, extra: false, photo: false, link: false },
   forwhom: { body: true, extra: false, photo: false, link: true },
@@ -61,7 +60,7 @@ export const AdminListsSection: React.FC<{ lang: Language }> = ({ lang }) => {
   const isFa = lang === 'fa';
 
   const [rows, setRows] = useState<DraftRow[]>([]);
-  const [collection, setCollection] = useState<ListCollection>('capabilities');
+  const [collection, setCollection] = useState<ListCollection>('advantages');
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [savingId, setSavingId] = useState<string | null>(null);

@@ -101,13 +101,6 @@ import { TeamSection } from './components/TeamSection';
 import { Reveal } from './components/Reveal';
 import { useLiveProducts } from './lib/useLiveProducts';
 import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
-import {
-  fetchLiveSupermarketPricing,
-  DEFAULT_SUPERMARKET_APIS,
-  ExternalSupermarketApiConfig,
-  PriceSyncStrategy,
-  SupermarketSyncReport,
-} from './services/supermarketPriceSyncService';
 import { WaitlistJoinModal } from './components/WaitlistJoinModal';
 import { useLocalization } from './i18n/LocalizationContext';
 
@@ -154,9 +147,9 @@ const INITIAL_SITE_CONFIG: SiteContentConfig = {
   heroTitleEn: 'Even from far away,',
   heroHighlightEn: 'be there for your family.',
   heroSubtitleFa:
-    'آسا، خدمات همراهی و حمایت انسانی از عزیزان شما؛ برای روزهایی که نمی‌توانید کنارشان باشید.',
+    'آسا کنار عزیزان شما در تهران حاضر است؛ برای روزهایی که نمی‌توانید کنارشان باشید، ما به نمایندگی از شما همراهشان هستیم.',
   heroSubtitleEn:
-    'ASA is companionship and human support for your loved ones — for the days you cannot be by their side.',
+    'ASA is present beside your loved ones in Tehran — for the days you cannot be by their side, we accompany them on your behalf.',
 };
 
 /**
@@ -363,40 +356,6 @@ export default function App() {
     string | undefined
   >(undefined);
 
-  // Automated External Supermarket Price Sync Service State
-  const [autoPriceSyncEnabled, setAutoPriceSyncEnabled] = useState<boolean>(true);
-  const [latestSyncReport, setLatestSyncReport] =
-    useState<SupermarketSyncReport | null>(null);
-
-  const handleTriggerLivePriceSync = async (
-    apis: ExternalSupermarketApiConfig[] = DEFAULT_SUPERMARKET_APIS,
-    strategy: PriceSyncStrategy = 'lowest-receipt'
-  ) => {
-    const report = await fetchLiveSupermarketPricing(
-      productsCatalog,
-      apis,
-      strategy
-    );
-    setProductsCatalog(report.updatedProducts);
-    setLatestSyncReport(report);
-  };
-
-  // Initial & periodic background supermarket price sync simulation
-  useEffect(() => {
-    if (!autoPriceSyncEnabled) return;
-    const initialTimer = window.setTimeout(() => {
-      handleTriggerLivePriceSync(DEFAULT_SUPERMARKET_APIS, 'lowest-receipt');
-    }, 1200);
-
-    const interval = window.setInterval(() => {
-      handleTriggerLivePriceSync(DEFAULT_SUPERMARKET_APIS, 'lowest-receipt');
-    }, 45000);
-
-    return () => {
-      window.clearTimeout(initialTimer);
-      window.clearInterval(interval);
-    };
-  }, [autoPriceSyncEnabled]);
 
   // Simplified Header Flyout Menu state
   const [isFlyoutOpen, setIsFlyoutOpen] = useState<boolean>(false);
@@ -581,8 +540,8 @@ export default function App() {
           );
     const description = c(
       'seo.homeDescription',
-      'آسا؛ همراهی، توجه و مراقبت انسانی از عزیزان شما در تهران، به نمایندگی از خانواده‌هایی که دور از آن‌ها زندگی می‌کنند.',
-      'ASA: companionship, attention and human care for your loved ones in Tehran, on behalf of families who live far away.'
+      'آسا؛ همراهی، توجه و حضور کنار عزیزان شما در تهران، به نمایندگی از خانواده‌ای که دور از آن‌ها زندگی می‌کند.',
+      'ASA: companionship, attention and a trusted presence beside your loved ones in Tehran, on behalf of families who live far away.'
     );
     document
       .querySelector('meta[name="description"]')
@@ -894,7 +853,7 @@ export default function App() {
 
       {/* Comprehensive Admin Dashboard Modal */}
       <AdminDashboardModal
-        isOpen={isAdminOpen}
+        isOpen={isAdminOpen && currentUser?.role === 'admin_steward'}
         onClose={() => setIsAdminOpen(false)}
         lang={lang}
         currency={currency}
@@ -918,10 +877,6 @@ export default function App() {
             setParentProfile(updated.parentProfile);
           }
         }}
-        latestSyncReport={latestSyncReport}
-        onTriggerLivePriceSync={handleTriggerLivePriceSync}
-        autoPriceSyncEnabled={autoPriceSyncEnabled}
-        onToggleAutoPriceSync={setAutoPriceSyncEnabled}
       />
 
       {/* Sign Up / Login / Family Member Profile Modal */}
@@ -1138,6 +1093,7 @@ export default function App() {
                           </span>
                         </button>
 
+                        {currentUser?.role === 'admin_steward' && (
                         <button
                           type="button"
                           onClick={() => {
@@ -1151,6 +1107,7 @@ export default function App() {
                             {c('header.adminPanel', 'پنل مدیریت (Admin)', 'Admin Panel')}
                           </span>
                         </button>
+                        )}
                       </div>
 
                     </div>
@@ -1300,7 +1257,8 @@ export default function App() {
               </button>
             )}
 
-            {/* Admin Dashboard Trigger */}
+            {/* Admin Dashboard Trigger — admins only (signed-in role check) */}
+            {currentUser?.role === 'admin_steward' && (
             <button
               type="button"
               onClick={() => setIsAdminOpen(true)}
@@ -1309,30 +1267,9 @@ export default function App() {
               <Settings className="w-3 h-3" />
               <span>{ct('header.adminPanel')}</span>
             </button>
-
-            {/* Live Supermarket Price Sync Status Badge */}
-            {latestSyncReport && (
-              <button
-                type="button"
-                onClick={() => setIsAdminOpen(true)}
-                className="hidden lg:inline-flex px-2.5 py-1 bg-[var(--asa-surface)] border border-[var(--asa-green-mid)]/60 hover:border-[var(--asa-gold)] text-[var(--asa-green-bright)] items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <RefreshCw className="w-3 h-3 text-[var(--asa-gold)]" />
-                <span>
-                  {contentGet(
-                    'header.livePricesConnected',
-                    t('header.livePricesConnected', {
-                      count: latestSyncReport.connectedStoresCount,
-                    })
-                  ).replace(
-                    '{count}',
-                    String(latestSyncReport.connectedStoresCount)
-                  )}
-                </span>
-              </button>
             )}
 
-            {/* Multi-Currency Toggle */}
+            {/* Multi-Currency Toggle */}            {/* Multi-Currency Toggle */}
             <div className="inline-flex items-center bg-[var(--asa-surface)] border border-white/15 p-0.5">
               {currencies.map((code) => {
                 const active = currency === code;
@@ -1723,6 +1660,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--asa-muted)]">
+            {currentUser?.role === 'admin_steward' && (
             <button
               type="button"
               onClick={() => setIsAdminOpen(true)}
@@ -1731,6 +1669,7 @@ export default function App() {
               <Settings className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
               <span>{isFa ? 'پنل مدیریت سایت' : 'Admin Dashboard'}</span>
             </button>
+            )}
             <button
               onClick={() => setIsOrderDrawerOpen(true)}
               className="text-[var(--asa-gold)] hover:underline cursor-pointer flex items-center gap-1.5 font-semibold"
@@ -1757,6 +1696,7 @@ export default function App() {
           «درخواست مشاوره» CTA to the request form page — the cart
           stays reachable from the header order button. */}
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--asa-bg)]/96 backdrop-blur-xl border-t border-[var(--asa-gold)]/35 px-3 py-2 flex items-center justify-between gap-2">
+        {currentUser?.role === 'admin_steward' && (
         <button
           type="button"
           onClick={() => setIsAdminOpen(true)}
@@ -1765,6 +1705,7 @@ export default function App() {
           <Settings className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
           <span>{isFa ? 'مدیریت' : 'Admin'}</span>
         </button>
+        )}
 
         <button
           type="button"
