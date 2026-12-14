@@ -13,10 +13,10 @@
  */
 
 export const REQUEST_FORM_CONTENT = {
-  titleFa: 'عزیزانتان را به اسا بسپارید؛ ما از اینجا شروع می‌کنیم.',
+  titleFa: 'عزیزانتان را به آسا بسپارید؛ ما از اینجا شروع می‌کنیم.',
   titleEn: 'Entrust your loved ones to ASA — let’s start here.',
   subtitleFa:
-    'برای دریافت خدمات اسا، کافی است اطلاعات اولیه خود و عزیزانتان را ثبت کنید. کارشناسان ما در اولین فرصت با شما تماس می‌گیرند تا درباره نیازها، نوع خدمات و نحوه ارائه آن هماهنگ شوید.',
+    'برای دریافت خدمات آسا، کافی است اطلاعات اولیه خود و عزیزانتان را ثبت کنید. کارشناسان ما در اولین فرصت با شما تماس می‌گیرند تا درباره نیازها، نوع خدمات و نحوه ارائه آن هماهنگ شوید.',
   subtitleEn:
     'To receive ASA services, simply share a few basic details about yourself and your loved ones. Our coordinators will contact you at the earliest opportunity to align on your needs, the services, and how they will be provided.',
   groupRequesterFa: '۱. اطلاعات درخواست‌دهنده',
@@ -69,12 +69,12 @@ export const REQUEST_FORM_CONTENT = {
     'Grandchild',
     'Other',
   ],
-  submitFa: 'ارسال درخواست به اسا',
+  submitFa: 'ارسال درخواست به آسا',
   submitEn: 'Send Request to ASA',
   successTitleFa: 'درخواست شما ثبت شد',
   successTitleEn: 'Your request has been submitted',
   successTextFa:
-    'درخواست شما با موفقیت ثبت می‌شود. کارشناسان اسا درخواست شما را بررسی می‌کنند و برای مشاوره، هماهنگی خدمات و اعلام هزینه با شما تماس می‌گیرند.',
+    'درخواست شما با موفقیت ثبت می‌شود. کارشناسان آسا درخواست شما را بررسی می‌کنند و برای مشاوره، هماهنگی خدمات و اعلام هزینه با شما تماس می‌گیرند.',
   successTextEn:
     'Your request has been submitted successfully. ASA coordinators will review your request and contact you for a consultation, to coordinate the services and confirm the cost.',
   referenceLabelFa: 'کد پیگیری درخواست',

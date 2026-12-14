@@ -1,10 +1,10 @@
 /**
  * ASA — theme hook (Fix Package Phase 1).
  *
- * Light is the product default. The visitor's choice is saved in
- * localStorage (`asa_theme_v1`); on the very first visit the operating
- * system's colour-scheme preference wins, and when the system expresses
- * no preference the site opens in light. The theme changes colours only —
+ * Light is always the first-visit default, regardless of the operating
+ * system's colour-scheme preference. Only the visitor's own toggle choice,
+ * saved in localStorage (`asa_theme_v1`), can select dark. The theme
+ * changes colours only —
  * layout, content and behaviour are identical in both themes.
  *
  * The initial value is applied before first paint by the inline script in
@@ -26,14 +26,7 @@ function resolveInitialTheme(): ThemeMode {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
   } catch {
-    // Storage unavailable — fall through to system/default.
-  }
-  if (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches
-  ) {
-    return 'dark';
+    // Storage unavailable — fall through to the light default.
   }
   return 'light';
 }

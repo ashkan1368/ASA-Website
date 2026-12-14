@@ -24,9 +24,9 @@ import {
   Eye,
   History,
   ArrowUpDown,
-  Receipt,
   ChevronDown,
   ChevronUp,
+  RotateCcw,
 } from 'lucide-react';
 import {
   Language,
@@ -72,6 +72,11 @@ export interface BackdoorOrderRecord {
   assignedStewardNameFa: string;
   assignedStewardNameEn: string;
   currentStageIndex: number; // 0 to 4
+  reorderItems?: {
+    itemName: string;
+    quantity: number;
+    itemNote: string | null;
+  }[];
   createdAt: string;
   createdAtTimestamp?: number;
 }
@@ -327,6 +332,7 @@ const ORDER_STATUS_STAGE_INDEX: Record<string, number> = {
 interface SupabaseOrderItemRow {
   item_name: string;
   quantity: number;
+  item_note: string | null;
 }
 
 interface SupabaseOrderRow {
@@ -378,6 +384,11 @@ function mapSupabaseOrder(
     assignedStewardNameFa: '',
     assignedStewardNameEn: '',
     currentStageIndex: ORDER_STATUS_STAGE_INDEX[row.status] ?? 0,
+    reorderItems: (row.order_items ?? []).map((item) => ({
+      itemName: item.item_name,
+      quantity: item.quantity,
+      itemNote: item.item_note,
+    })),
     createdAt: (row.created_at || '').slice(0, 10),
     createdAtTimestamp: Date.parse(row.created_at) || 0,
   };
@@ -389,7 +400,7 @@ interface AuthProfileModalProps {
   lang: Language;
   currency: CurrencyCode;
   currentUser: RegisteredFamilyUser | null;
-  onOpenOrderTracking: (order: BackdoorOrderRecord) => void;
+  onReorderOrder: (order: BackdoorOrderRecord) => void;
   onOpenAdminDashboard: () => void;
   initialTab?: AuthModalTab;
 }
@@ -407,7 +418,7 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
   lang,
   currency,
   currentUser,
-  onOpenOrderTracking,
+  onReorderOrder,
   onOpenAdminDashboard,
   initialTab,
 }) => {
@@ -1180,15 +1191,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                           {userOrders[0] && (
                             <button
                               type="button"
-                              onClick={() => {
-                                onClose();
-                                onOpenOrderTracking(userOrders[0]);
-                              }}
+                              onClick={() => setActiveTab('past_orders')}
                               className="w-full py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] font-bold text-xs uppercase tracking-wider cursor-pointer"
                             >
                               {isFa
-                                ? 'مشاهده تایم‌لاین ۵ مرحله‌ای سفارش'
-                                : 'Open Full 5-Stage Order Tracker'}
+                                ? 'مشاهده سفارش‌ها و سفارش مجدد'
+                                : 'View Orders & Reorder'}
                             </button>
                           )}
                         </div>
@@ -1620,16 +1628,12 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                                   type="button"
                                   onClick={() => {
                                     onClose();
-                                    onOpenOrderTracking(ord);
+                                    onReorderOrder(ord);
                                   }}
                                   className="px-3.5 py-2 bg-[var(--asa-gold)] hover:bg-[var(--asa-gold-bright)] text-[var(--asa-on-gold)] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                                 >
-                                  <Receipt className="w-3.5 h-3.5" />
-                                  <span>
-                                    {isFa
-                                      ? 'رهگیری و فاکتور رسمی'
-                                      : 'Tracker & Receipt'}
-                                  </span>
+                                  <RotateCcw className="w-3.5 h-3.5" />
+                                  <span>{t('auth.pastOrders.reorder')}</span>
                                 </button>
                               </div>
                             </div>
@@ -1953,11 +1957,11 @@ export const AuthProfileModal: React.FC<AuthProfileModalProps> = ({
                               type="button"
                               onClick={() => {
                                 onClose();
-                                onOpenOrderTracking(ord);
+                                onReorderOrder(ord);
                               }}
                               className="px-3 py-2 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-semibold cursor-pointer"
                             >
-                              {isFa ? 'رهگیری زنده' : 'Track Live'}
+                              {t('auth.pastOrders.reorder')}
                             </button>
                           </div>
                         </div>

@@ -14,15 +14,15 @@
  */
 
 export const WHY_SECTION_CONTENT = {
-  eyebrowFa: 'چرا اسا؟',
+  eyebrowFa: 'چرا آسا؟',
   eyebrowEn: 'Why ASA?',
-  titleFa: 'چرا خانواده‌ها به اسا اعتماد می‌کنند',
+  titleFa: 'چرا خانواده‌ها به آسا اعتماد می‌کنند',
   titleEn: 'Why families trust ASA',
   beliefFa:
-    'ما در اسا باور داریم مراقبت از عزیزان فقط به معنای انجام چند کار روزمره نیست؛ بلکه یعنی توجه، احترام، همدلی و حضور در لحظاتی که بودن یک همراه اهمیت دارد. تلاش می‌کنیم فاصله‌ها را کمتر کنیم و به شما اطمینان بدهیم که عزیزانتان فراموش نشده‌اند.',
+    'ما در آسا باور داریم مراقبت از عزیزان فقط به معنای انجام چند کار روزمره نیست؛ بلکه یعنی توجه، احترام، همدلی و حضور در لحظاتی که بودن یک همراه اهمیت دارد. تلاش می‌کنیم فاصله‌ها را کمتر کنیم و به شما اطمینان بدهیم که عزیزانتان فراموش نشده‌اند.',
   beliefEn:
     'At ASA we believe caring for your loved ones is not just doing a few daily tasks; it means attention, respect, empathy, and being present in the moments when a companion matters most. We work to make distances smaller and to assure you that your loved ones are not forgotten.',
-  advantagesTitleFa: 'مزیت‌های اسا',
+  advantagesTitleFa: 'مزیت‌های آسا',
   advantagesTitleEn: 'The ASA advantages',
   advantagesFa: [
     'همراهی انسانی و صمیمانه',
@@ -53,10 +53,10 @@ export const WHY_SECTION_CONTENT = {
 export const STEPS_SECTION_CONTENT = {
   eyebrowFa: 'نحوهٔ دریافت خدمات',
   eyebrowEn: 'How to receive ASA services',
-  titleFa: 'دریافت خدمات از اسا، در ۴ قدم ساده',
+  titleFa: 'دریافت خدمات از آسا، در ۴ قدم ساده',
   titleEn: 'Getting ASA services, in 4 simple steps',
   subtitleFa:
-    'فقط کافیه به فکر عزیزانتون باشید؛ هماهنگی و همراهی رو به اسا بسپارید.',
+    'فقط کافیه به فکر عزیزانتون باشید؛ هماهنگی و همراهی رو به آسا بسپارید.',
   subtitleEn:
     'All you need to do is think of your loved ones; leave the coordination and companionship to ASA.',
   stepTitlesFa: [
@@ -73,7 +73,7 @@ export const STEPS_SECTION_CONTENT = {
   ],
   stepDescsFa: [
     'خدمت موردنظرتون رو انتخاب کنید و اطلاعات اولیه و نیازهای عزیزتون رو با ما در میان بگذارید.',
-    'کارشناسان اسا با شما تماس می‌گیرن تا جزئیات، شرایط و زمان مناسب دریافت خدمات رو هماهنگ کنن.',
+    'کارشناسان آسا با شما تماس می‌گیرن تا جزئیات، شرایط و زمان مناسب دریافت خدمات رو هماهنگ کنن.',
     'همراه متناسب با نیاز عزیزتون انتخاب می‌شه و خدمات طبق برنامه و هماهنگی انجام می‌گیره.',
     'بعد از ارائه خدمات، گزارش ملاقات و فعالیت‌های انجام‌شده رو دریافت می‌کنید تا از حال و احوال عزیزانتون باخبر باشید.',
   ],
@@ -88,14 +88,14 @@ export const STEPS_SECTION_CONTENT = {
 };
 
 export const FORWHOM_SECTION_CONTENT = {
-  eyebrowFa: 'اسا برای چه کسانی است؟',
+  eyebrowFa: 'آسا برای چه کسانی است؟',
   eyebrowEn: 'Who is ASA for?',
   titleFa:
     'برای فرزندانی که دورند — و خانواده‌هایی که دور از عزیزانشان زندگی می‌کنند',
   titleEn:
     'For children living far away — and families living far from their loved ones',
   introFa:
-    'اگر از خارج از کشور نگران عزیزتان در تهران هستید — وعده‌های غذایی‌اش، مراجعهٔ پزشکی‌اش، تنهایی‌اش — اسا دقیقاً برای همین ساخته شده است؛ تا وقتی وارد سایت می‌شوید، فوراً حس کنید مسئلهٔ شما را می‌فهمیم.',
+    'اگر از خارج از کشور نگران عزیزتان در تهران هستید — وعده‌های غذایی‌اش، مراجعهٔ پزشکی‌اش، تنهایی‌اش — آسا دقیقاً برای همین ساخته شده است؛ تا وقتی وارد سایت می‌شوید، فوراً حس کنید مسئلهٔ شما را می‌فهمیم.',
   introEn:
     'If you live abroad and worry about your loved one in Tehran — their meals, their medical appointments, their loneliness — ASA was built exactly for this: so that the moment you arrive here, you feel we understand your problem.',
   cardTitlesFa: [
@@ -132,10 +132,10 @@ export const PROOF_SECTION_CONTENT = {
 };
 
 export const CONTACT_SECTION_CONTENT = {
-  titleFa: 'عزیزانتان را به اسا بسپارید؛ ما از اینجا شروع می‌کنیم.',
+  titleFa: 'عزیزانتان را به آسا بسپارید؛ ما از اینجا شروع می‌کنیم.',
   titleEn: 'Entrust your loved ones to ASA; we start from here.',
   subtitleFa:
-    'برای دریافت خدمات اسا، کافی است اطلاعات اولیه خود و عزیزانتان را ثبت کنید. کارشناسان ما در اولین فرصت با شما تماس می‌گیرند تا درباره نیازها، نوع خدمات و نحوه ارائه آن هماهنگ شوید.',
+    'برای دریافت خدمات آسا، کافی است اطلاعات اولیه خود و عزیزانتان را ثبت کنید. کارشناسان ما در اولین فرصت با شما تماس می‌گیرند تا درباره نیازها، نوع خدمات و نحوه ارائه آن هماهنگ شوید.',
   subtitleEn:
     'To receive ASA services, simply register your and your loved one’s basic information. Our specialists will call you at the earliest opportunity to coordinate needs, service types and how they are delivered.',
   ctaFa: 'درخواست مشاوره',

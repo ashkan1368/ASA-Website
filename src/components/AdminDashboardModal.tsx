@@ -18,11 +18,9 @@ import {
   Activity,
   Edit3,
   Save,
-  MessageSquare,
   Star,
   RefreshCw,
   Link2,
-  Send,
   BarChart3,
   Users,
   Clock,
@@ -58,11 +56,6 @@ import {
   formatPrice,
 } from '../data/catalogData';
 import {
-  ActiveTrackedOrder,
-  SubmittedSatisfactionReview,
-} from './OrderTrackingModal';
-import { ConciergeInquiryMessage } from './ConciergeChatWidget';
-import {
   RegisteredFamilyUser,
   BackdoorOrderRecord,
 } from './AuthProfileModal';
@@ -83,6 +76,7 @@ import { AdminOrdersSection } from './AdminOrdersSection';
 import { AdminCrmSection } from './AdminCrmSection';
 import { AdminReportsQaSection } from './AdminReportsQaSection';
 import { AdminCompanionsSection } from './AdminCompanionsSection';
+import { AdminConciergeInboxSection } from './AdminConciergeInboxSection';
 
 export interface PaymentGatewayConfig {
   id: 'gateway-intl-card' | 'gateway-shetab-irr' | 'gateway-crypto-transfer';
@@ -157,12 +151,6 @@ interface AdminDashboardModalProps {
   siteConfig: SiteContentConfig;
   onUpdateSiteConfig: (config: SiteContentConfig) => void;
   onResetAllToDefaults: () => void;
-  activeTrackedOrder?: ActiveTrackedOrder;
-  onAdvanceTrackedOrderStage?: (stageIdx: number) => void;
-  submittedReviews?: SubmittedSatisfactionReview[];
-  onToggleApproveReview?: (id: string) => void;
-  conciergeMessages?: ConciergeInquiryMessage[];
-  onReplyConciergeMessage?: (id: string, replyText: string) => void;
   registeredUsers?: RegisteredFamilyUser[];
   onUpdateRegisteredUser?: (updated: RegisteredFamilyUser) => void;
   backdoorOrders?: BackdoorOrderRecord[];
@@ -207,12 +195,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   siteConfig,
   onUpdateSiteConfig,
   onResetAllToDefaults,
-  activeTrackedOrder,
-  onAdvanceTrackedOrderStage,
-  submittedReviews = [],
-  onToggleApproveReview,
-  conciergeMessages = [],
-  onReplyConciergeMessage,
   registeredUsers = [],
   onUpdateRegisteredUser,
   backdoorOrders = [],
@@ -249,9 +231,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   const [newProdPrice, setNewProdPrice] = useState('12');
   const [newProdUnitFa, setNewProdUnitFa] = useState('بسته ۱ کیلوگرمی');
 
-  // Reply state for Concierge Chat inbox
-  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
-
   // External Online Supermarket Auto-Sync state
   const [apis, setApis] = useState<ExternalSupermarketApiConfig[]>(
     DEFAULT_SUPERMARKET_APIS
@@ -272,10 +251,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     setSavedToast(isFa ? msgFa : msgEn);
     setTimeout(() => setSavedToast(null), 2600);
   };
-
-  const unreadMessagesCount = conciergeMessages.filter(
-    (m) => m.status === 'unread'
-  ).length;
 
   const handleRunSupermarketPriceSync = async () => {
     setIsSyncingPrices(true);
@@ -441,7 +416,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       id: 'live-ops',
       label: t('admin.tabs.orders'),
       icon: <ArrowRightLeft className="w-4 h-4" />,
-      badgeCount: unreadMessagesCount,
     },
     {
       id: 'crm',
@@ -864,139 +838,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   {/* Live orders board (Phase A — Supabase public.orders) */}
                   <AdminOrdersSection lang={lang} />
 
-                  {/* Concierge Chat Inquiries Inbox */}
-                  <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-4">
-                    <h3 className="font-serif text-xl text-[var(--asa-gold)] flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4" />
-                      <span>
-                        {isFa
-                          ? `صندوق پیام‌های گفتگوی آنلاین و میز هماهنگی (${conciergeMessages.length})`
-                          : `Concierge Chat Inquiries Inbox (${conciergeMessages.length})`}
-                      </span>
-                    </h3>
-
-                    <div className="space-y-3">
-                      {conciergeMessages.map((msg) => (
-                        <div
-                          key={msg.id}
-                          className="bg-[var(--asa-bg)] border border-white/10 p-4 space-y-2.5 text-xs"
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-semibold text-[var(--asa-ink)]">
-                              {msg.senderName} ({msg.senderContact})
-                            </span>
-                            <span
-                              className={`px-2 py-0.5 font-mono text-[10px] ${
-                                msg.status === 'unread'
-                                  ? 'bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-bold'
-                                  : 'bg-[var(--asa-green-deep)]/35 text-[var(--asa-green-bright)]'
-                              }`}
-                            >
-                              {msg.status === 'unread'
-                                ? isFa
-                                  ? 'جدید (پاسخ‌داده‌نشده)'
-                                  : 'UNREAD'
-                                : isFa
-                                ? 'پاسخ داده شد'
-                                : 'REPLIED'}
-                            </span>
-                          </div>
-                          <p className="text-[var(--asa-ink)]/90">{msg.message}</p>
-
-                          {msg.adminReply && (
-                            <div className="p-2.5 bg-[var(--asa-surface)] border border-[var(--asa-green-mid)] text-[var(--asa-green-bright)]">
-                              <strong>{isFa ? 'پاسخ ثبت‌شده:' : 'Sent Reply:'}</strong> {msg.adminReply}
-                            </div>
-                          )}
-
-                          {onReplyConciergeMessage && (
-                            <div className="flex items-center gap-2 pt-1">
-                              <input
-                                type="text"
-                                value={replyDrafts[msg.id] || ''}
-                                onChange={(e) =>
-                                  setReplyDrafts({
-                                    ...replyDrafts,
-                                    [msg.id]: e.target.value,
-                                  })
-                                }
-                                placeholder={
-                                  isFa
-                                    ? 'پاسخ مستقیم به مشتری (در ویجت چت نمایش داده می‌شود)...'
-                                    : 'Write reply to customer...'
-                                }
-                                className="flex-1 bg-[var(--asa-surface)] border border-white/15 focus:border-[var(--asa-gold)] px-3 py-1.5 text-xs text-[var(--asa-ink)] outline-none"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const text = replyDrafts[msg.id]?.trim();
-                                  if (!text) return;
-                                  onReplyConciergeMessage(msg.id, text);
-                                  setReplyDrafts({ ...replyDrafts, [msg.id]: '' });
-                                  triggerSavedToast(
-                                    'پاسخ شما برای مشتری ارسال شد.',
-                                    'Reply sent to customer chat widget.'
-                                  );
-                                }}
-                                className="px-3.5 py-1.5 bg-[var(--asa-gold)] text-[var(--asa-on-gold)] font-semibold flex items-center gap-1 cursor-pointer"
-                              >
-                                <Send className="w-3 h-3" />
-                                <span>{isFa ? 'ارسال پاسخ' : 'Reply'}</span>
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Submitted Family Satisfaction Reviews */}
-                  <div className="bg-[var(--asa-surface)] border border-white/10 p-5 space-y-4">
-                    <h3 className="font-serif text-xl text-[var(--asa-gold)] flex items-center gap-2">
-                      <Star className="w-4 h-4" />
-                      <span>
-                        {isFa
-                          ? `نظرات ثبت‌شده در نظرسنجی رضایت خانواده (${submittedReviews.length})`
-                          : `Submitted Family Satisfaction Surveys (${submittedReviews.length})`}
-                      </span>
-                    </h3>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {submittedReviews.map((rev) => (
-                        <div
-                          key={rev.id}
-                          className="bg-[var(--asa-bg)] border border-white/10 p-4 space-y-2 text-xs"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-[var(--asa-gold)] font-semibold">
-                              {rev.referenceCode} · {'★'.repeat(rev.rating)}
-                            </span>
-                            {onToggleApproveReview && (
-                              <button
-                                type="button"
-                                onClick={() => onToggleApproveReview(rev.id)}
-                                className={`px-2.5 py-1 text-[10px] border cursor-pointer ${
-                                  rev.approved
-                                    ? 'bg-[var(--asa-green-deep)]/40 border-[var(--asa-green-mid)] text-[var(--asa-ink)]'
-                                    : 'bg-[var(--asa-surface)] border-white/20 text-[var(--asa-muted)]'
-                                }`}
-                              >
-                                {rev.approved
-                                  ? isFa
-                                    ? 'تاییدشده در پرونده'
-                                    : 'Approved'
-                                  : isFa
-                                  ? 'تایید نظر'
-                                  : 'Approve'}
-                              </button>
-                            )}
-                          </div>
-                          <p className="text-[var(--asa-ink)]/90 italic">“{rev.comment}”</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  {/* Concierge inbox — real rows from public.concierge_messages */}
+                  <AdminConciergeInboxSection lang={lang} />
                 </div>
               )}
 

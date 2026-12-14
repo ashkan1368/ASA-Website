@@ -9,7 +9,6 @@ import {
   Check,
   ClipboardList,
   Globe,
-  Activity,
   Home,
   MapPin,
   HelpCircle,
@@ -18,7 +17,6 @@ import {
   Coins,
   Layers,
   LayoutGrid,
-  RotateCcw,
   Sun,
   Moon,
   HeartHandshake,
@@ -26,7 +24,6 @@ import {
   Settings,
   User,
   RefreshCw,
-  Download,
 } from 'lucide-react';
 import { HERO_FAMILY_TEHRAN_DATA_URI as heroImage } from './assets/heroFamilyTehranData';
 import asaBrandLogo from './assets/images/asa_luxury_brand_logo_1794678377299.jpg';
@@ -64,14 +61,8 @@ import {
 } from './components/StaircaseSections';
 import {
   OrderDrawer,
-  LastOrderSnapshot,
   type OrderDispatchDetails,
 } from './components/OrderDrawer';
-import {
-  OrderTrackingModal,
-  ActiveTrackedOrder,
-  SubmittedSatisfactionReview,
-} from './components/OrderTrackingModal';
 import { useTheme } from './lib/useTheme';
 import {
   AdminDashboardModal,
@@ -83,10 +74,7 @@ import {
   ParentCareProfile,
   INITIAL_PARENT_CARE_PROFILE,
 } from './components/ParentCareProfileModal';
-import {
-  ConciergeChatWidget,
-  ConciergeInquiryMessage,
-} from './components/ConciergeChatWidget';
+import { ConciergeChatWidget } from './components/ConciergeChatWidget';
 import {
   FamilyPeaceSuite,
   SavedFamilyOccasion,
@@ -95,6 +83,7 @@ import {
 import {
   AuthProfileModal,
   RegisteredFamilyUser,
+  type BackdoorOrderRecord,
 } from './components/AuthProfileModal';
 import { CompanionFieldView } from './components/CompanionFieldView';
 import { supabase, type Profile, type AppRole } from './lib/supabase';
@@ -168,23 +157,6 @@ const INITIAL_SITE_CONFIG: SiteContentConfig = {
     'آسا، خدمات همراهی و حمایت انسانی از عزیزان شما؛ برای روزهایی که نمی‌توانید کنارشان باشید.',
   heroSubtitleEn:
     'ASA is companionship and human support for your loved ones — for the days you cannot be by their side.',
-};
-
-const INITIAL_LAST_ORDER: LastOrderSnapshot = {
-  referenceCode: 'ASA-841092',
-  dateLabelFa: 'هفته گذشته',
-  dateLabelEn: 'Last Week',
-  serviceIds: ['asa-h-01', 'asa-p-01'],
-  productQuantities: {
-    'prd-01': 2,
-    'prd-05': 1,
-    'prd-09': 2,
-    'prd-10': 1,
-  },
-  specialInstructions:
-    'رژیم کم‌نمک و کم‌چرب (مناسب فشار خون) · میوه‌ها دست‌چین، نرم و کاملاً رسیده باشند · تماس تلفنی ۱۵ دقیقه قبل از زنگ درب منزل',
-  recipientName: 'خانواده نمونه',
-  residenceAddress: 'زعفرانیه، منطقه ۱ تهران',
 };
 
 /**
@@ -308,10 +280,7 @@ export default function App() {
     useState<SiteContentConfig>(INITIAL_SITE_CONFIG);
   const [isAdminOpen, setIsAdminOpen] = useState<boolean>(false);
 
-  // Last Order Snapshot for 1-Click "Reorder from Last"
-  const [lastOrder, setLastOrder] =
-    useState<LastOrderSnapshot>(INITIAL_LAST_ORDER);
-  const [reorderToast, setReorderToast] = useState<boolean>(false);
+  const [reorderNotice, setReorderNotice] = useState<string | null>(null);
 
   // Parent Care Profile Modal State
   const [parentProfile, setParentProfile] = useState<ParentCareProfile>(
@@ -429,37 +398,6 @@ export default function App() {
     };
   }, [autoPriceSyncEnabled]);
 
-  // Concierge Chat Messages & Satisfaction Reviews for Admin Dashboard
-  const [conciergeMessages, setConciergeMessages] = useState<
-    ConciergeInquiryMessage[]
-  >([
-    {
-      id: 'msg-1',
-      senderName: 'کاوه تهرانی (تورنتو)',
-      senderContact: '+1-416-555-0192',
-      topic: 'برنامه غذایی کم‌نمک آسا خوراک',
-      message:
-        'سلام خانم بختیاری، برای مادرم در زعفرانیه پکیج هفتگی آسا خوراک بدون نمک و همراهی نوبت چشم‌پزشکی روز سه‌شنبه را می‌خواستم هماهنگ کنم.',
-      createdAt: '۱۱:۲۰ صبح تهران',
-      status: 'unread',
-    },
-  ]);
-
-  const [submittedReviews, setSubmittedReviews] = useState<
-    SubmittedSatisfactionReview[]
-  >([
-    {
-      id: 'rev-1',
-      referenceCode: 'ASA-841092',
-      rating: 5,
-      highlights: ['punctuality', 'receipt', 'courtesy'],
-      comment:
-        'مادرم از ادب و حوصله همراه آسا و چیدمان منظم میوه‌ها در یخچال فوق‌العاده راضی بودند. فاکتور رسمی فروشگاه هم دقیقاً مطابق خرید بود.',
-      createdAt: 'دیروز',
-      approved: true,
-    },
-  ]);
-
   // Simplified Header Flyout Menu state
   const [isFlyoutOpen, setIsFlyoutOpen] = useState<boolean>(false);
   const flyoutRef = useRef<HTMLDivElement | null>(null);
@@ -495,39 +433,6 @@ export default function App() {
       question: c(`faq.q${idx + 1}.question`, faq.qFa, faq.qEn),
       answer: c(`faq.q${idx + 1}.answer`, faq.aFa, faq.aEn),
     }));
-
-  const handleDownloadStandaloneHtml = async () => {
-    try {
-      const response = await fetch('/Asa_Luxury_Portal_Standalone.html');
-      if (response.ok) {
-        const htmlText = await response.text();
-        const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'Asa_Luxury_Portal_Standalone.html';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        return;
-      }
-    } catch {
-      // Fallback below if fetch fails
-    }
-
-    const fallbackHtml =
-      '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    const blob = new Blob([fallbackHtml], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Asa_Luxury_Portal_Standalone.html';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
 
   // Close flyout when clicking outside
   useEffect(() => {
@@ -685,26 +590,44 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, isFa, contentLoaded]);
 
-  // Real-time Order Tracking Modal state
-  const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
-  const [activeTrackedOrder, setActiveTrackedOrder] =
-    useState<ActiveTrackedOrder>({
-      referenceCode: 'ASA-849201',
-      residenceAddress: 'تهران، زعفرانیه، منطقه ۱',
-      deliveryWindow: 'Today · Afternoon Slot (2:00 PM – 5:00 PM)',
-      itemsCount: 4,
-      currentStageIndex: 2,
-      createdAt: 'Today, 09:15 AM',
-    });
-
-  const handleReorderFromLast = (openDrawerAfter = false) => {
-    setSelectedServiceIds(lastOrder.serviceIds);
-    setCartQuantities({ ...lastOrder.productQuantities });
-    setReorderToast(true);
-    setTimeout(() => setReorderToast(false), 2600);
-    if (openDrawerAfter) {
-      setIsOrderDrawerOpen(true);
+  // Reorder lives beside each real past order in the signed-in profile.
+  // order_items.item_note stores the catalogue service id, product slug,
+  // or live package id, so the basket is restored from the actual order.
+  const handleReorderOrder = async (order: BackdoorOrderRecord) => {
+    const serviceIds: string[] = [];
+    const quantities: Record<string, number> = {};
+    const unavailable: string[] = [];
+    let restoredPackage: LivePackage | null = null;
+    for (const item of order.reorderItems ?? []) {
+      const note = item.itemNote?.trim() ?? '';
+      if (servicesCatalog.some((service) => service.id === note)) {
+        if (!serviceIds.includes(note)) serviceIds.push(note);
+        continue;
+      }
+      const product = productsCatalog.find((c) => c.id === note || c.slug === note);
+      if (product) {
+        quantities[product.id] = (quantities[product.id] ?? 0) + Math.max(1, item.quantity || 1);
+        continue;
+      }
+      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(note)) {
+        const { data } = await supabase.from('packages')
+          .select('id, service_id, name_fa, name_en, visits_included, price_toman, active')
+          .eq('id', note).eq('active', true).maybeSingle();
+        if (data) { restoredPackage = data as LivePackage; continue; }
+      }
+      unavailable.push(item.itemName);
     }
+    setSelectedServiceIds(serviceIds);
+    setCartQuantities(quantities);
+    setSelectedPackage(restoredPackage);
+    setIsOrderDrawerOpen(true);
+    const restoredCount = serviceIds.length + Object.keys(quantities).length + (restoredPackage ? 1 : 0);
+    setReorderNotice(restoredCount === 0
+      ? isFa ? 'اقلام این سفارش دیگر در کاتالوگ فعلی موجود نیستند.' : 'The items in this order are no longer in the current catalogue.'
+      : unavailable.length > 0
+        ? isFa ? `سفارش ${order.referenceCode} بازیابی شد؛ ${unavailable.length.toLocaleString('fa-IR')} قلم دیگر موجود نیست.` : `Order ${order.referenceCode} restored; ${unavailable.length} item(s) are no longer available.`
+        : isFa ? `سفارش ${order.referenceCode} در سبد بازیابی شد.` : `Order ${order.referenceCode} restored to your basket.`);
+    window.setTimeout(() => setReorderNotice(null), 4500);
   };
 
   const handleToggleService = (service: EstateService) => {
@@ -859,21 +782,6 @@ export default function App() {
       ? tomanToUsdDisplayBase(selectedPackage.price_toman)
       : 0);
 
-  const stageBadgesFa = [
-    'هماهنگی تلفنی',
-    'تهیه با فاکتور',
-    'اعزام همراه',
-    'در حال انجام',
-    'گزارش خانواده',
-  ];
-  const stageBadgesEn = [
-    'Confirmed',
-    'Sourcing',
-    'Dispatched',
-    'In Progress',
-    'Update Sent',
-  ];
-
   const scrollToSection = (id: ActiveSectionId) => {
     setIsFlyoutOpen(false);
     setActiveSection(id);
@@ -913,7 +821,7 @@ export default function App() {
       items.push({
         label: c(
           'request.title',
-          'عزیزانتان را به اسا بسپارید؛ ما از اینجا شروع می‌کنیم.',
+          'عزیزانتان را به آسا بسپارید؛ ما از اینجا شروع می‌کنیم.',
           'Entrust your loved ones to ASA — let\u2019s start here.'
         ),
         isActive: true,
@@ -1003,29 +911,6 @@ export default function App() {
           setProductsCatalog(GROCERY_PRODUCTS);
           setSiteConfig(INITIAL_SITE_CONFIG);
         }}
-        activeTrackedOrder={activeTrackedOrder}
-        onAdvanceTrackedOrderStage={(stageIdx) =>
-          setActiveTrackedOrder((prev) => ({
-            ...prev,
-            currentStageIndex: stageIdx,
-          }))
-        }
-        submittedReviews={submittedReviews}
-        onToggleApproveReview={(id) =>
-          setSubmittedReviews((prev) =>
-            prev.map((r) => (r.id === id ? { ...r, approved: !r.approved } : r))
-          )
-        }
-        conciergeMessages={conciergeMessages}
-        onReplyConciergeMessage={(id, replyText) =>
-          setConciergeMessages((prev) =>
-            prev.map((m) =>
-              m.id === id
-                ? { ...m, status: 'replied', adminReply: replyText }
-                : m
-            )
-          )
-        }
         registeredUsers={currentUser ? [currentUser] : []}
         onUpdateRegisteredUser={(updated) => {
           if (currentUser?.id === updated.id) {
@@ -1046,51 +931,7 @@ export default function App() {
         lang={lang}
         currency={currency}
         currentUser={currentUser}
-        onOpenOrderTracking={(ord) => {
-          const derivedReceiptItems = [
-            ...ord.productSummaries.map((summary, i) => ({
-              nameFa: summary,
-              nameEn: summary,
-              qtyLabelFa: 'طبق سبد سفارش',
-              qtyLabelEn: 'Per Order',
-              priceUsd: Math.max(
-                4,
-                Math.round(
-                  ord.passThroughTotalUsd /
-                    Math.max(1, ord.productSummaries.length)
-                )
-              ),
-            })),
-            ...ord.serviceTitles.map((srv) => ({
-              nameFa: srv,
-              nameEn: srv,
-              qtyLabelFa: 'خدمت آسا',
-              qtyLabelEn: 'ASA Service',
-              priceUsd: Math.max(
-                10,
-                Math.round(
-                  ord.asaServiceFeeUsd / Math.max(1, ord.serviceTitles.length)
-                )
-              ),
-            })),
-          ];
-          setActiveTrackedOrder({
-            referenceCode: ord.referenceCode,
-            residenceAddress: ord.residenceAddress,
-            deliveryWindow: ord.deliveryWindow,
-            itemsCount: ord.serviceTitles.length + ord.productSummaries.length,
-            currentStageIndex: ord.currentStageIndex,
-            createdAt: ord.createdAt,
-            recipientName: ord.recipientName,
-            passThroughTotalUsd: ord.passThroughTotalUsd,
-            asaServiceFeeUsd: ord.asaServiceFeeUsd,
-            personalMessageCard: ord.personalMessageCard,
-            stewardNameFa: ord.assignedStewardNameFa,
-            stewardNameEn: ord.assignedStewardNameEn,
-            receiptItems: derivedReceiptItems,
-          });
-          setIsTrackingModalOpen(true);
-        }}
+        onReorderOrder={(ord) => void handleReorderOrder(ord)}
         onOpenAdminDashboard={() => setIsAdminOpen(true)}
       />
 
@@ -1127,6 +968,12 @@ export default function App() {
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
+
+      {reorderNotice && (
+        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[70] max-w-[calc(100vw-24px)] bg-[var(--asa-green)] text-[#FFFFFF] px-4 py-2.5 text-xs shadow-xl" role="status">
+          {reorderNotice}
+        </div>
+      )}
 
       {/* Top Navigation Header — brand name only; the slogan lives
           in exactly one place on the site: the hero (Phase 1). */}
@@ -1274,7 +1121,7 @@ export default function App() {
                         >
                           <HeartHandshake className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
                           <span>
-                            {c('header.whyAsa', 'چرا اسا؟', 'Why ASA?')}
+                            {c('header.whyAsa', 'چرا آسا؟', 'Why ASA?')}
                           </span>
                         </button>
 
@@ -1312,47 +1159,6 @@ export default function App() {
               </AnimatePresence>
             </div>
 
-            {/* 1-Click 'Reorder from Last' Button in Header */}
-            <button
-              type="button"
-              onClick={() => handleReorderFromLast(true)}
-              className={`hidden xl:flex px-3 py-2 border items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
-                reorderToast
-                  ? 'bg-[var(--asa-green-mid)] border-[var(--asa-green-mid)] text-[#FFFFFF]'
-                  : 'bg-[var(--asa-surface)] border-[var(--asa-gold)]/40 hover:border-[var(--asa-gold)] text-[var(--asa-gold)]'
-              }`}
-            >
-              {reorderToast ? (
-                <>
-                  <Check className="w-3.5 h-3.5" />
-                  <span className="text-[11px] font-semibold">
-                    {ct('header.reorderRestored')}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span className="text-[11px] font-medium">
-                    {ct('header.reorderFromLast')}
-                  </span>
-                </>
-              )}
-            </button>
-
-            {/* Real-Time Order Lifecycle Status Trigger */}
-            <button
-              onClick={() => setIsTrackingModalOpen(true)}
-              className="hidden md:flex px-3 py-2 bg-[var(--asa-surface)] border border-[var(--asa-green-mid)]/60 hover:border-[var(--asa-gold)] text-[var(--asa-ink)] items-center gap-2 transition-all cursor-pointer whitespace-nowrap"
-            >
-              <span className="w-2 h-2 rounded-full bg-[var(--asa-green-mid)] animate-pulse" />
-              <span className="text-[11px]">{ct('header.liveTrackingPrefix')}</span>
-              <span className="text-[11px] text-[var(--asa-gold)] font-semibold">
-                {isFa
-                  ? stageBadgesFa[activeTrackedOrder.currentStageIndex]
-                  : stageBadgesEn[activeTrackedOrder.currentStageIndex]}
-              </span>
-            </button>
-
             <button
               onClick={handleToggleLang}
               className="hidden sm:flex px-3 py-2 border border-[var(--asa-gold)]/40 text-[var(--asa-gold)] hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap"
@@ -1384,14 +1190,6 @@ export default function App() {
 
           {/* Zone 3: Primary Action Buttons */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              onClick={() => setIsTrackingModalOpen(true)}
-              aria-label="Track live order"
-              className="md:hidden px-2 py-2 border border-[var(--asa-green-mid)]/60 bg-[var(--asa-surface)] text-[var(--asa-gold)] text-xs flex items-center gap-1 cursor-pointer"
-            >
-              <Activity className="w-3.5 h-3.5 text-[var(--asa-green-mid)]" />
-            </button>
-
             <button
               onClick={handleToggleLang}
               className="sm:hidden px-2 py-2 border border-[var(--asa-gold)]/40 text-[var(--asa-gold)] text-[11px] flex items-center gap-1 cursor-pointer"
@@ -1436,7 +1234,7 @@ export default function App() {
         </div>
       </header>
 
-      {/* Discreet Breadcrumb Trail + Reorder + Admin Panel + Currency Switcher */}
+      {/* Discreet Breadcrumb Trail + Admin Panel + Currency Switcher */}
       <div
         aria-label="Breadcrumb and Quick Controls Bar"
         className="sticky top-20 z-30 bg-[var(--asa-bg)]/95 backdrop-blur-md border-b border-white/[0.08] px-3 sm:px-8 lg:px-14 py-2 transition-all"
@@ -1474,18 +1272,8 @@ export default function App() {
             ))}
           </ol>
 
-          {/* Right/Left: Reorder from Last + Admin Dashboard + Welcome Tour + Multi-Currency Toggle */}
+          {/* Right/Left: Account + Admin Dashboard + Multi-Currency Toggle */}
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            {/* Reorder from Last Button (Visible on tablet/mobile where xl header button is hidden) */}
-            <button
-              type="button"
-              onClick={() => handleReorderFromLast(true)}
-              className="xl:hidden px-2.5 py-1 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 hover:border-[var(--asa-gold)] text-[var(--asa-gold)] flex items-center gap-1 transition-colors cursor-pointer"
-            >
-              <RotateCcw className="w-3 h-3" />
-              <span>{isFa ? 'تکرار سفارش قبلی' : 'Reorder Last'}</span>
-            </button>
-
             {/* User Sign Up / Login / Profile Trigger */}
             <button
               type="button"
@@ -1543,15 +1331,6 @@ export default function App() {
                 </span>
               </button>
             )}
-
-            <button
-              type="button"
-              onClick={handleDownloadStandaloneHtml}
-              className="px-2.5 py-1 bg-[var(--asa-surface)] border border-[var(--asa-green-mid)]/70 hover:bg-[var(--asa-gold)] hover:text-[var(--asa-on-gold)] hover:border-[var(--asa-gold)] text-[var(--asa-green-bright)] inline-flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
-            >
-              <Download className="w-3 h-3 text-[var(--asa-gold)]" />
-              <span>{ct('header.standaloneHtml')}</span>
-            </button>
 
             {/* Multi-Currency Toggle */}
             <div className="inline-flex items-center bg-[var(--asa-surface)] border border-white/15 p-0.5">
@@ -1611,7 +1390,7 @@ export default function App() {
         id="hero"
         className="relative overflow-hidden border-b border-white/10"
       >
-        <div className="relative max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-14 py-12 sm:py-16 lg:py-24">
+        <div className="relative max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-14 py-8 sm:py-10 lg:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Copy (7 Cols) */}
             <motion.div
@@ -1817,10 +1596,7 @@ export default function App() {
       />
       </Reveal>
       <Reveal>
-      <FamilyUpdateProofSection
-        lang={lang}
-        onOpenTracker={() => setIsTrackingModalOpen(true)}
-      />
+      <FamilyUpdateProofSection lang={lang} />
       </Reveal>
 
       {/* Phase 7: the Khoraak catalogue no longer sits on the
@@ -1859,7 +1635,7 @@ export default function App() {
       <Reveal>
       <section
         id="faq"
-        className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10"
+        className="relative py-10 sm:py-8 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10"
       >
 {/* Concise FAQs */}
         <div className="pt-2 sm:pt-4">
@@ -1917,7 +1693,7 @@ export default function App() {
       )}
 
       {/* Footer — Brand Identity without Tehran beside Logo */}
-      <footer className="bg-[var(--asa-bg-deep)] border-t border-white/10 py-12 px-4 sm:px-8 lg:px-14">
+      <footer className="bg-[var(--asa-bg-deep)] border-t border-white/10 py-8 px-4 sm:px-8 lg:px-14">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <img
@@ -1956,20 +1732,6 @@ export default function App() {
               <span>{isFa ? 'پنل مدیریت سایت' : 'Admin Dashboard'}</span>
             </button>
             <button
-              type="button"
-              onClick={() => handleReorderFromLast(true)}
-              className="hover:text-[var(--asa-gold)] transition-colors cursor-pointer flex items-center gap-1.5"
-            >
-              <RotateCcw className="w-3.5 h-3.5 text-[var(--asa-gold)]" />
-              <span>{isFa ? 'تکرار آخرین سفارش' : 'Reorder from Last'}</span>
-            </button>
-            <button
-              onClick={() => setIsTrackingModalOpen(true)}
-              className="hover:text-[var(--asa-gold)] transition-colors cursor-pointer"
-            >
-              {isFa ? 'رهگیری زنده سفارش' : 'Live Order Tracker'}
-            </button>
-            <button
               onClick={() => setIsOrderDrawerOpen(true)}
               className="text-[var(--asa-gold)] hover:underline cursor-pointer flex items-center gap-1.5 font-semibold"
             >
@@ -1997,15 +1759,6 @@ export default function App() {
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--asa-bg)]/96 backdrop-blur-xl border-t border-[var(--asa-gold)]/35 px-3 py-2 flex items-center justify-between gap-2">
         <button
           type="button"
-          onClick={() => handleReorderFromLast(true)}
-          className="px-2.5 py-2 bg-[var(--asa-surface)] border border-[var(--asa-gold)]/45 text-[var(--asa-gold)] text-[11px] flex items-center gap-1 shrink-0"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          <span>{isFa ? 'تکرار سفارش' : 'Reorder'}</span>
-        </button>
-
-        <button
-          type="button"
           onClick={() => setIsAdminOpen(true)}
           className="px-2.5 py-2 bg-[var(--asa-surface)] border border-white/15 text-[var(--asa-muted)] text-[11px] flex items-center gap-1 shrink-0"
         >
@@ -2023,7 +1776,7 @@ export default function App() {
         </button>
       </div>
 
-      {/* Unified Slide-Over Order Drawer with Reorder, Dietary Textarea, 3 Payment Gateways & Voice-to-Cart */}
+      {/* Unified Slide-Over Order Drawer with Dietary Textarea & Voice-to-Cart */}
       <OrderDrawer
         lang={lang}
         currency={currency}
@@ -2040,115 +1793,19 @@ export default function App() {
         cartProducts={cartProducts}
         onUpdateProductQuantity={handleUpdateQuantity}
         onClearAll={handleClearAll}
-        lastOrder={lastOrder}
-        onReorderFromLast={() => handleReorderFromLast(false)}
         paymentGateways={paymentGateways}
         parentProfile={parentProfile}
         onCreateOrder={handleCreateOrder}
-        onOrderDispatched={(details) => {
-          // Phase C: the real order(s) already exist in Supabase at
-          // this point (created by handleCreateOrder, with the
-          // database-issued reference code in details). What remains
-          // here is purely local bookkeeping: the reorder snapshot and
-          // the live-tracking modal's view of the just-placed order.
-          setLastOrder({
-            referenceCode: details.referenceCode,
-            dateLabelFa: 'همین الان',
-            dateLabelEn: 'Just Now',
-            serviceIds: [...selectedServiceIds],
-            productQuantities: { ...cartQuantities },
-            specialInstructions: details.specialInstructions,
-            recipientName: details.recipientName,
-            residenceAddress: details.residenceAddress,
-            personalMessageCard: details.personalMessageCard,
-          });
-          const liveReceiptItems = [
-            ...cartProducts.map(({ product, quantity }) => ({
-              nameFa: product.nameFa,
-              nameEn: product.name,
-              qtyLabelFa: `${quantity.toLocaleString('fa-IR')} × ${product.unitSizeFa}`,
-              qtyLabelEn: `${quantity} × ${product.unitSize}`,
-              priceUsd: product.price * quantity,
-            })),
-            ...selectedServices.map((srv) => ({
-              nameFa: srv.titleFa,
-              nameEn: srv.title,
-              qtyLabelFa: 'خدمت تخصصی آسا',
-              qtyLabelEn: 'ASA Service',
-              priceUsd: srv.price,
-            })),
-          ];
-          setActiveTrackedOrder({
-            referenceCode: details.referenceCode,
-            residenceAddress: details.residenceAddress,
-            deliveryWindow: details.deliveryWindow,
-            itemsCount: totalOrderCount,
-            currentStageIndex: 0,
-            createdAt: 'Just Now',
-            recipientName: details.recipientName,
-            passThroughTotalUsd: details.passThroughTotalUsd,
-            asaServiceFeeUsd: details.asaServiceFeeUsd,
-            personalMessageCard: details.personalMessageCard,
-            stewardNameFa: 'سهراب فرهمند (همراه ارشد آسا همراه)',
-            stewardNameEn: 'Sohrab Farahmand (Senior Steward)',
-            receiptItems: liveReceiptItems,
-          });
-        }}
-        onOpenTracking={() => {
-          setIsOrderDrawerOpen(false);
-          setIsTrackingModalOpen(true);
-        }}
         onOpenWaitlistModal={(distCode) => {
           setWaitlistDistrictCode(distCode);
           setIsWaitlistModalOpen(true);
         }}
       />
 
-      {/* Real-Time Order Lifecycle Tracking Modal */}
-      <OrderTrackingModal
-        lang={lang}
-        currency={currency}
-        isOpen={isTrackingModalOpen}
-        onClose={() => setIsTrackingModalOpen(false)}
-        activeOrder={activeTrackedOrder}
-        onAdvanceStage={(nextIdx) =>
-          setActiveTrackedOrder((prev) => ({
-            ...prev,
-            currentStageIndex: nextIdx,
-          }))
-        }
-        onSubmitReview={(rev) =>
-          setSubmittedReviews((prev) => [
-            {
-              ...rev,
-              id: `rev-${Date.now()}`,
-              createdAt: isFa ? 'همین الان' : 'Just Now',
-              approved: true,
-            },
-            ...prev,
-          ])
-        }
-      />
-
       {/* Floating Concierge Chat & Direct Tehran Coordinator Desk —
           mounted only once revealed (20s or scroll to services, Phase 1) */}
       {isChatVisible && (
-        <ConciergeChatWidget
-        lang={lang}
-        messages={conciergeMessages}
-        onSendMessage={(msg) =>
-          setConciergeMessages((prev) => [
-            ...prev,
-            {
-              ...msg,
-              id: `msg-${Date.now()}`,
-              createdAt: isFa ? 'همین الان' : 'Just Now',
-              status: 'unread',
-            },
-          ])
-        }
-          onOpenAdminInbox={() => setIsAdminOpen(true)}
-        />
+        <ConciergeChatWidget lang={lang} />
       )}
     </div>
     </MotionConfig>

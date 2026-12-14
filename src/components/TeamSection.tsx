@@ -27,14 +27,14 @@ export const TeamSection: React.FC<{ lang: Language }> = ({ lang }) => {
   return (
     <section
       id="team"
-      className="relative py-20 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10"
+      className="relative py-10 sm:py-12 px-4 sm:px-8 lg:px-14 max-w-[1440px] mx-auto border-t border-white/10"
     >
-      <div className="max-w-3xl mb-10">
+      <div className="max-w-3xl mb-6">
         <p className="text-xs uppercase tracking-[0.2em] text-[var(--asa-gold)] mb-2 font-semibold flex items-center gap-2">
           <Users className="w-4 h-4" />
           <span>{txt('team.eyebrow', 'تیم آسا', 'The ASA Team')}</span>
         </p>
-        <h2 className="font-serif text-3xl sm:text-5xl text-[var(--asa-ink)] leading-tight mb-5">
+        <h2 className="font-serif text-2xl sm:text-4xl text-[var(--asa-ink)] leading-tight mb-3">
           {txt(
             'team.title',
             'آدم‌هایی که کنار عزیزان شما هستند',
