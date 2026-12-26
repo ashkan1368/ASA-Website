@@ -403,23 +403,23 @@ export const WaitlistJoinModal: React.FC<WaitlistJoinModalProps> = ({
                       >
                         <option value="All Pillars">
                           {isFa
-                            ? 'هر سه ستون (آسا همراه + خوراک + سلامت)'
-                            : 'All 3 Pillars (Hamrah + Khoraak + Salamat)'}
+                            ? 'هر سه ستون (آسا همراه + سلامت + غذا)'
+                            : 'All 3 Pillars (Hamrah + Salamat + Ghaza)'}
                         </option>
                         <option value="Asa Hamrah">
                           {isFa
-                            ? 'آسا همراه (خرید هفتگی با فاکتور رسمی و امور منزل)'
-                            : 'Asa Hamrah (Weekly Shopping & Errands)'}
-                        </option>
-                        <option value="Asa Khoraak">
-                          {isFa
-                            ? 'آسا خوراک (بسته‌های غذای خانگی کم‌نمک)'
-                            : 'Asa Khoraak (Low-Sodium Home Meals)'}
+                            ? 'آسا همراه (کارهای اداری، مراجعات رسمی و روزمره)'
+                            : 'Asa Hamrah (Administrative & Everyday Errands)'}
                         </option>
                         <option value="Asa Pezeshk">
                           {isFa
-                            ? 'آسا سلامت (همراهی در نوبت پزشک و آزمایشگاه)'
-                            : 'Asa Salamat (Doctor Visit Accompaniment)'}
+                            ? 'آسا سلامت (همراهی مراجعات درمانی، رزرو ویزیت و یادآوری نوبت‌ها)'
+                            : 'Asa Salamat (Medical Visit Accompaniment & Appointments)'}
+                        </option>
+                        <option value="Asa Khoraak">
+                          {isFa
+                            ? 'آسا غذا (خرید مستقیم از بازار توسط تیم آسا)'
+                            : 'Asa Ghaza (Direct Market Shopping by the ASA Team)'}
                         </option>
                       </select>
                     </div>

@@ -149,7 +149,7 @@
 }
 
 /* Package cards: gentle lift + gold edge on hover (middle card
-   آسا باهم keeps its stronger permanent highlight). */
+   آسا اطمینان keeps its stronger permanent highlight). */
 .asa-package-card {
   transition: box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 350ms cubic-bezier(0.16, 1, 0.3, 1);

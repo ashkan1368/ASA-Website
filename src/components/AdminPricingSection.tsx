@@ -71,17 +71,21 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
   });
   const [adding, setAdding] = useState(false);
 
-  // Pricing calculator — research base defaults (Azar 1405 build-up)
+  // Pricing calculator — Ashk's approved model (2026-12-26): base rate
+  // 2,200,000 Toman/hour, a visit is 2 hours + same-day report, and
+  // transport is free in Tehran districts 1–6 (outside districts 1–6,
+  // over 20 km, or peak traffic: +1% of the hourly rate per hour =
+  // 22,000 Toman/hour). The discount defaults reproduce the approved
+  // package prices: trial 4.4M, آسا همراه 17M, آسا اطمینان 32M,
+  // آسا آرامش 45M Toman.
   const [calc, setCalc] = useState({
-    hourlyWage: 141000,
+    hourlyWage: 2200000,
     visitHours: 2,
-    travelHours: 1,
-    transport: 200000,
-    overheadPct: 25,
-    marginPct: 20,
-    discount4: 5,
-    discount8: 7.5,
-    discount12: 10,
+    transportSurchargePct: 1,
+    discount1: 0,
+    discount4: 3.41,
+    discount8: 9.09,
+    discount12: 14.77,
   });
 
   const fmtToman = useCallback(
@@ -234,18 +238,15 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
 
   // ------------------------------------------------------------- calculator
   const calcResult = useMemo(() => {
-    const labourHours = calc.visitHours + calc.travelHours;
-    const direct = calc.hourlyWage * labourHours + calc.transport;
-    const fullCost = direct * (1 + calc.overheadPct / 100);
-    // Margin is a share of the selling price (as in the approved research
-    // build-up: cost 777,600 → price 972,000 at a 20% margin), so divide.
-    const marginShare = Math.min(calc.marginPct, 95) / 100;
-    const perVisitPrice = fullCost / (1 - marginShare);
+    const perVisitPrice = calc.hourlyWage * calc.visitHours;
+    const transportSurchargePerHour =
+      (calc.hourlyWage * calc.transportSurchargePct) / 100;
     const round100k = (n: number) => Math.round(n / 100000) * 100000;
     return {
-      fullCost,
       perVisitPrice,
+      transportSurchargePerHour,
       packages: [
+        { visits: 1, price: round100k(perVisitPrice * 1 * (1 - calc.discount1 / 100)) },
         { visits: 4, price: round100k(perVisitPrice * 4 * (1 - calc.discount4 / 100)) },
         { visits: 8, price: round100k(perVisitPrice * 8 * (1 - calc.discount8 / 100)) },
         { visits: 12, price: round100k(perVisitPrice * 12 * (1 - calc.discount12 / 100)) },
@@ -618,12 +619,10 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                {calcField('hourlyWage', 'admin.pricing.calculator.hourlyWage', 1000)}
-                {calcField('transport', 'admin.pricing.calculator.transport', 1000)}
+                {calcField('hourlyWage', 'admin.pricing.calculator.hourlyWage', 10000)}
                 {calcField('visitHours', 'admin.pricing.calculator.visitHours', 0.5)}
-                {calcField('travelHours', 'admin.pricing.calculator.travelHours', 0.5)}
-                {calcField('overheadPct', 'admin.pricing.calculator.overheadPct', 1)}
-                {calcField('marginPct', 'admin.pricing.calculator.marginPct', 1)}
+                {calcField('transportSurchargePct', 'admin.pricing.calculator.transportSurchargePct', 0.5)}
+                {calcField('discount1', 'admin.pricing.calculator.discount1', 0.5)}
                 {calcField('discount4', 'admin.pricing.calculator.discount4', 0.5)}
                 {calcField('discount8', 'admin.pricing.calculator.discount8', 0.5)}
                 {calcField('discount12', 'admin.pricing.calculator.discount12', 0.5)}
@@ -632,18 +631,18 @@ export const AdminPricingSection: React.FC<{ lang: Language }> = ({ lang }) => {
               <div className="bg-[var(--asa-bg)] border border-white/10 p-4 space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-[var(--asa-muted)]">
-                    {t('admin.pricing.calculator.perVisitCost')}
-                  </span>
-                  <span className="font-mono text-[var(--asa-ink)]">
-                    {fmtToman(calcResult.fullCost)} {t('admin.pricing.toman')}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-[var(--asa-muted)]">
                     {t('admin.pricing.calculator.perVisitPrice')}
                   </span>
                   <span className="font-mono text-[var(--asa-gold)] font-bold">
                     {fmtToman(calcResult.perVisitPrice)} {t('admin.pricing.toman')}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-[var(--asa-muted)]">
+                    {t('admin.pricing.calculator.transportSurchargePerHour')}
+                  </span>
+                  <span className="font-mono text-[var(--asa-ink)]">
+                    {fmtToman(calcResult.transportSurchargePerHour)} {t('admin.pricing.toman')}
                   </span>
                 </div>
                 <div className="border-t border-white/10 pt-2.5 space-y-2">

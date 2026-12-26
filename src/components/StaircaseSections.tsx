@@ -61,11 +61,11 @@ const STEP_ICONS: LucideIcon[] = [
   FileText,
 ];
 const FORWHOM_ICONS: LucideIcon[] = [
-  UtensilsCrossed,
   CalendarCheck,
+  UtensilsCrossed,
   FileText,
 ];
-const FORWHOM_SERVICES: SixServiceSlug[] = ['ghaza', 'salamat', 'gozaresh'];
+const FORWHOM_SERVICES: SixServiceSlug[] = ['salamat', 'ghaza', 'gozaresh'];
 
 function useTxt(lang: Language) {
   const isFa = lang === 'fa';
@@ -318,7 +318,7 @@ export const ForWhomSection: React.FC<{
           {cards.map((card, i) => {
             const Icon = FORWHOM_ICONS[i % FORWHOM_ICONS.length];
             const slug = (
-              ['hamrah', 'ghaza', 'salamat', 'neshat', 'khaneh', 'gozaresh'].includes(
+              ['hamrah', 'salamat', 'neshat', 'khaneh', 'ghaza', 'gozaresh'].includes(
                 card.linkSlug
               )
                 ? card.linkSlug
