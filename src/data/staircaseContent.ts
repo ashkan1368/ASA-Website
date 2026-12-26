@@ -19,9 +19,9 @@ export const WHY_SECTION_CONTENT = {
   titleFa: 'چرا خانواده‌ها به آسا اعتماد می‌کنند',
   titleEn: 'Why families trust ASA',
   beliefFa:
-    'ما در آسا باور داریم مراقبت از عزیزان فقط به معنای انجام چند کار روزمره نیست؛ بلکه یعنی توجه، احترام، همدلی و حضور در لحظاتی که بودن یک همراه اهمیت دارد. تلاش می‌کنیم فاصله‌ها را کمتر کنیم و به شما اطمینان بدهیم که عزیزانتان فراموش نشده‌اند.',
+    'ما در آسا باور داریم مراقبت از عزیزان فقط به معنای انجام چند کار روزمره نیست؛ بلکه یعنی توجه، احترام، همدلی و حضور در لحظاتی که بودن یک همراه اهمیت دارد. در کارهای اداری، مراجعات درمانی و خرید خانه همراهشان هستیم؛ خیال شما راحت باشد، عزیزانتان دست تنها نیستند.',
   beliefEn:
-    'At ASA we believe caring for your loved ones is not just doing a few daily tasks; it means attention, respect, empathy, and being present in the moments when a companion matters most. We work to make distances smaller and to assure you that your loved ones are not forgotten.',
+    'At ASA we believe caring for your loved ones is not just doing a few daily tasks; it means attention, respect, empathy, and being present in the moments when a companion matters most. We are beside them for administrative errands, medical visits and home shopping — rest assured, your loved ones are not left on their own.',
   advantagesTitleFa: 'مزیت‌های آسا',
   advantagesTitleEn: 'The ASA advantages',
   advantagesFa: [
@@ -95,28 +95,28 @@ export const FORWHOM_SECTION_CONTENT = {
   titleEn:
     'For children living far away — and families living far from their loved ones',
   introFa:
-    'اگر از خارج از کشور نگران عزیزتان در تهران هستید — وعده‌های غذایی‌اش، مراجعهٔ پزشکی‌اش، تنهایی‌اش — آسا دقیقاً برای همین ساخته شده است؛ تا وقتی وارد سایت می‌شوید، فوراً حس کنید مسئلهٔ شما را می‌فهمیم.',
+    'اگر از خارج از کشور نگران عزیزتان در تهران هستید — مراجعهٔ درمانی‌اش، خرید خانه‌اش، تنهایی‌اش — آسا دقیقاً برای همین ساخته شده است؛ تا وقتی وارد سایت می‌شوید، فوراً حس کنید مسئلهٔ شما را می‌فهمیم.',
   introEn:
-    'If you live abroad and worry about your loved one in Tehran — their meals, their medical appointments, their loneliness — ASA was built exactly for this: so that the moment you arrive here, you feel we understand your problem.',
+    'If you live abroad and worry about your loved one in Tehran — their medical visits, their home shopping, their loneliness — ASA was built exactly for this: so that the moment you arrive here, you feel we understand your problem.',
   cardTitlesFa: [
-    'از راه دور نگران وعده‌های غذایی‌اش هستید؟',
-    'مراجعهٔ پزشکی‌اش را کسی همراهی نمی‌کند؟',
+    'مراجعهٔ درمانی‌اش را کسی همراهی نمی‌کند؟',
+    'از راه دور نگران خرید و وعده‌های غذایی‌اش هستید؟',
     'هفته‌هاست از حالش خبر دقیقی ندارید؟',
   ],
   cardTitlesEn: [
-    'Worried from afar about their meals?',
-    'No one to accompany them to the doctor?',
+    'No one to accompany them on medical visits?',
+    'Worried from afar about their shopping and meals?',
     'Haven’t had clear news of them for weeks?',
   ],
   cardDescsFa: [
-    'آسا غذا وعده‌های غذایی دلخواه عزیزتان را تهیه و به منزل می‌رساند.',
-    'آسا سلامت نوبت را هماهنگ می‌کند و در مراجعهٔ پزشکی همراهشان است.',
-    'آسا گزارش پس از هر ملاقات، گزارش متنی و تصویری برایتان می‌فرستد.',
+    'آسا سلامت ویزیت را رزرو می‌کند، آزمایشگاه و تصویربرداری را هماهنگ می‌کند، نوبت‌ها را یادآوری می‌کند و در مراجعهٔ درمانی همراهشان است.',
+    'آسا غذا مستقیم از بازار توسط تیم آسا خرید می‌کند؛ بدون درصد اضافه، با فاکتور رسمی، و اقلام را مرتب در یخچال و خانه می‌چیند.',
+    'آسا گزارش همان روز هر ملاقات، گزارش متنی و تصویری برایتان می‌فرستد.',
   ],
   cardDescsEn: [
-    'Asa Ghaza prepares your loved one’s favourite meals and delivers them home.',
-    'Asa Salamat arranges the appointment and accompanies them to the doctor.',
-    'Asa Gozaresh sends you a written and photo report after every visit.',
+    'Asa Salamat books the appointment, coordinates laboratory tests and imaging, reminds them of appointments, and accompanies them on medical visits.',
+    'Asa Ghaza is bought directly from the market by the ASA team — no added percentage, with an official receipt — and put away neatly in the fridge and home.',
+    'Asa Gozaresh sends you a written and photo report the same day as every visit.',
   ],
 };
 
@@ -135,9 +135,9 @@ export const CONTACT_SECTION_CONTENT = {
   titleFa: 'عزیزانتان را به آسا بسپارید؛ ما از اینجا شروع می‌کنیم.',
   titleEn: 'Entrust your loved ones to ASA; we start from here.',
   subtitleFa:
-    'برای دریافت خدمات آسا، کافی است اطلاعات اولیه خود و عزیزانتان را ثبت کنید. کارشناسان ما در اولین فرصت با شما تماس می‌گیرند تا درباره نیازها، نوع خدمات و نحوه ارائه آن هماهنگ شوید.',
+    'خیال شما راحت باشد، عزیزانتان دست تنها نیستند. برای دریافت خدمات آسا، کافی است اطلاعات اولیه خود و عزیزانتان را ثبت کنید. کارشناسان ما در اولین فرصت با شما تماس می‌گیرند تا درباره نیازها، نوع خدمات و نحوه ارائه آن هماهنگ شوید.',
   subtitleEn:
-    'To receive ASA services, simply register your and your loved one’s basic information. Our specialists will call you at the earliest opportunity to coordinate needs, service types and how they are delivered.',
+    'Rest assured — your loved ones are not left on their own. To receive ASA services, simply register your and your loved one’s basic information. Our specialists will call you at the earliest opportunity to coordinate needs, service types and how they are delivered.',
   ctaFa: 'درخواست مشاوره',
   ctaEn: 'Request Consultation',
 };

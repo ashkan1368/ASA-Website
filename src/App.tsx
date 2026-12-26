@@ -119,8 +119,8 @@ type ActiveSectionId =
 const SERVICE_DEPARTMENTS: ServiceDepartment[] = [
   'All Divisions',
   'Asa Hamrah',
-  'Asa Khoraak',
   'Asa Pezeshk',
+  'Asa Khoraak',
 ];
 
 const GROCERY_CATEGORIES: GroceryCategory[] = [
@@ -147,9 +147,9 @@ const INITIAL_SITE_CONFIG: SiteContentConfig = {
   heroTitleEn: 'Even from far away,',
   heroHighlightEn: 'be there for your family.',
   heroSubtitleFa:
-    'آسا کنار عزیزان شما در تهران حاضر است؛ برای روزهایی که نمی‌توانید کنارشان باشید، ما به نمایندگی از شما همراهشان هستیم.',
+    'دیگر فاصله‌ها مهم نیستند، وقتی کسی هست که همراه عزیزانتان باشد. با اینکه دور هستید، اما کنارشان هستید. در کارهای اداری، مراجعات درمانی و خرید خانه همراهشان هستیم. خیال شما راحت باشد، عزیزانتان دست تنها نیستند.',
   heroSubtitleEn:
-    'ASA is present beside your loved ones in Tehran — for the days you cannot be by their side, we accompany them on your behalf.',
+    'Distance no longer matters when someone is there beside your loved ones. Though you are far away, you are still by their side. We accompany them in administrative errands, medical visits and home shopping. Rest assured — your loved ones are not on their own.',
 };
 
 /**
@@ -540,8 +540,8 @@ export default function App() {
           );
     const description = c(
       'seo.homeDescription',
-      'آسا؛ همراهی، توجه و حضور کنار عزیزان شما در تهران، به نمایندگی از خانواده‌ای که دور از آن‌ها زندگی می‌کند.',
-      'ASA: companionship, attention and a trusted presence beside your loved ones in Tehran, on behalf of families who live far away.'
+      'دیگر فاصله‌ها مهم نیستند، وقتی کسی هست که همراه عزیزانتان باشد. در کارهای اداری، مراجعات درمانی و خرید خانه همراهشان هستیم؛ خیال شما راحت باشد، عزیزانتان دست تنها نیستند.',
+      'Distance no longer matters when someone is there beside your loved ones. We accompany them for administrative errands, medical visits and home shopping — rest assured, they are not left on their own.'
     );
     document
       .querySelector('meta[name="description"]')
@@ -1645,12 +1645,12 @@ export default function App() {
               </span>
               <p className="text-xs text-[var(--asa-muted)]">
                 {isFa
-                  ? `آسا همراه · آسا غذا · آسا سلامت · آسا نشاط · آسا خانه · آسا گزارش (${c(
+                  ? `آسا همراه · آسا سلامت · آسا نشاط · آسا خانه · آسا غذا · آسا گزارش (${c(
                       'brand.coverageNote',
                       siteConfig.operationalCityNoteFa,
                       siteConfig.operationalCityNoteEn
                     )})`
-                  : `Asa Hamrah · Asa Ghaza · Asa Salamat · Asa Neshat · Asa Khaneh · Asa Gozaresh (${c(
+                  : `Asa Hamrah · Asa Salamat · Asa Neshat · Asa Khaneh · Asa Ghaza · Asa Gozaresh (${c(
                       'brand.coverageNote',
                       siteConfig.operationalCityNoteFa,
                       siteConfig.operationalCityNoteEn

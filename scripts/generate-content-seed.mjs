@@ -133,9 +133,9 @@ const MANIFEST = [
   // (section "sixServices", keys six.*).
 
   // ---------------------------------------------------- supermarket
-  { key: 'supermarket.eyebrow', section: 'supermarket', labelFa: 'برچسب بالای عنوان سوپرمارکت', labelEn: 'Supermarket section eyebrow', source: L('آسا خوراک و سوپرمارکت خانواده · قیمت خالص فاکتور فروشگاه', 'Asa Khoraak & Family Supermarket · Exact Store Receipt Pricing') },
-  { key: 'supermarket.title', section: 'supermarket', labelFa: 'عنوان سوپرمارکت — بخش اول', labelEn: 'Supermarket title — first part', source: L('سوپرمارکت خانواده و', 'Asa Khoraak &') },
-  { key: 'supermarket.titleHighlight', section: 'supermarket', labelFa: 'عنوان سوپرمارکت — بخش برجسته (طلایی)', labelEn: 'Supermarket title — highlight (gold)', source: L('آسا خوراک', 'Family Market') },
+  { key: 'supermarket.eyebrow', section: 'supermarket', labelFa: 'برچسب بالای عنوان سوپرمارکت', labelEn: 'Supermarket section eyebrow', source: L('آسا غذا و سوپرمارکت خانواده · خرید مستقیم از بازار، بدون درصد اضافه، با فاکتور رسمی', 'Asa Ghaza & Family Supermarket · Direct market shopping, no added percentage, official receipt') },
+  { key: 'supermarket.title', section: 'supermarket', labelFa: 'عنوان سوپرمارکت — بخش اول', labelEn: 'Supermarket title — first part', source: L('سوپرمارکت خانواده و', 'Family Supermarket &') },
+  { key: 'supermarket.titleHighlight', section: 'supermarket', labelFa: 'عنوان سوپرمارکت — بخش برجسته (طلایی)', labelEn: 'Supermarket title — highlight (gold)', source: L('آسا غذا', 'Asa Ghaza') },
 
   // ------------------------------------------------------- packages
   { key: 'packages.eyebrow', section: 'packages', labelFa: 'برچسب بالای عنوان بسته‌ها', labelEn: 'Packages section eyebrow', source: L('ابزارهای هوشمند برنامه‌ریزی و شفافیت مالی آسا', 'ASA Smart Family Planning & Financial Transparency Suite') },
@@ -228,7 +228,7 @@ const MANIFEST_STEP2 = [
   { key: 'familyUpdate.proofBody', section: 'familyUpdate', labelFa: 'متن بخش اثبات شفافیت (تب فاکتور)', labelEn: 'Proof tab body', multiline: true, source: L('همراهان آسا پس از خرید از فروشگاه‌های معتبر منطقه ۱ تا ۶ تهران، میوه‌ها و لبنیات را شست‌وشو و ضدعفونی کرده، ظروف دارای برچسب تاریخ «آسا خوراک» را در طبقات یخچال می‌چینند و فاکتور رسمی را بدون ۱ ریال اختلاف برای شما ارسال می‌کنند.', 'Our stewards sanitize produce, organize dated Asa Khoraak meal trays inside your parent’s refrigerator, and upload the itemized store receipt with zero markup.') },
 
   // --------------------------------------------------------- packages
-  { key: 'packages.tab1Eyebrow', section: 'packages', labelFa: 'تب ۱ — برچسب بالای عنوان', labelEn: 'Tab 1 — eyebrow', source: L('بسته‌های ماهانه آسا همراه', 'Monthly Asa Hamrah Packages') },
+  { key: 'packages.tab1Eyebrow', section: 'packages', labelFa: 'تب ۱ — برچسب بالای عنوان', labelEn: 'Tab 1 — eyebrow', source: L('دیدار آزمایشی ۴٬۴۰۰٬۰۰۰ تومان · آسا همراه ۱۷٬۰۰۰٬۰۰۰ · آسا اطمینان ۳۲٬۰۰۰٬۰۰۰ · آسا آرامش ۴۵٬۰۰۰٬۰۰۰ تومان', 'Trial Visit 4,400,000 Toman · Asa Hamrah 17,000,000 · Asa Etminan 32,000,000 · Asa Aramesh 45,000,000 Toman') },
   { key: 'packages.tab1Title', section: 'packages', labelFa: 'تب ۱ — عنوان (اشتراک ماهانه)', labelEn: 'Tab 1 — title (subscriptions)', source: L('۱. بسته‌های ماهانه', '1. Monthly Packages') },
   { key: 'packages.tab2Eyebrow', section: 'packages', labelFa: 'تب ۲ — برچسب بالای عنوان', labelEn: 'Tab 2 — eyebrow', source: L('۰٪ سود پنهان روی کالا', '0% Hidden Markup') },
   { key: 'packages.tab2Title', section: 'packages', labelFa: 'تب ۲ — عنوان (ماشین‌حساب شفافیت)', labelEn: 'Tab 2 — title (calculator)', source: L('۲. ماشین‌حساب شفافیت مالی', '2. Zero-Markup Calculator') },

@@ -57,8 +57,8 @@ const PACKAGE_PRESENTATION: Record<number, PackagePresentation> = {
     badgeEn: 'Start Here',
     descriptionFa: 'یک ملاقات برای آشنایی با آسا، پیش از انتخاب بستهٔ ماهانه.',
     descriptionEn: 'A single visit to get to know ASA before choosing a monthly package.',
-    featuresFa: ['۱ ملاقات', 'ملاقات دو ساعته', 'آشنایی با همراه و شیوهٔ گزارش‌دهی آسا'],
-    featuresEn: ['1 visit', 'One 2-hour visit', 'Meet the companion and see how ASA reports back'],
+    featuresFa: ['۱ دیدار', 'دیدار دو ساعته با گزارش همان روز', 'ایاب‌وذهاب رایگان در مناطق ۱ تا ۶ تهران', 'آشنایی با همراه و شیوهٔ گزارش‌دهی آسا'],
+    featuresEn: ['1 visit', 'One 2-hour visit with a same-day report', 'Free transport in Tehran districts 1–6', 'Meet the companion and see how ASA reports back'],
   },
   4: {
     badgeFa: 'همراهی منظم',
@@ -66,14 +66,16 @@ const PACKAGE_PRESENTATION: Record<number, PackagePresentation> = {
     descriptionFa: 'مناسب خانواده‌هایی که می‌خواهند عزیزشان به‌صورت منظم ملاقات شود.',
     descriptionEn: 'For families who want their loved one visited regularly.',
     featuresFa: [
-      '۴ ملاقات در ماه',
-      'هر ملاقات دو ساعته (۸ ساعت همراهی ماهانه)',
-      'گزارش متنی بعد از هر ملاقات',
+      '۴ دیدار در ماه',
+      'هر دیدار دو ساعته (۸ ساعت همراهی ماهانه)',
+      'گزارش همان روز بعد از هر دیدار',
+      'ایاب‌وذهاب رایگان در مناطق ۱ تا ۶ تهران',
     ],
     featuresEn: [
       '4 visits per month',
       'Each visit lasts 2 hours (8 hours of companionship monthly)',
-      'Written report after every visit',
+      'Same-day report after every visit',
+      'Free transport in Tehran districts 1–6',
     ],
   },
   8: {
@@ -82,15 +84,17 @@ const PACKAGE_PRESENTATION: Record<number, PackagePresentation> = {
     descriptionFa: 'برای خانواده‌هایی که می‌خواهند حضور و همراهی بیشتری برای عزیزشان فراهم کنند.',
     descriptionEn: 'For families who want more presence and companionship for their loved one.',
     featuresFa: [
-      '۸ ملاقات در ماه',
-      'هر ملاقات دو ساعته (۱۶ ساعت همراهی ماهانه)',
-      'گزارش تصویری و متنی',
+      '۸ دیدار در ماه',
+      'هر دیدار دو ساعته (۱۶ ساعت همراهی ماهانه)',
+      'گزارش همان روز، تصویری و متنی',
+      'ایاب‌وذهاب رایگان در مناطق ۱ تا ۶ تهران',
       'هماهنگی امور روزمره و هماهنگی با خانواده',
     ],
     featuresEn: [
       '8 visits per month',
       'Each visit lasts 2 hours (16 hours of companionship monthly)',
-      'Photo and written reports',
+      'Same-day photo and written reports',
+      'Free transport in Tehran districts 1–6',
       'Coordination of everyday matters and with the family',
     ],
   },
@@ -102,18 +106,20 @@ const PACKAGE_PRESENTATION: Record<number, PackagePresentation> = {
     descriptionEn:
       "ASA's most complete companionship — for families who want visits, planning and regular reports handled with priority, without a worry.",
     featuresFa: [
-      '۱۲ ملاقات در ماه',
-      'هر ملاقات دو ساعته (۲۴ ساعت همراهی ماهانه)',
-      'گزارش تصویری و متنی',
+      '۱۲ دیدار در ماه',
+      'هر دیدار دو ساعته (۲۴ ساعت همراهی ماهانه)',
+      'گزارش همان روز، تصویری و متنی',
+      'ایاب‌وذهاب رایگان در مناطق ۱ تا ۶ تهران',
       'برنامه‌ریزی اختصاصی',
       'گزارش منظم به خانواده',
       'هماهنگی خدمات موردنیاز',
-      'اولویت در هماهنگی زمان ملاقات',
+      'اولویت در هماهنگی زمان دیدار',
     ],
     featuresEn: [
       '12 visits per month',
       'Each visit lasts 2 hours (24 hours of companionship monthly)',
-      'Photo and written reports',
+      'Same-day photo and written reports',
+      'Free transport in Tehran districts 1–6',
       'Dedicated planning',
       'Regular reports to the family',
       'Coordination of the services needed',
@@ -347,7 +353,7 @@ export const FamilyPeaceSuite: React.FC<FamilyPeaceSuiteProps> = ({
           <Crown className="w-5 h-5 shrink-0" />
           <div className="min-w-0">
             <span className="text-[10px] uppercase tracking-wider block opacity-80">
-              {c('packages.tab1Eyebrow', 'بسته‌های ماهانه آسا همراه', 'Monthly Asa Hamrah Packages')}
+              {c('packages.tab1Eyebrow', 'دیدار آزمایشی ۴٬۴۰۰٬۰۰۰ تومان · آسا همراه ۱۷٬۰۰۰٬۰۰۰ · آسا اطمینان ۳۲٬۰۰۰٬۰۰۰ · آسا آرامش ۴۵٬۰۰۰٬۰۰۰ تومان', 'Trial Visit 4,400,000 Toman · Asa Hamrah 17,000,000 · Asa Etminan 32,000,000 · Asa Aramesh 45,000,000 Toman')}
             </span>
             <span className="text-xs sm:text-sm truncate block">
               {c('packages.tab1Title', '۱. بسته‌های ماهانه', '1. Monthly Packages')}

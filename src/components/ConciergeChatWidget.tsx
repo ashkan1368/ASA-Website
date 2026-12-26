@@ -10,9 +10,9 @@ import {
 } from '../lib/conciergeChat';
 
 const TEMPLATES = [
-  { fa: 'هماهنگی خرید هفتگی منزل و نان سنگک داغ برای فردا صبح', en: 'Schedule weekly grocery & fresh Sangak delivery for tomorrow morning' },
+  { fa: 'همراهی برای کارهای اداری و مراجعات رسمی در تهران', en: 'Accompaniment for administrative errands and official visits in Tehran' },
   { fa: 'همراهی برای ویزیت پزشک متخصص در تهران', en: 'Book Asa Salamat accompaniment for a clinic appointment in Tehran' },
-  { fa: 'سوال درباره بسته‌های غذایی آسا غذا', en: 'Question about Asa Ghaza meal packages' },
+  { fa: 'خرید مستقیم از بازار توسط تیم آسا و چیدمان در خانه', en: 'Direct market shopping by the ASA team, put away neatly at home' },
 ];
 const LAST_SEEN_KEY = 'asa_concierge_last_seen_v1';
 

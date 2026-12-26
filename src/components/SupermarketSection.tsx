@@ -267,8 +267,8 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
           <p className="text-xs uppercase tracking-[0.2em] text-[var(--asa-gold)] mb-2 font-semibold">
             {c(
               'supermarket.eyebrow',
-              'آسا خوراک و سوپرمارکت خانواده · قیمت خالص فاکتور فروشگاه',
-              'Asa Khoraak & Family Supermarket · Exact Store Receipt Pricing'
+              'آسا غذا و سوپرمارکت خانواده · خرید مستقیم از بازار، بدون درصد اضافه، با فاکتور رسمی',
+              'Asa Ghaza & Family Supermarket · Direct market shopping, no added percentage, official receipt'
             )}
           </p>
           <h2
@@ -276,9 +276,9 @@ export const SupermarketSection: React.FC<SupermarketSectionProps> = ({
               embedded ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'
             } text-[var(--asa-ink)] leading-tight`}
           >
-            {c('supermarket.title', 'سوپرمارکت خانواده و', 'Asa Khoraak &')}{' '}
+            {c('supermarket.title', 'سوپرمارکت خانواده و', 'Family Supermarket &')}{' '}
             <span className="italic font-normal text-[var(--asa-gold)]">
-              {c('supermarket.titleHighlight', 'آسا خوراک', 'Family Market')}
+              {c('supermarket.titleHighlight', 'آسا غذا', 'Asa Ghaza')}
             </span>
           </h2>
         </div>

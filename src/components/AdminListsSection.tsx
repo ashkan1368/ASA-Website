@@ -447,10 +447,10 @@ export const AdminListsSection: React.FC<{ lang: Language }> = ({ lang }) => {
                   >
                     <option value="">{t('admin.lists.linkNone')}</option>
                     <option value="hamrah">آسا همراه · Asa Hamrah</option>
-                    <option value="ghaza">آسا غذا · Asa Ghaza</option>
                     <option value="salamat">آسا سلامت · Asa Salamat</option>
                     <option value="neshat">آسا نشاط · Asa Neshat</option>
                     <option value="khaneh">آسا خانه · Asa Khaneh</option>
+                    <option value="ghaza">آسا غذا · Asa Ghaza</option>
                     <option value="gozaresh">آسا گزارش · Asa Gozaresh</option>
                   </select>
                 </div>

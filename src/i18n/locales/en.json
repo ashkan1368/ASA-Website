@@ -3,7 +3,7 @@
     "name": "ASA",
     "motto": "COMFORT · EASE · PEACE OF MIND",
     "fullMotto": "ASA · Comfort, Ease, Peace of Mind",
-    "tagline": "Asa Hamrah · Asa Khoraak · Asa Salamat — Store-Receipt Transparency & Family Updates",
+    "tagline": "Asa Hamrah · Asa Salamat · Asa Neshat · Asa Khaneh · Asa Ghaza · Asa Gozaresh — though you are far away, you are still by their side",
     "coverageNote": "Currently Operating in Tehran (Districts 1–6) · Expanding Soon"
   },
   "intro": {
@@ -43,7 +43,7 @@
     "secondaryCta": "Supermarket & Meals",
     "parentProfileCta": "Parent Care Profile",
     "metricPillarsTitle": "3 Core Pillars",
-    "metricPillarsSub": "Hamrah · Khoraak · Salamat",
+    "metricPillarsSub": "Hamrah · Salamat · Neshat · Khaneh · Ghaza · Gozaresh",
     "metricReceiptTitle": "0% Item Markup",
     "metricReceiptSub": "Exact store receipt price",
     "metricGatewaysTitle": "Pay After Consultation",
@@ -51,7 +51,7 @@
     "metricReportTitle": "Family Update",
     "metricReportSub": "Sent after every visit",
     "consultCta": "Request Consultation",
-    "serviceNames": "Asa Hamrah · Asa Ghaza · Asa Salamat · Asa Neshat · Asa Khaneh · Asa Gozaresh",
+    "serviceNames": "Asa Hamrah · Asa Salamat · Asa Neshat · Asa Khaneh · Asa Ghaza · Asa Gozaresh",
     "trustDistricts": "Tehran districts 1–6",
     "trustCompanion": "Human companionship",
     "trustReport": "Photo report after every visit"
@@ -131,31 +131,30 @@
       "addError": "Could not add the package. Complete the Persian name, English name and service, then try again.",
       "calculator": {
         "title": "Pricing Calculator",
-        "subtitle": "Build the per-visit price from real costs, then drop it into the package price fields with one click. Nothing changes in the database until you press Save on each package.",
-        "hourlyWage": "Fully-loaded companion hourly wage (Toman)",
+        "subtitle": "Package prices are built from the base hourly rate: each visit lasts 2 hours with a same-day report, and transport is free in Tehran districts 1–6. One click drops the prices into the package fields; nothing changes in the database until you press Save on each package.",
+        "hourlyWage": "Base hourly rate (Toman)",
         "visitHours": "Visit length (hours)",
-        "travelHours": "Paid travel time (hours)",
-        "transport": "Transport cost per visit, round trip (Toman)",
-        "overheadPct": "Overhead & coordination (%)",
-        "marginPct": "Margin (%)",
-        "discount4": "Discount — 4-visit package (%)",
-        "discount8": "Discount — 8-visit package (%)",
-        "discount12": "Discount — 12-visit package (%)",
-        "perVisitCost": "Full cost per visit",
-        "perVisitPrice": "Suggested price per visit",
+        "discount4": "Discount — ASA Hamrah, 4 visits (%)",
+        "discount8": "Discount — ASA Etminan, 8 visits (%)",
+        "discount12": "Discount — ASA Aramesh, 12 visits (%)",
+        "perVisitCost": "Per-visit price at the base rate",
+        "perVisitPrice": "Per-visit price",
         "packageOf": "{visits}-visit package",
         "perMonth": "per month",
         "apply": "Apply calculated prices to packages",
         "applied": "Calculated prices were placed in the package fields. Press Save on each package to publish them.",
-        "roundingNote": "Package prices are rounded to the nearest 100,000 Toman for clean display."
+        "roundingNote": "Package prices are rounded to the nearest 100,000 Toman for clean display. The defaults reproduce the approved prices: Trial Visit 4.4M, ASA Hamrah 17M, ASA Etminan 32M and ASA Aramesh 45M Toman.",
+        "transportSurchargePct": "Transport surcharge outside districts 1–6 / over 20 km / peak traffic (% of hourly rate, per hour)",
+        "transportSurchargePerHour": "Transport surcharge per hour (Toman)",
+        "discount1": "Discount — Trial Visit (%)"
       },
       "guidance": {
         "title": "Short Pricing Guide for the Admin",
-        "build": "Each visit price is built from: the companion's legal wage (including insurance and benefits) + Tehran travel time and transport cost + coordination overhead + margin. The calculator beside this section runs exactly this formula.",
+        "build": "Pricing is based on a base rate of 2,200,000 Toman per hour; each visit lasts 2 hours with a same-day report. Transport is free in Tehran districts 1–6; outside those districts, over 20 km, or in peak traffic, 1% of the hourly rate per hour (22,000 Toman) is added. The calculator beside this section runs exactly this model.",
         "review": "Review prices at least every 3 months, and always after the new wage decree each Farvardin, because wages and fares jump every year.",
         "tariff": "There is no official or government tariff for non-medical companionship services — never claim an 'approved tariff' on the site or to customers. Official tariffs exist only for clinical home nursing, which ASA does not provide.",
         "public": "A package marked 'Active' is visible on the public website the moment it is saved. Double-check the Persian name, English name and price before activating.",
-        "markup": "The '0% markup on goods' promise applies only to Asa Khoraak goods (store receipt price), not to service packages — package prices are ASA's service fee."
+        "markup": "The “no added percentage on goods” promise applies to Asa Ghaza shopping (the exact official market receipt price); package prices are ASA’s companionship and coordination fee."
       }
     },
     "content": {
@@ -183,7 +182,7 @@
         "brand": "Brand & Motto",
         "hero": "Hero Section",
         "services": "Services Section",
-        "sixServices": "Six Services (Hamrah, Ghaza, Salamat, Neshat, Khaneh, Gozaresh)",
+        "sixServices": "Six Services (Hamrah, Salamat, Neshat, Khaneh, Ghaza, Gozaresh)",
         "supermarket": "Supermarket & Asa Khoraak",
         "packages": "Packages & Plans",
         "coverage": "Coverage Areas",
@@ -588,9 +587,9 @@
   },
   "packages": {
     "startWithPackage": "Start with this package",
-    "heading": "Monthly Asa Hamrah Packages",
-    "intro": "Three monthly packages for regular companionship for your loved one, priced in Toman on each card.",
-    "visitNote": "Each visit lasts 2 hours.",
+    "heading": "ASA Packages",
+    "intro": "A trial visit and three monthly packages — ASA Hamrah, ASA Etminan and ASA Aramesh — for regular companionship for your loved one, priced in Toman on each card.",
+    "visitNote": "Base rate 2,200,000 Toman per hour; each visit lasts 2 hours with a same-day report and free transport in Tehran districts 1–6. Outside districts 1–6, over 20 km, or in peak traffic: 1% of the hourly rate per hour (22,000 Toman).",
     "loading": "Loading live packages…",
     "unavailable": "Packages could not be loaded right now. Send a consultation request and ASA will help you choose the right package.",
     "monthlyBadge": "Monthly Package",
@@ -600,11 +599,11 @@
     "visitsPerMonth": "{count} visits per month",
     "hoursPerMonth": "{count} hours of companionship monthly",
     "separateCostsTitle": "Costs calculated separately",
-    "separateCostHamrah": "Asa Hamrah includes visits, companionship and help with everyday matters.",
-    "separateCostSalamat": "Asa Salamat includes coordination and accompaniment for medical visits; doctor, laboratory and transport costs are separate.",
-    "separateCostNeshat": "Asa Neshat includes the companion's fee and planning; tickets, food and leisure costs are separate.",
-    "separateCostKhaneh": "Asa Khaneh includes light household help and everyday care, not specialist or deep cleaning.",
-    "separateCostGhaza": "Asa Ghaza is calculated from the actual food price, delivery cost and coordination fee."
+    "separateCostHamrah": "Asa Hamrah includes visits, companionship and accompaniment for administrative and everyday matters.",
+    "separateCostSalamat": "Asa Salamat includes accompaniment on medical visits, booking appointments, coordinating laboratory tests, imaging and physiotherapy, and appointment reminders; doctor and laboratory costs are separate and transport is free in districts 1–6.",
+    "separateCostNeshat": "Asa Neshat includes accompaniment and planning; tickets, food and leisure costs are separate.",
+    "separateCostKhaneh": "Asa Khaneh includes light household help, everyday care and repair coordination, not specialist or deep cleaning.",
+    "separateCostGhaza": "Asa Ghaza is direct market shopping by the ASA team; item prices are exactly as on the official receipt with no added percentage, put away neatly at home."
   },
   "waitlist": {
     "badge": "Priority Neighborhood Expansion Waitlist · Tehran",

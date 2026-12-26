@@ -16,9 +16,9 @@ export const REQUEST_FORM_CONTENT = {
   titleFa: 'عزیزانتان را به آسا بسپارید؛ ما از اینجا شروع می‌کنیم.',
   titleEn: 'Entrust your loved ones to ASA — let’s start here.',
   subtitleFa:
-    'برای دریافت خدمات آسا، کافی است اطلاعات اولیه خود و عزیزانتان را ثبت کنید. کارشناسان ما در اولین فرصت با شما تماس می‌گیرند تا درباره نیازها، نوع خدمات و نحوه ارائه آن هماهنگ شوید.',
+    'با اینکه دور هستید، اما کنارشان هستید. برای دریافت خدمات آسا، کافی است اطلاعات اولیه خود و عزیزانتان را ثبت کنید. کارشناسان ما در اولین فرصت با شما تماس می‌گیرند تا درباره نیازها، نوع خدمات و نحوه ارائه آن هماهنگ شوید.',
   subtitleEn:
-    'To receive ASA services, simply share a few basic details about yourself and your loved ones. Our coordinators will contact you at the earliest opportunity to align on your needs, the services, and how they will be provided.',
+    'Even though you are far away, you are right there with them. To receive ASA services, simply share a few basic details about yourself and your loved ones. Our coordinators will contact you at the earliest opportunity to align on your needs, the services, and how they will be provided.',
   groupRequesterFa: '۱. اطلاعات درخواست‌دهنده',
   groupRequesterEn: '1. Your details (the requester)',
   groupLovedOneFa: '۲. اطلاعات عزیز شما',
